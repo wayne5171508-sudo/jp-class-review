@@ -15,6 +15,14 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
 button{font:inherit;color:inherit}
+
+.say{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;flex:none}
+.say:active{background:var(--note-bg)}
+#saybtn{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--accent);background:var(--note-bg);color:var(--accent);border-radius:99px;padding:1px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
+#saybtn.offm{border-color:var(--line);background:var(--card);color:var(--muted)}
+[data-say]:not(.kc):not(.say){cursor:pointer}
+#saytoast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:12px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#saytoast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,7 +46,7 @@ button{font:inherit;color:inherit}
 .chip:focus-visible,.btn:focus-visible,.kc:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
 </style>
 <div class="top-in">
-<div class="brand"><h1>日文課 第零堂 上</h1><span id="prog">已完成 0 / 11</span></div>
+<div class="brand"><h1>日文課 第零堂 上</h1><span style="display:flex;gap:8px;align-items:center"><button id="saybtn" type="button"></button><span id="prog">已完成 0 / 11</span></span></div>
 <div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i id="barfill"></i></div>
 <nav class="chips" id="chips" aria-label="小節"></nav>
 </div>
@@ -293,8 +301,8 @@ rt{font-size:10px}
 <h3>小對話</h3>
 <div class="dlg">
 <div class="ln"><b><ruby>炭治郎<rt>たんじろう</rt></ruby></b><span class="jp">はじめまして。たんじろうです。</span><span class="zh">初次見面，我是炭治郎。</span></div>
-<div class="ln"><b><ruby>善逸<rt>ぜんいつ</rt></ruby></b><span class="jp">ぜんいつです。よろしく<ruby>お願<rt>ねが</rt></ruby>いします。</span><span class="zh">我是善逸，請多指教。</span></div>
-<div class="ln"><b><ruby>炭治郎<rt>たんじろう</rt></ruby></b><span class="jp">よろしく<ruby>お願<rt>ねが</rt></ruby>いします！</span><span class="zh">請多指教！</span></div>
+<div class="ln"><b><ruby>善逸<rt>ぜんいつ</rt></ruby></b><span class="jp">ぜんいつです。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。</span><span class="zh">我是善逸，請多指教。</span></div>
+<div class="ln"><b><ruby>炭治郎<rt>たんじろう</rt></ruby></b><span class="jp">よろしくお<ruby>願<rt>ねが</rt></ruby>いします！</span><span class="zh">請多指教！</span></div>
 </div>
 <div class="co tip"><b>自我介紹</b>最後一定要說 よろしくお願いします。</div>
 </section>
@@ -369,6 +377,31 @@ rt{font-size:10px}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ===== 日文發音（裝置內建語音） ===== */
+const SAY={mode:store.get('jp-say','on'),voice:null,ready:false};
+function pickVoice(){try{const vs=speechSynthesis.getVoices();SAY.ready=vs.length>0;SAY.voice=vs.find(v=>/^ja(-|_|$)/i.test(v.lang)&&/Kyoko|O-ren|Google|Nanami|Haruka/i.test(v.name))||vs.find(v=>/^ja(-|_|$)/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+/* 把 {漢字|かな} 換成講義的讀音；助詞 は 唸 wa */
+function sayText(s){return String(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'$2').replace(/<ruby>(.*?)<rt>(.*?)<\/rt><\/ruby>/g,'$2').replace(/<br\s*\/?>/g,'。').replace(/<[^>]+>/g,'').replace(/[〜~]/g,'').replace(/[AB]「/g,'').replace(/[「」]/g,'').replace(/(?<=[^\s　、。「！？])は(?=[\s　、。！？」]|$)/g,'わ').replace(/(^|[\s　])は(?=[\s　])/g,'$1わ').trim()}
+function toast(m){let t=document.getElementById('saytoast');if(!t){t=document.createElement('div');t.id='saytoast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)}
+function speak(text,force){
+  if(SAY.mode==='off'&&!force)return;
+  if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音，換 Chrome 或 Safari 試試看');return}
+  const t=sayText(text);if(!t)return;
+  try{pickVoice();if(SAY.ready&&!SAY.voice)toast('這台裝置找不到日文語音，可以在系統設定加裝日文語音');
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(SAY.voice)u.voice=SAY.voice;u.rate=SAY.mode==='slow'?0.65:0.95;speechSynthesis.speak(u)}catch(e){toast('語音播放失敗')}
+}
+const SAYICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sayBtn=(t,label)=>`<button type="button" class="say" data-say="${String(t).replace(/"/g,'&quot;')}" aria-label="${label||'唸出來'}">${SAYICON}</button>`;
+function sayLabel(){const b=document.getElementById('saybtn');if(!b)return;const m={on:'開',slow:'慢',off:'關'}[SAY.mode];b.innerHTML=SAYICON+' '+m;b.setAttribute('aria-label','發音：'+{on:'正常',slow:'慢速',off:'關閉'}[SAY.mode]+'，點一下切換');b.classList.toggle('offm',SAY.mode==='off')}
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('#saybtn');if(sb){SAY.mode={on:'slow',slow:'off',off:'on'}[SAY.mode];store.set('jp-say',SAY.mode);sayLabel();if(SAY.mode!=='off')speak('はい',true);return}
+  const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.say,true);return}
+  const c=e.target.closest('.kc[data-say]');if(c){if(c.classList.contains('open'))speak(c.dataset.say);return}
+  const d=e.target.closest('[data-say]');if(d)speak(d.dataset.say);
+},false);
+sayLabel();
+
 
 /* 資料：全部來自講義 */
 const RAW={
@@ -415,13 +448,15 @@ $('#doneb').onclick=()=>{const id=STEPS[cur][0];done.has(id)?done.delete(id):don
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
 
 /* 字卡 */
-function cardHTML(it){return `<button type="button" class="kc" aria-expanded="false"><span class="kh"><span class="kf">${it.k}</span><span class="kr">${it.r}</span></span><span class="kd"><span class="km">${it.m}</span>${it.w?`<span class="kw"><b>${it.w}</b> ${it.wm}</span>`:''}</span></button>`}
+const HAN0=/[\u4e00-\u9fff々]/;
+function kSay(it){const k=it.k==='を'?'お':it.k;const w=it.w?(HAN0.test(it.w)&&it.w.includes(' ')?it.w.split(' ').slice(1).join(' '):it.w):'';return w?k+'、'+w:k}
+function cardHTML(it){return `<button type="button" class="kc" aria-expanded="false" data-say="${kSay(it)}"><span class="kh"><span class="kf">${it.k}</span><span class="kr">${it.r}</span></span><span class="kd"><span class="km">${it.m}</span>${it.w?`<span class="kw"><b>${it.w}</b> ${it.wm}</span>`:''}</span></button>`}
 function bindCards(box){$$('.kc',box).forEach(c=>c.onclick=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)})}
 const orders={};
 function renderCards(g,shuf){const box=$(`[data-cards="${g}"]`);const items=shuf?shuffle(G[g]):G[g];box.innerHTML=items.map(cardHTML).join('');bindCards(box)}
 Object.keys(G).forEach(g=>renderCards(g));
 const GR=[['おはよう ございます','早安','早上'],['こんにちは','你好・午安','白天。は 唸 wa'],['こんばんは','晚安（見面時）','晚上。は 唸 wa'],['さようなら','再見','比較正式的道別'],['ありがとう ございます','謝謝','禮貌說法'],['すみません','不好意思・對不起','也可以叫店員'],['はじめまして','初次見面','第一次見面'],['よろしく お願いします','請多指教','自我介紹最後一定說']];
-$('#gr').innerHTML=GR.map(([j,z,n])=>`<button type="button" class="kc wide" aria-expanded="false"><span class="kh"><span class="kf">${j}</span></span><span class="kd"><b>${z}</b><span class="kw">${n}</span></span></button>`).join('');
+$('#gr').innerHTML=GR.map(([j,z,n])=>`<button type="button" class="kc wide" aria-expanded="false" data-say="${j}"><span class="kh"><span class="kf">${j}</span></span><span class="kd"><b>${z}</b><span class="kw">${n}</span></span></button>`).join('');
 bindCards($('#gr'));
 $$('.tools .btn').forEach(b=>b.onclick=()=>{const g=b.dataset.g,a=b.dataset.act,box=$(`[data-cards="${g}"]`);
   if(a==='shuffle'){renderCards(g,true);return}
@@ -447,7 +482,7 @@ function wrongCount(){const b=$('#wrongbtn');if(b)b.textContent=`我錯過的（
 const mask=(m,k)=>m.split(k).join('＿');
 function optsRead(it,uni,pt){const s=[it.r];if(pt)(PART[it.k]||[]).forEach(p=>{const x=ALL[p];if(x&&!s.includes(x.r)&&s.length<4)s.push(x.r)});for(const u of shuffle(uni)){if(s.length>=4)break;if(!s.includes(u.r))s.push(u.r)}return shuffle(s)}
 function optsMnem(it,uni,pt){const s=[it.k];if(pt)(PART[it.k]||[]).forEach(p=>{if(!s.includes(p)&&s.length<4)s.push(p)});for(const u of shuffle(uni.filter(x=>x.m))){if(s.length>=4)break;if(!s.includes(u.k))s.push(u.k)}return shuffle(s)}
-function detail(it,pt){return `<p class="dt"><b>${it.k}</b>${it.r}${it.m?` <span class="mk">${it.m}</span>`:''}${it.w?`<br><span class="dw">${it.w} ${it.wm}</span>`:''}</p>${pt&&PN[it.k]?`<p class="dp">${PN[it.k]}</p>`:''}`}
+function detail(it,pt){return `<p class="dt"><b>${it.k}</b>${sayBtn(kSay(it))}${it.r}${it.m?` <span class="mk">${it.m}</span>`:''}${it.w?`<br><span class="dw">${it.w} ${it.wm}</span>`:''}</p>${pt&&PN[it.k]?`<p class="dp">${PN[it.k]}</p>`:''}`}
 function runQuiz(root,cfg){
   const type=cfg.type||'read',list=shuffle(cfg.pool).slice(0,cfg.n),uni=cfg.universe&&cfg.universe.length>=6?cfg.universe:SEI;
   let i=0,score=0;const wrong=[];
@@ -495,6 +530,11 @@ $('#fgo').onclick=()=>{const p=fscope();if(!p.length)return;const type=F.type===
   runQuiz($('#fbox'),{pool:p,universe:F.scope==='sei'||F.scope==='pairs'||F.scope==='wrong'?SEI:p,n:Math.min(+F.n,p.length),type,partners:F.scope==='pairs',onWrong:addWrong,onRight:delWrong,back:fsetup})};
 wrongCount();fnote();
 
+/* 點格子發音 */
+$$('.gojuon>div,.vow>div,.cell,.pr .two>div').forEach(d=>{const j=$('.jp',d);if(j)d.dataset.say=j.textContent==='を'?'お':j.textContent});
+$$('.bw').forEach(d=>{const j=$('.jp',d);if(j)d.dataset.say=j.textContent});
+$('.sent').dataset.say='{私|わたし}は コーヒーが {好|す}きです。';
+$$('.ln .jp').forEach(j=>j.insertAdjacentHTML('beforeend',sayBtn(j.innerHTML)));
 /* 啟動 */
 const h=location.hash.slice(1),hi=STEPS.findIndex(s=>s[0]===h);
 go(hi>=0?hi:0,false);

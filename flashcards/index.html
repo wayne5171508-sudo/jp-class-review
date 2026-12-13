@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日文單字閃卡</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="日文單字閃卡練習頁。從第零堂和第 1 課挑牌組，一次一張翻面，按會、模糊、不會，系統依熟練度安排下次複習的日子，類似 Anki 的間隔複習。翻卡會用裝置內建日文語音唸出讀音，可切換日翻中或中翻日。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{/* 一張卡置中、牌組選擇在上、三顆評分鈕在下。紅=不會 黃=模糊 綠=會 */--bg:#f5f3fb;--card:#fff;--ink:#241f3f;--muted:#6a6585;--line:#e2deef;--accent:#5a49d6;--on-accent:#fff;--sakura:#d63c72;--warn:#c52f3c;--warn-bg:#fdebed;--mid:#a86b00;--mid-bg:#fff3d1;--note-bg:#ece9ff;--ok:#16794f;--ok-bg:#e0f4ea;--kana:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans TC',sans-serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--warn:#ff939b;--warn-bg:#3d1f2c;--mid:#ffcf6b;--mid-bg:#3a300f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--warn:#ff939b;--warn-bg:#3d1f2c;--mid:#ffcf6b;--mid-bg:#3a300f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
+
+.say{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;flex:none}
+.say:active{background:var(--note-bg)}
+#saybtn{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--accent);background:var(--note-bg);color:var(--accent);border-radius:99px;padding:1px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
+#saybtn.offm{border-color:var(--line);background:var(--card);color:var(--muted)}
+[data-say]:not(.kc):not(.say){cursor:pointer}
+#saytoast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:12px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#saytoast.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 40px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd h1{margin:0;font:700 22px/1.3 var(--kana)}
+.hd a{font-size:13px;color:var(--muted)}
+.sl{font-size:14px;color:var(--muted);margin:12px 0 4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;cursor:pointer;font-size:14px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.seg button small{opacity:.75;margin-left:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center}
+.stats b{display:block;font:700 24px/1.3 var(--kana);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.muted{color:var(--muted);font-size:14px}
+</style>
+<main>
+<div class="hd"><h1>單字閃卡</h1><div style="display:flex;gap:10px;align-items:center"><button id="saybtn" type="button"></button><a href="../">回首頁</a></div></div>
+
+<div id="setup">
+<div class="sl">牌組（可以多選）</div>
+<div class="seg" id="decks"></div>
+<div class="sl">方向</div>
+<div class="seg" id="dir"><button type="button" data-v="jz" aria-pressed="true">看日文想中文</button><button type="button" data-v="zj" aria-pressed="false">看中文想日文</button></div>
+<div class="sl">每輪新卡</div>
+<div class="seg" id="newn"><button type="button" data-v="10" aria-pressed="false">10</button><button type="button" data-v="20" aria-pressed="true">20</button><button type="button" data-v="40" aria-pressed="false">40</button></div>
+<div class="stats"><div><b id="stNew">0</b><span>還沒學過</span></div><div><b id="stDue">0</b><span>今天要複習</span></div><div><b id="stOk">0</b><span>已經熟了</span></div></div>
+<div class="row"><button class="btn pri" id="go" type="button">開始今天的練習</button><button class="btn" id="goall" type="button">不管進度，全部隨機一輪</button></div>
+<p class="muted">按「會」，下次複習會越隔越久（1、3、7、14、30 天）；按「不會」，這輪會再出現。進度只存在這台裝置的瀏覽器裡。</p>
+<details class="muted"><summary>重設進度</summary><p>會清掉所選牌組的學習紀錄，從頭開始。</p><button class="btn" id="reset" type="button">清掉所選牌組的紀錄</button> <span id="resetmsg"></span></details>
+</div>
+
+<style>
+#play[hidden],#setup[hidden],#end[hidden],.grade[hidden],.flipbtn[hidden]{display:none}
+.pbar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:10px 0}
+.pbar .bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.fc{position:relative;display:block;width:100%;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 18px 18px;text-align:center;cursor:pointer;box-shadow:0 6px 24px rgba(40,30,90,.07)}
+.fc .tag{position:absolute;top:10px;left:14px;font-size:12px;color:var(--muted)}
+.fc .box{position:absolute;top:10px;right:14px;font-size:12px;color:var(--muted)}
+.fc .front{font:700 44px/1.35 var(--kana);word-break:break-word;margin-top:30px}
+.fc .front.zh{font:700 30px/1.4 var(--body)}
+.fc .hintf{font-size:14px;color:var(--muted);margin-top:18px}
+.fc .back{display:none;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.fc.flip .back{display:block}.fc.flip .hintf{display:none}
+.fc .rd{font:700 24px/1.4 var(--kana);color:var(--sakura)}
+.fc .w{font:700 32px/1.4 var(--kana)}
+.fc .zh2{font:700 22px/1.5 var(--body)}
+.fc .sub{font-size:13px;color:var(--muted)}
+.sayrow{display:flex;justify-content:center;margin-top:10px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.grade button{border:2px solid;border-radius:16px;padding:12px 4px;font-weight:700;cursor:pointer;line-height:1.3}
+.grade small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.g0{border-color:var(--warn)!important;background:var(--warn-bg);color:var(--warn)}
+.g1{border-color:var(--mid)!important;background:var(--mid-bg);color:var(--mid)}
+.g2{border-color:var(--ok)!important;background:var(--ok-bg);color:var(--ok)}
+.flipbtn{width:100%;margin-top:14px;padding:14px;border-radius:16px;font-size:17px}
+.kbd{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+</style>
+<div id="play" hidden>
+<div class="pbar"><span id="pn">0 / 0</span><div class="bar"><i id="pfill"></i></div><button class="btn" id="quit" type="button" style="padding:3px 12px;font-size:13px">結束</button></div>
+<div class="fc" id="card" role="button" tabindex="0" aria-label="閃卡，點一下翻面"></div>
+<button class="btn pri flipbtn" id="flip" type="button">翻面</button>
+<div class="grade" id="grade" hidden>
+<button type="button" class="g0" data-g="0">不會<small>這輪再來</small></button>
+<button type="button" class="g1" data-g="1">模糊<small>明天再看</small></button>
+<button type="button" class="g2" data-g="2">會<small id="nextd">隔幾天</small></button>
+</div>
+<p class="kbd">電腦可用鍵盤：空白鍵翻面，1 不會、2 模糊、3 會</p>
+</div>
+
+<div id="end" hidden>
+<h2 style="font:700 26px var(--kana)">這輪完成</h2>
+<div class="stats"><div><b id="e2">0</b><span>會</span></div><div><b id="e1">0</b><span>模糊</span></div><div><b id="e0">0</b><span>不會過</span></div></div>
+<div class="row"><button class="btn pri" id="back" type="button">回到牌組</button></div>
+</div>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== 日文發音（裝置內建語音） ===== */
+const SAY={mode:store.get('jp-say','on'),voice:null,ready:false};
+function pickVoice(){try{const vs=speechSynthesis.getVoices();SAY.ready=vs.length>0;SAY.voice=vs.find(v=>/^ja(-|_|$)/i.test(v.lang)&&/Kyoko|O-ren|Google|Nanami|Haruka/i.test(v.name))||vs.find(v=>/^ja(-|_|$)/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+/* 把 {漢字|かな} 換成講義的讀音；助詞 は 唸 wa */
+function sayText(s){return String(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'$2').replace(/<ruby>(.*?)<rt>(.*?)<\/rt><\/ruby>/g,'$2').replace(/<br\s*\/?>/g,'。').replace(/<[^>]+>/g,'').replace(/[〜~]/g,'').replace(/[AB]「/g,'').replace(/[「」]/g,'').replace(/(?<=[^\s　、。「！？])は(?=[\s　、。！？」]|$)/g,'わ').replace(/(^|[\s　])は(?=[\s　])/g,'$1わ').trim()}
+function toast(m){let t=document.getElementById('saytoast');if(!t){t=document.createElement('div');t.id='saytoast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)}
+function speak(text,force){
+  if(SAY.mode==='off'&&!force)return;
+  if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音，換 Chrome 或 Safari 試試看');return}
+  const t=sayText(text);if(!t)return;
+  try{pickVoice();if(SAY.ready&&!SAY.voice)toast('這台裝置找不到日文語音，可以在系統設定加裝日文語音');
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(SAY.voice)u.voice=SAY.voice;u.rate=SAY.mode==='slow'?0.65:0.95;speechSynthesis.speak(u)}catch(e){toast('語音播放失敗')}
+}
+const SAYICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sayBtn=(t,label)=>`<button type="button" class="say" data-say="${String(t).replace(/"/g,'&quot;')}" aria-label="${label||'唸出來'}">${SAYICON}</button>`;
+function sayLabel(){const b=document.getElementById('saybtn');if(!b)return;const m={on:'開',slow:'慢',off:'關'}[SAY.mode];b.innerHTML=SAYICON+' '+m;b.setAttribute('aria-label','發音：'+{on:'正常',slow:'慢速',off:'關閉'}[SAY.mode]+'，點一下切換');b.classList.toggle('offm',SAY.mode==='off')}
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('#saybtn');if(sb){SAY.mode={on:'slow',slow:'off',off:'on'}[SAY.mode];store.set('jp-say',SAY.mode);sayLabel();if(SAY.mode!=='off')speak('はい',true);return}
+  const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.say,true);return}
+  const c=e.target.closest('.kc[data-say]');if(c){if(c.classList.contains('open'))speak(c.dataset.say);return}
+  const d=e.target.closest('[data-say]');if(d)speak(d.dataset.say);
+},false);
+sayLabel();
+
+/* ===== 牌組資料（取自各課講義） [字, 讀音(純假名留空), 中文] ===== */
+const VG=[
+{t:'人與稱呼',subs:[
+['人稱',[['私','わたし','我'],['あなた','','你（少用）'],['僕','ぼく','我（男生）'],['彼','かれ','他'],['彼女','かのじょ','她'],['私たち','わたしたち','我們'],['誰','だれ','誰'],['どなた','','哪位（禮貌）'],['皆さん','みなさん','各位'],['あの人','あのひと','那個人']]],
+['稱呼',[['〜さん','','〜先生／小姐'],['〜くん','','對男孩'],['〜ちゃん','','對小孩・暱稱'],['〜様','〜さま','最尊敬'],['〜先生','〜せんせい','老師・醫生'],['お父さん','おとうさん','爸爸'],['お母さん','おかあさん','媽媽'],['お兄さん','おにいさん','哥哥'],['お姉さん','おねえさん','姊姊'],['弟','おとうと','弟弟'],['妹','いもうと','妹妹']]],
+['人',[['人','ひと','人'],['男の人','おとこのひと','男生'],['女の人','おんなのひと','女生'],['男の子','おとこのこ','男孩'],['女の子','おんなのこ','女孩'],['子ども','こども','小孩'],['大人','おとな','大人'],['友だち','ともだち','朋友'],['家族','かぞく','家人'],['恋人','こいびと','戀人']]],
+['名字・個人資料',[['名前','なまえ','名字'],['名字','みょうじ','姓'],['名刺','めいし','名片'],['自己紹介','じこしょうかい','自我介紹'],['出身','しゅっしん','出身'],['趣味','しゅみ','興趣'],['誕生日','たんじょうび','生日'],['住所','じゅうしょ','地址'],['電話番号','でんわばんごう','電話號碼'],['国籍','こくせき','國籍']]]]},
+{t:'學校',subs:[
+['〜生（學生）',[['学生','がくせい','學生'],['小学生','しょうがくせい','小學生'],['中学生','ちゅうがくせい','國中生'],['高校生','こうこうせい','高中生'],['大学生','だいがくせい','大學生'],['留学生','りゅうがくせい','留學生'],['大学院生','だいがくいんせい','研究生'],['先輩','せんぱい','學長姐'],['後輩','こうはい','學弟妹'],['同級生','どうきゅうせい','同學'],['クラスメート','','同班同學'],['生徒','せいと','學生']]],
+['學校',[['学校','がっこう','學校'],['小学校','しょうがっこう','小學'],['中学校','ちゅうがっこう','國中'],['高校','こうこう','高中'],['大学','だいがく','大學'],['日本語学校','にほんごがっこう','日語學校'],['語学学校','ごがくがっこう','語言學校'],['専門学校','せんもんがっこう','專科學校'],['教室','きょうしつ','教室'],['クラス','','班級']]],
+['學校生活',[['授業','じゅぎょう','上課'],['宿題','しゅくだい','作業'],['試験','しけん','考試'],['教科書','きょうかしょ','課本'],['図書館','としょかん','圖書館'],['食堂','しょくどう','餐廳'],['体育館','たいいくかん','體育館'],['寮','りょう','宿舍'],['制服','せいふく','制服'],['夏休み','なつやすみ','暑假'],['時間割','じかんわり','課表']]]]},
+{t:'年級・社團',subs:[
+['〜年生（年級）',[['〜年生','〜ねんせい','〜年級'],['一年生','いちねんせい','一年級'],['二年生','にねんせい','二年級'],['三年生','さんねんせい','三年級'],['四年生','よねんせい','四年級'],['五年生','ごねんせい','五年級'],['何年生','なんねんせい','幾年級'],['新入生','しんにゅうせい','新生'],['卒業生','そつぎょうせい','畢業生']]],
+['部活（社團）',[['部活','ぶかつ','社團活動'],['空手部','からてぶ','空手道社'],['野球部','やきゅうぶ','棒球社'],['サッカー部','サッカーぶ','足球社'],['テニス部','テニスぶ','網球社'],['バスケ部','バスケぶ','籃球社'],['美術部','びじゅつぶ','美術社'],['軽音部','けいおんぶ','熱音社'],['ダンス部','ダンスぶ','熱舞社'],['合唱部','がっしょうぶ','歌唱社・合唱團'],['部員','ぶいん','社員（社團成員）'],['部長','ぶちょう','社長'],['主将','しゅしょう','隊長']]],
+['更多社團（有趣版）',[['帰宅部','きたくぶ','回家社'],['運動部','うんどうぶ','運動類社團'],['文化部','ぶんかぶ','文藝類社團'],['弦楽部','げんがくぶ','弦樂團'],['演劇部','えんげきぶ','戲劇社'],['写真部','しゃしんぶ','攝影社'],['茶道部','さどうぶ','茶道社'],['書道部','しょどうぶ','書法社'],['放送部','ほうそうぶ','廣播社'],['マネージャー','','球隊經理']]]]},
+{t:'職業',subs:[
+['職業',[['先生','せんせい','老師'],['医者','いしゃ','醫生'],['看護師','かんごし','護理師'],['探偵','たんてい','偵探'],['剣士','けんし','劍士'],['歌手','かしゅ','歌手'],['選手','せんしゅ','選手'],['警察官','けいさつかん','警察'],['弁護士','べんごし','律師'],['主婦','しゅふ','家庭主婦'],['医学生','いがくせい','醫學生']]],
+['〜員（職員）',[['会社員','かいしゃいん','上班族'],['会社','かいしゃ','公司'],['社員','しゃいん','員工'],['店員','てんいん','店員'],['駅員','えきいん','站務員'],['銀行員','ぎんこういん','銀行員'],['公務員','こうむいん','公務員'],['研究員','けんきゅういん','研究員'],['銀行','ぎんこう','銀行'],['駅','えき','車站']]],
+['〜家（專家）',[['〜家','〜か','〜家'],['作家','さっか','作家'],['画家','がか','畫家'],['漫画家','まんがか','漫畫家'],['音楽家','おんがくか','音樂家'],['写真家','しゃしんか','攝影師'],['政治家','せいじか','政治家'],['専門家','せんもんか','專家'],['小説家','しょうせつか','小說家']]],
+['工作',[['仕事','しごと','工作'],['社長','しゃちょう','老闆'],['エンジニア','','工程師'],['デザイナー','','設計師'],['アルバイト','','打工'],['アイドル','','偶像'],['モデル','','模特兒'],['パイロット','','機師'],['ユーチューバー','','YouTuber'],['会社','かいしゃ','公司']]]]},
+{t:'職場・教練・標籤',subs:[
+['〜長（主管）',[['〜長','〜ちょう','〜長'],['部長','ぶちょう','部門主管・經理'],['課長','かちょう','課長'],['店長','てんちょう','店長'],['校長','こうちょう','校長（中小學）'],['学長','がくちょう','大學校長'],['上司','じょうし','上司'],['部下','ぶか','部下'],['会長','かいちょう','董事長・會長']]],
+['教練・老師',[['コーチ','','教練'],['ボイストレーナー','','歌唱教練'],['ボイトレ','','歌唱訓練（略）'],['ダンスの先生','ダンスのせんせい','舞蹈老師'],['塾の先生','じゅくのせんせい','補習班老師'],['家庭教師','かていきょうし','家教'],['監督','かんとく','總教練・導演'],['トレーナー','','健身教練']]],
+['〜家（有趣版）',[['愛妻家','あいさいか','愛老婆的人'],['恐妻家','きょうさいか','怕老婆的人'],['愛犬家','あいけんか','狗奴'],['愛猫家','あいびょうか','貓奴'],['努力家','どりょくか','超努力的人'],['読書家','どくしょか','書蟲'],['倹約家','けんやくか','超節儉的人'],['酒豪','しゅごう','酒國英雄'],['夢想家','むそうか','愛做夢的人'],['野心家','やしんか','野心家']]],
+['人的標籤（網路用語）',[['オタク','','宅'],['社畜','しゃちく','社畜'],['ニート','','尼特族'],['陽キャ','ようキャ','陽光外向'],['陰キャ','いんキャ','內向邊緣'],['リア充','リアじゅう','現充'],['推し','おし','本命・推'],['推し活','おしかつ','追星'],['天然','てんねん','天然呆'],['草食系男子','そうしょくけいだんし','草食男'],['肉食系女子','にくしょくけいじょし','肉食女']]]]},
+{t:'國家・語言・年齡',subs:[
+['國家',[['国','くに','國家'],['日本','にほん','日本'],['台湾','たいわん','台灣'],['韓国','かんこく','韓國'],['中国','ちゅうごく','中國'],['アメリカ','','美國'],['イギリス','','英國'],['フランス','','法國'],['ドイツ','','德國'],['タイ','','泰國'],['ベトナム','','越南'],['カナダ','','加拿大']]],
+['〜人（國籍）',[['〜人','〜じん','〜國人'],['日本人','にほんじん','日本人'],['台湾人','たいわんじん','台灣人'],['韓国人','かんこくじん','韓國人'],['中国人','ちゅうごくじん','中國人'],['アメリカ人','アメリカじん','美國人'],['イギリス人','イギリスじん','英國人'],['フランス人','フランスじん','法國人'],['タイ人','タイじん','泰國人'],['外国人','がいこくじん','外國人']]],
+['〜語（語言）',[['〜語','〜ご','〜語'],['日本語','にほんご','日語'],['中国語','ちゅうごくご','中文'],['英語','えいご','英語'],['韓国語','かんこくご','韓語'],['台湾語','たいわんご','台語'],['フランス語','フランスご','法語'],['ドイツ語','ドイツご','德語'],['タイ語','タイご','泰語'],['外国語','がいこくご','外語']]],
+['〜歳（年齡）',[['〜歳','〜さい','〜歲'],['一歳','いっさい','1 歲'],['五歳','ごさい','5 歲'],['八歳','はっさい','8 歲'],['十歳','じゅっさい','10 歲'],['十八歳','じゅうはっさい','18 歲'],['二十歳','はたち','20 歲（特殊）'],['何歳','なんさい','幾歲'],['おいくつ','','幾歲（禮貌）']]]]},
+{t:'寒暄・回答',subs:[
+['寒暄',[['はじめまして','','初次見面'],['どうぞ よろしく','','請多指教'],['よろしく お願いします','よろしく おねがいします','請多指教（正式）'],['おはよう ございます','','早安'],['こんにちは','','你好'],['こんばんは','','晚安（晚上好）'],['さようなら','','再見'],['ありがとう ございます','','謝謝'],['すみません','','不好意思'],['お元気ですか','おげんきですか','你好嗎'],['おやすみなさい','','晚安（睡前）'],['いただきます','','我開動了'],['ごちそうさまでした','','謝謝招待'],['じゃあね','','掰掰（口語）'],['いってきます','','我出門了'],['いってらっしゃい','','路上小心'],['ただいま','','我回來了'],['おかえり','','歡迎回來'],['おつかれさま','','辛苦了'],['ひさしぶり','','好久不見'],['ごめんなさい','','對不起'],['どういたしまして','','不客氣'],['おめでとう','','恭喜'],['また あした','','明天見']]],
+['回答',[['はい','','是'],['ええ','','是（口語）'],['いいえ','','不是'],['違います','ちがいます','不對'],['そうです','','是的'],['そうですか','','是喔'],['大丈夫です','だいじょうぶです','沒事'],['うん','','嗯（口語）'],['ううん','','不（口語）'],['なるほど','','原來如此'],['本当ですか','ほんとうですか','真的嗎'],['わかりました','','我知道了'],['もちろん','','當然'],['まあまあ','','還好'],['ちょっと…','','有點…（婉拒）']]]]}
+];
+
+const D=[
+{id:'p0a',t:'第零堂上・單字',items:[['あさ','','早上'],['しばいぬ','','柴犬'],['うさぎ','','兔子'],['えき','','車站'],['おに','','鬼'],['かさ','','雨傘'],['きもの','','和服'],['くつ','','鞋子'],['会計','かいけい','會計'],['こども','','小孩'],['さくら','','櫻花'],['しお','','鹽'],['すし','','壽司'],['せんせい','','老師'],['そら','','天空'],['たこ焼き','たこやき','章魚燒'],['ちず','','地圖'],['つき','','月亮'],['て','','手'],['焼き鳥','やきとり','燒鳥'],['にく','','肉'],['ぬいぐるみ','','布偶'],['こねこ','','子貓'],['のり','','海苔'],['はな','','花'],['ひと','','人'],['ふね','','船'],['へや','','房間'],['ほし','','星星'],['まど','','窗戶'],['みみ','','耳朵'],['むし','','蟲'],['め','','眼睛'],['もも','','桃子'],['やま','','山'],['ゆき','','雪'],['よる','','晚上'],['りんご','','蘋果'],['さる','','猴子'],['れいぞうこ','','冰箱'],['ろうそく','','蠟燭'],['わに','','鱷魚'],['ほんを よむ','','讀書'],['みかん','','橘子']]},
+{id:'p0g',t:'第零堂上・招呼',items:[['おはよう ございます','','早安'],['こんにちは','','你好・午安'],['こんばんは','','晚安（見面時）'],['さようなら','','再見'],['ありがとう ございます','','謝謝'],['すみません','','不好意思・對不起'],['はじめまして','','初次見面'],['よろしく お願いします','よろしく おねがいします','請多指教']]},
+{id:'p0b',t:'第零堂下・外來語',items:[['アイス','','冰淇淋'],['イカ','','花枝'],['ウニ','','海膽'],['エアコン','','冷氣'],['オレンジ','','柳橙'],['カメラ','','相機'],['キウイ','','奇異果'],['クラス','','班級'],['ケーキ','','蛋糕'],['コーラ','','可樂'],['サラダ','','沙拉'],['シール','','貼紙'],['スキー','','滑雪'],['セーター','','毛衣'],['ソファ','','沙發'],['タクシー','','計程車'],['チーズ','','起司'],['ツアー','','旅行團'],['テレビ','','電視'],['ナイフ','','刀子'],['ニュース','','新聞'],['ヌードル','','麵'],['ネクタイ','','領帶'],['ノート','','筆記本'],['ハム','','火腿'],['ヒーター','','暖氣機'],['フォーク','','叉子'],['ヘルメット','','安全帽'],['ホテル','','飯店'],['ママ','','媽媽'],['ミルク','','牛奶'],['ムービー','','影片'],['メール','','電子郵件'],['モデル','','模特兒'],['ヤクルト','','養樂多'],['ユニクロ','','UNIQLO（優衣庫）'],['トヨタ','','TOYOTA（豐田）'],['ラーメン','','拉麵'],['リモコン','','遙控器'],['ルール','','規則'],['レモン','','檸檬'],['ロボット','','機器人'],['ワイン','','葡萄酒'],['パン','','麵包']]},
+{id:'p0r',t:'第零堂下・品牌',items:[['イケア','','IKEA 宜家'],['ナイキ','','NIKE 耐吉'],['ソニー','','SONY 索尼'],['トヨタ','','TOYOTA 豐田'],['レゴ','','LEGO 樂高'],['カシオ','','CASIO 卡西歐'],['テスラ','','Tesla 特斯拉'],['ユニクロ','','UNIQLO 優衣庫'],['アップル','','Apple 蘋果'],['サムスン','','Samsung 三星'],['ユーチューブ','','YouTube'],['ネットフリックス','','Netflix'],['キットカット','','KitKat 奇巧'],['ロレックス','','Rolex 勞力士'],['キヤノン','','Canon 佳能（ヤ是大的）'],['スターバックス','','Starbucks 星巴克'],['マクドナルド','','McDonald\'s 麥當勞'],['セブン-イレブン','','7-Eleven 統一超商'],['コカ・コーラ','','Coca-Cola 可口可樂'],['ハーゲンダッツ','','Häagen-Dazs 哈根達斯']]},
+...VG.map((g,i)=>({id:'u1-'+i,t:'第1課・'+g.t,items:g.subs.flatMap(([sn,it])=>it)}))
+];
+const CARDS={};D.forEach(d=>{const seen=new Set();d.items.forEach(([w,r,zh])=>{const id=d.id+':'+w+':'+zh;if(seen.has(id))return;seen.add(id);CARDS[id]={id,w,r,zh,deck:d.t,d:d.id}})});
+
+/* ===== 間隔複習 ===== */
+const IV=[0,1,3,7,14,30],DAY=86400000;
+const SRS=store.get('jpfc-v1',{});const save=()=>store.set('jpfc-v1',SRS);
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const cfg=Object.assign({decks:['u1-0'],dir:'jz',newn:20},store.get('jpfc-cfg',{}));
+const saveCfg=()=>store.set('jpfc-cfg',cfg);
+const inDecks=()=>Object.values(CARDS).filter(c=>cfg.decks.includes(c.d));
+const isDue=c=>SRS[c.id]&&SRS[c.id].due<=Date.now();
+function stats(){const cs=inDecks();$('#stNew').textContent=cs.filter(c=>!SRS[c.id]).length;$('#stDue').textContent=cs.filter(isDue).length;$('#stOk').textContent=cs.filter(c=>SRS[c.id]&&SRS[c.id].b>=4).length;$('#go').disabled=!cs.length;$('#goall').disabled=!cs.length}
+function setupUI(){
+  $('#decks').innerHTML=D.map(d=>`<button type="button" data-v="${d.id}" aria-pressed="${cfg.decks.includes(d.id)}">${d.t}<small>${Object.values(CARDS).filter(c=>c.d===d.id).length}</small></button>`).join('');
+  $$('#decks button').forEach(b=>b.onclick=()=>{const v=b.dataset.v,i=cfg.decks.indexOf(v);i>=0?cfg.decks.splice(i,1):cfg.decks.push(v);b.setAttribute('aria-pressed',i<0);saveCfg();stats()});
+  [['#dir','dir'],['#newn','newn']].forEach(([sel,k])=>$$(sel+' button').forEach(b=>{b.setAttribute('aria-pressed',String(cfg[k])===b.dataset.v);b.onclick=()=>{cfg[k]=k==='newn'?+b.dataset.v:b.dataset.v;$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg()}}));
+  stats();
+}
+
+/* ===== 練習 ===== */
+let Qu=[],total=0,cur=null,flipped=false,res={0:0,1:0,2:0},failed=new Set(),free=false;
+function start(all){const cs=inDecks();free=all;
+  if(all)Qu=shuffle(cs);else{const due=shuffle(cs.filter(isDue)),nw=shuffle(cs.filter(c=>!SRS[c.id])).slice(0,cfg.newn);Qu=[...due,...nw]}
+  if(!Qu.length){$('#resetmsg').textContent='';showMsg();return}
+  total=Qu.length;res={0:0,1:0,2:0};failed=new Set();$('#setup').hidden=true;$('#end').hidden=true;$('#play').hidden=false;next()}
+function showMsg(){$('#go').textContent='今天的都練完了，明天再來';setTimeout(()=>$('#go').textContent='開始今天的練習',2600)}
+const front=c=>cfg.dir==='jz'?`<div class="front">${c.w}</div>`:`<div class="front zh">${c.zh}</div>`;
+function next(){
+  if(!Qu.length){$('#play').hidden=true;$('#end').hidden=false;['0','1','2'].forEach(k=>$('#e'+k).textContent=k==='0'?failed.size:res[k]);return}
+  cur=Qu.shift();flipped=false;const s=SRS[cur.id];
+  $('#pn').textContent=`剩 ${Qu.length+1} 張`;$('#pfill').style.width=((total-Qu.length-1)/total*100)+'%';
+  const say=cur.r||cur.w;
+  $('#card').className='fc';
+  $('#card').innerHTML=`<span class="tag">${cur.deck}</span><span class="box">${s?'第 '+s.b+' 級':'新卡'}</span>${front(cur)}<div class="hintf">想一想，再點一下翻面</div>
+   <div class="back">${cfg.dir==='jz'?'':`<div class="w">${cur.w}</div>`}${cur.r?`<div class="rd">${cur.r}</div>`:''}${cfg.dir==='jz'?`<div class="zh2">${cur.zh}</div>`:''}<div class="sayrow">${sayBtn(say,'再唸一次')}</div></div>`;
+  $('#flip').hidden=false;$('#grade').hidden=true;
+  const b=(SRS[cur.id]||{b:0}).b;$('#nextd').textContent=free?'記錄進度':`${IV[Math.min(b+1,5)]} 天後`;
+  if(cfg.dir==='jz')speak(say);
+}
+function flip(){if(flipped||!cur)return;flipped=true;$('#card').classList.add('flip');$('#flip').hidden=true;$('#grade').hidden=false;if(cfg.dir==='zj')speak(cur.r||cur.w)}
+function grade(g){if(!flipped)return;const s=SRS[cur.id]||{b:0,due:0};
+  if(g===0){s.b=0;s.due=Date.now();failed.add(cur.id);Qu.splice(Math.min(4,Qu.length),0,cur)}
+  else if(g===1){s.b=Math.max(1,s.b);s.due=today0()+DAY}
+  else{s.b=Math.min(s.b+1,5);s.due=today0()+IV[s.b]*DAY}
+  SRS[cur.id]=s;save();res[g]++;next()}
+$('#card').onclick=e=>{if(e.target.closest('.say'))return;flip()};
+$('#card').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}};
+$('#flip').onclick=flip;
+$$('#grade button').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+document.addEventListener('keydown',e=>{if($('#play').hidden)return;if(e.key===' '){e.preventDefault();flip()}else if(['1','2','3'].includes(e.key))grade(+e.key-1)});
+$('#go').onclick=()=>start(false);$('#goall').onclick=()=>start(true);
+$('#quit').onclick=()=>{$('#play').hidden=true;$('#setup').hidden=false;stats()};
+$('#back').onclick=()=>{$('#end').hidden=true;$('#setup').hidden=false;stats()};
+$('#reset').onclick=()=>{let n=0;inDecks().forEach(c=>{if(SRS[c.id]){delete SRS[c.id];n++}});save();stats();$('#resetmsg').textContent=`已清掉 ${n} 張的紀錄`};
+setupUI();
+</script>
+</body>
+</html>

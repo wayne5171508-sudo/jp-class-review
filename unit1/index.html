@@ -16,6 +16,14 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
 button{font:inherit;color:inherit}
 body.nort rt{visibility:hidden}
+
+.say{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;flex:none}
+.say:active{background:var(--note-bg)}
+#saybtn{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--accent);background:var(--note-bg);color:var(--accent);border-radius:99px;padding:1px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
+#saybtn.offm{border-color:var(--line);background:var(--card);color:var(--muted)}
+[data-say]:not(.kc):not(.say){cursor:pointer}
+#saytoast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:12px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#saytoast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -42,7 +50,7 @@ body.nort rt{visibility:hidden}
 button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
 </style>
 <div class="top-in">
-<div class="brand"><h1>第 1 課 はじめまして</h1><div class="r"><button class="rtbtn" id="rtbtn" type="button" aria-pressed="false">隱藏讀音</button><span id="prog">0 / 15</span></div></div>
+<div class="brand"><h1>第 1 課 はじめまして</h1><div class="r"><button id="saybtn" type="button"></button><button class="rtbtn" id="rtbtn" type="button" aria-pressed="false">隱藏讀音</button><span id="prog">0/15</span></div></div>
 <div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><i id="barfill"></i></div>
 <nav class="chips" id="chips" aria-label="小節"></nav>
 </div>
@@ -90,6 +98,7 @@ td.k{font:700 19px/1.4 var(--kana);white-space:nowrap}
 <section class="step on" id="s0">
 <h2>先看地圖<span class="min">預估 4 分</span></h2>
 <p class="lead">這課分 15 小節，一次只看一小節。右上角「隱藏讀音」可以把假名小字藏起來，自己考自己。</p>
+<div class="co note"><b>發音</b>單字卡翻開會自動唸，例句、對話旁的喇叭按一下也會唸。右上角喇叭可以切換「開／慢／關」。用的是手機或電腦內建的日文語音，唸法照講義的假名，音調僅供參考，以老師發音為準。</div>
 <div class="co tip"><b>這課有什麼</b>假名進階（濁音、拗音、促音、長音）、延伸單字 7 組、6 個文法句型、一段動漫本文，最後是 JLPT 宿題。</div>
 <h3>假名是怎麼來的</h3>
 <p>古代日本只有語言、沒有文字，於是直接借用漢字。一開始只借漢字的<span class="mk">發音</span>，不管意思：「やま（山）」寫成「夜麻」，就像中文用「沙發」寫 sofa。這種當注音用的漢字叫「萬葉假名」。</p>
@@ -202,6 +211,7 @@ td.k{font:700 19px/1.4 var(--kana);white-space:nowrap}
 <h2>延伸單字<span class="min">預估 15 分</span></h2>
 <p class="lead">7 組，一次挑一組。字卡正面是單字，點開看讀音和中文。</p>
 <div class="tabs" id="vtabs"></div>
+<p class="lead" style="margin-top:-6px">想用閃卡一張一張背：<a href="https://wayne5171508-sudo.github.io/jp-class-review/flashcards/">單字閃卡</a>（會自動安排複習）</p>
 <div class="tools"><button class="btn" data-vt="open" type="button">全部翻開</button><button class="btn" data-vt="close" type="button">全部蓋住</button><button class="btn" data-vt="shuffle" type="button">洗牌自測</button></div>
 <div id="vcards"></div>
 <div class="co tip trivia" id="ryo" hidden><b>吉田寮（よしだりょう）</b>京大的學生宿舍。1913 年用舊宿舍的木材蓋成，日本現存最古老的大學宿舍。房租每月只要 400 日圓、沒有大門，訪客可以自由走進去、部分房間可以養寵物、舊食堂變成樂團和劇團的表演據點。學生和學校打了好幾年官司，才把宿舍保住。</div>
@@ -357,6 +367,31 @@ body.nozh .dl .zh{visibility:hidden}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ===== 日文發音（裝置內建語音） ===== */
+const SAY={mode:store.get('jp-say','on'),voice:null,ready:false};
+function pickVoice(){try{const vs=speechSynthesis.getVoices();SAY.ready=vs.length>0;SAY.voice=vs.find(v=>/^ja(-|_|$)/i.test(v.lang)&&/Kyoko|O-ren|Google|Nanami|Haruka/i.test(v.name))||vs.find(v=>/^ja(-|_|$)/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+/* 把 {漢字|かな} 換成講義的讀音；助詞 は 唸 wa */
+function sayText(s){return String(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'$2').replace(/<ruby>(.*?)<rt>(.*?)<\/rt><\/ruby>/g,'$2').replace(/<br\s*\/?>/g,'。').replace(/<[^>]+>/g,'').replace(/[〜~]/g,'').replace(/[AB]「/g,'').replace(/[「」]/g,'').replace(/(?<=[^\s　、。「！？])は(?=[\s　、。！？」]|$)/g,'わ').replace(/(^|[\s　])は(?=[\s　])/g,'$1わ').trim()}
+function toast(m){let t=document.getElementById('saytoast');if(!t){t=document.createElement('div');t.id='saytoast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)}
+function speak(text,force){
+  if(SAY.mode==='off'&&!force)return;
+  if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音，換 Chrome 或 Safari 試試看');return}
+  const t=sayText(text);if(!t)return;
+  try{pickVoice();if(SAY.ready&&!SAY.voice)toast('這台裝置找不到日文語音，可以在系統設定加裝日文語音');
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(SAY.voice)u.voice=SAY.voice;u.rate=SAY.mode==='slow'?0.65:0.95;speechSynthesis.speak(u)}catch(e){toast('語音播放失敗')}
+}
+const SAYICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sayBtn=(t,label)=>`<button type="button" class="say" data-say="${String(t).replace(/"/g,'&quot;')}" aria-label="${label||'唸出來'}">${SAYICON}</button>`;
+function sayLabel(){const b=document.getElementById('saybtn');if(!b)return;const m={on:'開',slow:'慢',off:'關'}[SAY.mode];b.innerHTML=SAYICON+' '+m;b.setAttribute('aria-label','發音：'+{on:'正常',slow:'慢速',off:'關閉'}[SAY.mode]+'，點一下切換');b.classList.toggle('offm',SAY.mode==='off')}
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('#saybtn');if(sb){SAY.mode={on:'slow',slow:'off',off:'on'}[SAY.mode];store.set('jp-say',SAY.mode);sayLabel();if(SAY.mode!=='off')speak('はい',true);return}
+  const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.say,true);return}
+  const c=e.target.closest('.kc[data-say]');if(c){if(c.classList.contains('open'))speak(c.dataset.say);return}
+  const d=e.target.closest('[data-say]');if(d)speak(d.dataset.say);
+},false);
+sayLabel();
+
 /* {漢字|かな} → ruby */
 const R=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
 const P=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'$1');
@@ -422,7 +457,7 @@ const STEPS=[['s0','先看地圖'],['s1','濁音・拗音'],['s2','促音・長�
 const done=new Set(store.get('jp1-done',[]));let cur=0;
 STEPS.forEach(([id,t],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=`${i} ${t}`;b.onclick=()=>go(i);$('#chips').appendChild(b)});
 function refresh(){
-  const n=done.size;$('#prog').textContent=`${n} / ${STEPS.length}`;$('#barfill').style.width=(n/STEPS.length*100)+'%';$('.bar').setAttribute('aria-valuenow',n);
+  const n=done.size;$('#prog').textContent=`${n}/${STEPS.length}`;$('#barfill').style.width=(n/STEPS.length*100)+'%';$('.bar').setAttribute('aria-valuenow',n);
   $$('.chip').forEach((c,i)=>{c.classList.toggle('dn',done.has(STEPS[i][0]));c.classList.toggle('cur',i===cur);c.setAttribute('aria-current',i===cur?'step':'false')});
   const d=done.has(STEPS[cur][0]),db=$('#doneb');db.setAttribute('aria-pressed',d);db.textContent=d?'已完成 ✓':'這節讀完了';db.classList.toggle('pri',!d);
   $('#prevb').disabled=cur===0;$('#nextb').disabled=cur===STEPS.length-1;
@@ -449,11 +484,11 @@ function tabs(el,labels,onPick,start=0){el.innerHTML=labels.map((l,i)=>`<button 
 
 /* ===== s1 濁音表、拗音表、對照 ===== */
 const DK=[['が行',['が','ガ','ga'],['ぎ','ギ','gi'],['ぐ','グ','gu'],['げ','ゲ','ge'],['ご','ゴ','go']],['ざ行',['ざ','ザ','za'],['じ','ジ','ji'],['ず','ズ','zu'],['ぜ','ゼ','ze'],['ぞ','ゾ','zo']],['だ行',['だ','ダ','da'],['ぢ','ヂ','ji'],['づ','ヅ','zu'],['で','デ','de'],['ど','ド','do']],['ば行',['ば','バ','ba'],['び','ビ','bi'],['ぶ','ブ','bu'],['べ','ベ','be'],['ぼ','ボ','bo']],['ぱ行',['ぱ','パ','pa'],['ぴ','ピ','pi'],['ぷ','プ','pu'],['ぺ','ペ','pe'],['ぽ','ポ','po']]];
-const cell=([h,k,r])=>`<td><span class="jp" style="font-size:19px">${h} ${k}</span><br><small style="color:var(--muted)">${r}</small></td>`;
+const cell=([h,k,r])=>`<td data-say="${h}"><span class="jp" style="font-size:19px">${h} ${k}</span><br><small style="color:var(--muted)">${r}</small></td>`;
 $('#dkt').innerHTML='<tr><th>行</th><th>a</th><th>i</th><th>u</th><th>e</th><th>o</th></tr>'+DK.map(([n,...c])=>`<tr><th>${n}</th>${c.map(cell).join('')}</tr>`).join('');
 const YO=[['き行',['きゃ','キャ','kya'],['きゅ','キュ','kyu'],['きょ','キョ','kyo']],['ぎ行',['ぎゃ','ギャ','gya'],['ぎゅ','ギュ','gyu'],['ぎょ','ギョ','gyo']],['し行',['しゃ','シャ','sha'],['しゅ','シュ','shu'],['しょ','ショ','sho']],['じ行',['じゃ','ジャ','ja'],['じゅ','ジュ','ju'],['じょ','ジョ','jo']],['ち行',['ちゃ','チャ','cha'],['ちゅ','チュ','chu'],['ちょ','チョ','cho']],['に行',['にゃ','ニャ','nya'],['にゅ','ニュ','nyu'],['にょ','ニョ','nyo']],['ひ行',['ひゃ','ヒャ','hya'],['ひゅ','ヒュ','hyu'],['ひょ','ヒョ','hyo']],['び行',['びゃ','ビャ','bya'],['びゅ','ビュ','byu'],['びょ','ビョ','byo']],['ぴ行',['ぴゃ','ピャ','pya'],['ぴゅ','ピュ','pyu'],['ぴょ','ピョ','pyo']],['み行',['みゃ','ミャ','mya'],['みゅ','ミュ','myu'],['みょ','ミョ','myo']],['り行',['りゃ','リャ','rya'],['りゅ','リュ','ryu'],['りょ','リョ','ryo']]];
 $('#yot').innerHTML='<tr><th>行</th><th>ゃ（ya）</th><th>ゅ（yu）</th><th>ょ（yo）</th></tr>'+YO.map(([n,...c])=>`<tr><th>${n}</th>${c.map(cell).join('')}</tr>`).join('');
-function pairCards(el,list){el.innerHTML=list.map(([a,az,b,bz])=>`<button type="button" class="kc" aria-expanded="false" style="min-height:0"><span class="pc" style="border:0;padding:0;background:none"><span><span class="jp">${a}</span><span class="kd"><small>${az}</small></span></span><i>／</i><span><span class="jp">${b}</span><span class="kd"><small>${bz}</small></span></span></span></button>`).join('');bindCards(el)}
+function pairCards(el,list){el.innerHTML=list.map(([a,az,b,bz])=>`<button type="button" class="kc" aria-expanded="false" data-say="${a}、${b}" style="min-height:0"><span class="pc" style="border:0;padding:0;background:none"><span><span class="jp">${a}</span><span class="kd"><small>${az}</small></span></span><i>／</i><span><span class="jp">${b}</span><span class="kd"><small>${bz}</small></span></span></span></button>`).join('');bindCards(el)}
 pairCards($('#dkp'),[['かき','柿子','かぎ','鑰匙'],['てんき','天氣','でんき','電燈'],['ふた','蓋子','ぶた','豬'],['さる','猴子','ざる','竹簍']]);
 pairCards($('#lp'),[['きて','來','きって','郵票'],['さか','坡','さっか','作家'],['おばさん','阿姨','おばあさん','奶奶'],['ビル','大樓','ビール','啤酒'],['ゆき','雪','ゆうき','勇氣']]);
 
@@ -476,9 +511,9 @@ function Q(it,type){
   return{hint:'這是什麼意思？',q:`<div class="qk">${it.w}</div>${it.r?`<p class="qsub">${it.r}</p>`:''}`,ans:it.zh,opts:distract(it,it.zh,o=>o.zh,near,VOC,sm),kn:0};
 }
 function detail(it){
-  if(it.kind==='k')return `<p class="dt"><b>${it.a}</b>${it.ro}・${it.zh}</p>`;
-  if(it.kind==='n')return `<p class="dt"><b>${it.w}</b>${it.r}<br><span class="dw">${it.who}</span></p>`;
-  return `<p class="dt"><b>${it.w}</b>${it.r||''}<br><span class="dw">${it.zh}・${VG[it.g].t}／${it.sub}</span></p>`;
+  if(it.kind==='k')return `<p class="dt"><b>${it.a}</b>${sayBtn(it.a)}${it.ro}・${it.zh}</p>`;
+  if(it.kind==='n')return `<p class="dt"><b>${it.w}</b>${sayBtn(it.r)}${it.r}<br><span class="dw">${it.who}</span></p>`;
+  return `<p class="dt"><b>${it.w}</b>${sayBtn(it.r||it.w)}${it.r||''}<br><span class="dw">${it.zh}・${VG[it.g].t}／${it.sub}</span></p>`;
 }
 function runQuiz(root,cfg){
   const list=shuffle(cfg.pool).slice(0,cfg.n);let i=0,score=0;const wrong=[];
@@ -509,7 +544,7 @@ function startBtns(el,opts){el.innerHTML=`<div class="tools" style="margin:0">${
 /* ===== s3 假名練習 ===== */
 let kp=0,kpShuf=false;
 function renderKP(){const s=KP[kp];$('#kpnote').textContent=s.note;let items=KPI.filter(x=>x.s===kp);if(kpShuf)items=shuffle(items);
-  $('#kpcards').innerHTML=items.map(x=>`<button type="button" class="kc" aria-expanded="false"><span class="kf" style="font:700 20px/1.4 var(--body)">${x.ro}</span><span class="kq">${x.zh}</span><span class="kd"><span class="ka">${x.a}</span></span></button>`).join('');bindCards($('#kpcards'));
+  $('#kpcards').innerHTML=items.map(x=>`<button type="button" class="kc" aria-expanded="false" data-say="${x.a}"><span class="kf" style="font:700 20px/1.4 var(--body)">${x.ro}</span><span class="kq">${x.zh}</span><span class="kd"><span class="ka">${x.a}</span></span></button>`).join('');bindCards($('#kpcards'));
   startBtns($('#kpquiz'),[{label:`開始小測驗（${Math.min(10,items.length)} 題）`,pool:KPI.filter(x=>x.s===kp),n:10}])}
 tabs($('#kptabs'),KP.map(s=>s.t),i=>{kp=i;kpShuf=false;renderKP()});
 $$('[data-kp]').forEach(b=>b.onclick=()=>{const a=b.dataset.kp;if(a==='shuffle'){kpShuf=true;renderKP();return}setAll($('#kpcards'),a==='open')});
@@ -517,7 +552,7 @@ renderKP();
 
 /* ===== s4 單字 ===== */
 let vg=0,vShuf=false;
-function vcard(x){const kana=x.r?`<span class="kr">${x.r}</span>`:'';return `<button type="button" class="kc" aria-expanded="false"><span class="kf">${x.w}</span><span class="kd">${kana}<span>${x.zh}</span></span></button>`}
+function vcard(x){const kana=x.r?`<span class="kr">${x.r}</span>`:'';return `<button type="button" class="kc" aria-expanded="false" data-say="${x.r||x.w}"><span class="kf">${x.w}</span><span class="kd">${kana}<span>${x.zh}</span></span></button>`}
 function renderV(){const g=VG[vg];let html='';
   if(vShuf){html=`<div class="cards">${shuffle(VOC.filter(x=>x.g===vg)).map(vcard).join('')}</div>`}
   else g.subs.forEach(([sn])=>{html+=`<p class="subh">${sn}</p><div class="cards">${VOC.filter(x=>x.g===vg&&x.sub===sn).map(vcard).join('')}</div>`});
@@ -530,7 +565,7 @@ renderV();
 
 /* ===== s5 名字 ===== */
 let ng=0;
-function renderN(){$('#ncards').innerHTML=NMI.filter(x=>x.g===ng).map(x=>`<button type="button" class="kc" aria-expanded="false"><span class="kf">${x.w}</span><span class="kq">${x.who}</span><span class="kd"><span class="kr">${x.r}</span></span></button>`).join('');bindCards($('#ncards'));
+function renderN(){$('#ncards').innerHTML=NMI.filter(x=>x.g===ng).map(x=>`<button type="button" class="kc" aria-expanded="false" data-say="${x.r}"><span class="kf">${x.w}</span><span class="kq">${x.who}</span><span class="kd"><span class="kr">${x.r}</span></span></button>`).join('');bindCards($('#ncards'));
   startBtns($('#nquiz'),[{label:'這組小測驗',pool:NMI.filter(x=>x.g===ng),n:12},{label:'三組混合（10 題）',pool:NMI,n:10}])}
 tabs($('#ntabs'),NM.map(g=>g.t),i=>{ng=i;renderN()});
 $$('[data-nt]').forEach(b=>b.onclick=()=>setAll($('#ncards'),b.dataset.nt==='open'));
@@ -614,25 +649,27 @@ const GR=[
  B:[['介紹你的朋友（名字＋身分）','講義沒附答案。句型參考：こちらは {私|わたし}の {友|とも}だちです。'],['介紹你的老師：〇〇{先生|せんせい}','講義沒附答案。句型參考：こちらは 〇〇{先生|せんせい}です。'],['對方說「よろしく お{願|ねが}いします」，你回答「我才是，請多指教」','こちらこそ、よろしく お{願|ねが}いします。']],
  C:[['（　　）は {私|わたし}の {母|はは}です。（這位）','こちら'],['A「よろしく お{願|ねが}いします。」B「（　　）、よろしく お{願|ねが}いします。」（我才是）','こちらこそ'],['（　　）は {私|わたし}の ペンです。（東西）','これ'],['こちらは {蘭|らん}さん（　　）お{父|とう}さんです。','の']]}
 ];
-function qaCards(list){return `<div class="qa2">${list.map(([q,a])=>`<div class="qc"><div class="q">${R(q)}</div><div class="a">${R(a)}</div><button type="button" class="btn">看答案</button></div>`).join('')}</div>`}
+const KANA=/[\u3041-\u30ff]/;
+function ansSay(q,a,mode){if(!mode||!KANA.test(a.replace(/\{([^|}]+)\|([^}]+)\}/g,'$2')))return '';if(mode==='C')return sayBtn(q.replace('（　　）',a).replace(/（[^）]*）/g,''));const i=a.lastIndexOf('：');return sayBtn(i>=0?a.slice(i+1):a)}
+function qaCards(list,mode){return `<div class="qa2">${list.map(([q,a])=>`<div class="qc"><div class="q">${R(q)}</div><div class="a">${R(a)}${ansSay(q,a,mode)}</div><button type="button" class="btn">看答案</button></div>`).join('')}</div>`}
 GR.forEach(g=>{
   const el=$('#'+g.id);
   const cols=g.A.map(p=>Array.isArray(p)?`<span class="col">${p.map(x=>`<span>${R(x)}</span>`).join('')}</span>`:`<span class="fix">${R(p)}</span>`).join('');
   el.innerHTML=`<h2>文法 ${g.no}　${g.title}<span class="min">預估 ${g.min} 分</span></h2>
   <div class="conn"><p><b>接續</b>${g.conn}</p><p><b>意思</b>${g.mean}</p></div>
-  <div class="fig">${g.fig.map(l=>`<div class="ln">${R(l)}</div>`).join('')}<p>${g.figNote}</p></div>
-  <h3>例句</h3><div class="ex">${g.ex.map(([j,z])=>`<div><span class="jp">${R(j)}</span><span class="zh">${z}</span></div>`).join('')}</div>
+  <div class="fig">${g.fig.map(l=>`<div class="ln">${R(l)}${sayBtn(l.replace(/<small>.*?<\/small>/g,''))}</div>`).join('')}<p>${g.figNote}</p></div>
+  <h3>例句</h3><div class="ex">${g.ex.map(([j,z])=>`<div><span class="jp">${R(j)}${sayBtn(j)}</span><span class="zh">${z}</span></div>`).join('')}</div>
   <div class="co warn"><b>${g.trap.lab}</b>${g.trap.why}</div>
-  <div class="trap"><div class="x"><small>錯</small>${R(g.trap.x)}</div><div class="o"><small>對</small>${R(g.trap.o)}</div></div>
+  <div class="trap"><div class="x"><small>錯</small>${R(g.trap.x)}</div><div class="o"><small>對</small>${R(g.trap.o)}${sayBtn(g.trap.o)}</div></div>
   ${g.anchor?`<div class="co tip"><b>記憶錨</b>${g.anchor}</div>`:''}
   ${g.jlpt?`<div class="co note"><b>JLPT 考點</b>${g.jlpt}</div>`:''}
   <div class="co note"><b>進階延伸</b>${R(g.ext)}</div>
   ${g.extra?R(g.extra):''}
   <h3>宿題 A　替換練習</h3>
   <div class="build"><div class="cols">${cols}</div><div class="bout" aria-live="polite"></div><button type="button" class="btn pri mk1">隨機組一句</button></div>
-  <h3>宿題 B　寫寫看</h3>${qaCards(g.B)}
-  <h3>宿題 C　填空</h3>${qaCards(g.C)}`;
-  $('.mk1',el).onclick=()=>{$('.bout',el).innerHTML=R(g.A.map(p=>Array.isArray(p)?p[Math.floor(Math.random()*p.length)]:p).join(' ').replace(/ (、|。)/g,'$1'))};
+  <h3>宿題 B　寫寫看</h3>${qaCards(g.B,'B')}
+  <h3>宿題 C　填空</h3>${qaCards(g.C,'C')}`;
+  $('.mk1',el).onclick=()=>{const t=g.A.map(p=>Array.isArray(p)?p[Math.floor(Math.random()*p.length)]:p).join(' ').replace(/ (、|。)/g,'$1');$('.bout',el).innerHTML=R(t)+sayBtn(t);speak(t)};
   $$('.qc',el).forEach(c=>{const b=$('button',c);b.onclick=()=>{const o=c.classList.toggle('open');b.textContent=o?'蓋住':'看答案'}});
 });
 
@@ -673,7 +710,7 @@ const DL=[
 ['','{小宇|シャオユー}','{煉獄|れんごく}さんは {炭治郎|たんじろう}さんの {先生|せんせい}ですか。','煉獄先生是炭治郎的老師嗎？'],
 ['','{煉獄|れんごく}','うむ！ {炭治郎|たんじろう}は {自慢|じまん}の {後輩|こうはい}です！','嗯！炭治郎是我引以為傲的後輩！'],
 ['','{小宇|シャオユー}','わたしは {煉獄|れんごく}さんの ファンです！ {推|お}しです！','我是煉獄先生的粉絲！他是我的推！']];
-$('#dlg').innerHTML=DL.map(([,sp,j,z],i)=>`<div class="dl"><span class="no">${i+1}</span><div><span class="sp">${R(sp)}</span><span class="jp">${R(j)}</span><span class="zh">${z}</span></div></div>`).join('');
+$('#dlg').innerHTML=DL.map(([,sp,j,z],i)=>`<div class="dl"><span class="no">${i+1}</span><div><span class="sp">${R(sp)}</span>${sayBtn(j)}<span class="jp">${R(j)}</span><span class="zh">${z}</span></div></div>`).join('');
 
 /* ===== s13 JLPT ===== */
 const JQ=[
