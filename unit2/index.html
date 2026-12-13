@@ -492,7 +492,7 @@ const N8=['1','2','3','6','8','10','何'];
 C4.h.forEach(([k,lab,desc,mu],ci)=>NG.push({id:'c'+k,t:lab,mu,items:C4.rows.filter(r=>!(ci===0&&r[0]==='？')).map(r=>{const v=r[ci+1],hl=v.endsWith('*')?1:0;return[r[0]==='？'?'何'+k:(ci===0&&r[0]==='10'?'10':r[0]+k),v.replace('*',''),desc,hl]})}));
 C8.forEach(([k,kana,desc,eg,mu,rs])=>NG.push({id:'c'+k,t:'〜'+k+'（'+kana+'）',mu,items:rs.map((v,i)=>[N8[i]+k,v.replace('*',''),desc+'：'+eg,v.endsWith('*')?1:0])}));
 const NUMI=[];NG.forEach(g=>g.items.forEach(([w,r,zh,hl,x],i)=>NUMI.push({id:`m-${g.id}-${i}`,w,r,zh:zh||'',hl:!!hl,x:x||[],g:g.id,gt:g.t,mu:g.mu,kind:'m'})));
-NUMI.forEach(x=>{if(x.w==='4分')x.mu=0});
+NUMI.forEach(x=>{if(x.w==='4分'||x.w==='4杯')x.mu=0});
 
 /* ===== 小節與進度 ===== */
 const STEPS=[['s0','先看地圖'],['s1','單字'],['s2','名字讀音'],['s3','數字'],['s4','時間'],['s5','數詞・量詞'],['s6','文法①'],['s7','文法②'],['s8','文法③'],['s9','文法④'],['s10','文法⑤'],['s11','文法⑥'],['s12','文法⑦'],['s13','本文'],['s14','JLPT 宿題'],['s15','總抽考'],['s16','閃卡']];
@@ -624,7 +624,7 @@ const GR=[
  pre:`<h3>こ・そ・あ・ど 總表：東西和地點離誰近？</h3><div class="tw"><table><tr><th></th><th>離我近</th><th>離你近</th><th>兩人都遠</th><th>哪</th></tr><tr><th>東西</th><td class="k">これ</td><td class="k">それ</td><td class="k">あれ</td><td class="k">どれ</td></tr><tr><th>＋名詞</th><td class="k">この</td><td class="k">その</td><td class="k">あの</td><td class="k">どの</td></tr><tr><th>地點</th><td class="k">ここ</td><td class="k">そこ</td><td class="k">あそこ</td><td class="k">どこ</td></tr><tr><th>方向・禮貌</th><td class="k">こちら</td><td class="k">そちら</td><td class="k">あちら</td><td class="k">どちら</td></tr><tr><th>口語</th><td class="k">こっち</td><td class="k">そっち</td><td class="k">あっち</td><td class="k">どっち</td></tr></table></div><div class="mini" data-mini="kosoado"></div>`,
  conn:'これ・それ・あれ ＋ は ＋ N です｜この・その・あの ＋ N',
  mean:'這個・那個・那個（遠）。',
- fig:['<b class="pt">これ</b><small>離我近</small>　<b class="pt">それ</b><small>離你近</small>　<b class="pt">あれ</b><small>兩人都遠</small>','<b class="pt2">この</b> {本|ほん} <small>＝ これ ＋名詞</small>　どれ／どの N'],
+ fig:['<b class="pt">これ</b><small>離我近</small>　<b class="pt">それ</b><small>離你近</small>　<b class="pt">あれ</b><small>兩人都遠</small>','<b class="pt2">この</b> {本|ほん} <small>＝ これ ＋名詞　どれ／どの N</small>'],
  figNote:'こ・そ・あ・ど 四兄弟：東西（これ）、名詞前（この）、地點（ここ）都照這個規則。',
  ex:[['これは ラーメンです。','這是拉麵。'],['その かばんは {誰|だれ}の ですか。','那個包包是誰的？（kaban 來自「夾板」，古代僧侶用來帶書信板箱）'],['あそこは {本屋|ほんや}です。','那裡是書店。']],
  trap:{lab:'注意',x:'これ {本|ほん}は いくらですか。',o:'この {本|ほん}は いくらですか。',why:'後面有名詞就用 この；沒有名詞才用 これ。'},
