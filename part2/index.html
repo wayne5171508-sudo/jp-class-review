@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日文課第零堂下複習</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="日文入門課「第零堂 下」片假名的互動複習頁。講義拆成 9 個小節，每節有可翻開的片假名字卡（字源、外來語單字）、小測驗、易混淆對照，最後有 20 題品牌大挑戰和總抽考。重點用紅黃藍標色，可打勾記錄進度，手機和電腦都能用。類似閃卡加測驗的學習 app。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{/* 版面：上方進度與小節列，中間一次一小節，下方固定翻頁。紅=易錯 黃=梗 藍=重點 綠=答對 */--bg:#f5f3fb;--card:#fff;--ink:#241f3f;--muted:#6a6585;--line:#e2deef;--accent:#5a49d6;--on-accent:#fff;--sakura:#d63c72;--warn:#c52f3c;--warn-bg:#fdebed;--mark:#ffe36a;--tip-bg:#fff6cc;--note-bg:#ece9ff;--ok:#16794f;--ok-bg:#e0f4ea;--kana:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans TC',sans-serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--warn:#ff939b;--warn-bg:#3d1f2c;--mark:#6f5f05;--tip-bg:#37320f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--warn:#ff939b;--warn-bg:#3d1f2c;--mark:#6f5f05;--tip-bg:#37320f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 8px}
+.top-in{max-width:760px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.brand h1{margin:0;font:700 17px/1.3 var(--kana)}
+.brand span{font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:var(--line);margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font:500 14px/1.6 var(--kana);cursor:pointer;white-space:nowrap}
+.chip.cur{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip.dn::after{content:" ✓";color:var(--ok)}
+.chip.cur.dn::after{color:var(--on-accent)}
+.chip:focus-visible,.btn:focus-visible,.kc:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
+</style>
+<div class="top-in">
+<div class="brand"><h1>日文課 第零堂 下</h1><span id="prog">已完成 0 / 9</span></div>
+<div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i id="barfill"></i></div>
+<nav class="chips" id="chips" aria-label="小節"></nav>
+</div>
+</header>
+
+<main>
+<style>
+main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+.step{display:none}.step.on{display:block}
+.step h2{margin:4px 0 4px;font:700 28px/1.3 var(--kana)}
+.min{display:inline-block;margin-left:8px;vertical-align:middle;font:500 12px/1.6 var(--body);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.lead{margin:0 0 14px;color:var(--muted)}
+h3{margin:26px 0 10px;font-size:17px}
+.co{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid;font-size:15px}
+.co b:first-child{margin-right:6px}
+.co.warn{background:var(--warn-bg);border-color:var(--warn)}.co.warn b:first-child{color:var(--warn)}
+.co.tip{background:var(--tip-bg);border-color:#e0b800}
+.co.note{background:var(--note-bg);border-color:var(--accent)}.co.note b:first-child{color:var(--accent)}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);border-radius:2px}
+.jp{font-family:var(--kana);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+.tc .big{font:700 30px/1.3 var(--kana)}
+.tc p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.tc .hi{color:var(--accent)}.tc .ka{color:var(--sakura)}
+.cmp{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cmp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;font:700 24px/1.3 var(--kana);text-align:center}
+.cmp small{display:block;font:500 12px var(--body);color:var(--muted)}
+</style>
+
+<section class="step on" id="s0">
+<h2>先看地圖<span class="min">預估 2 分</span></h2>
+<p class="lead">片假名 46 個，發音跟平假名一模一樣，只是換一種寫法。這頁拆成 9 小節，一次只看一小節。</p>
+
+<h3>片假名是怎麼來的</h3>
+<div class="tri">
+<div class="tc"><div class="big"><span class="hi">阿</span> → <span class="ka">ア</span></div><p>取「阝」</p></div>
+<div class="tc"><div class="big"><span class="hi">伊</span> → <span class="ka">イ</span></div><p>取「亻」</p></div>
+<div class="tc"><div class="big"><span class="hi">加</span> → <span class="ka">カ</span></div><p>取「力」</p></div>
+</div>
+<p>片假名＝取漢字的<span class="mk">一部分</span>。平假名是把漢字寫成草書，片假名是把漢字「切一塊」下來，所以直直的、有稜角。</p>
+<h3>發音完全一樣</h3>
+<div class="cmp"><div>あ＝ア<small>a</small></div><div>か＝カ<small>ka</small></div><div>し＝シ<small>shi</small></div><div>ふ＝フ<small>fu</small></div></div>
+<p>46 個音跟平假名一模一樣。濁音、拗音的規則也一樣：ガ、パ、キャ、シュ…</p>
+
+<div class="co warn"><b>先記住最容易錯的兩組</b>シ（shi）和 ツ（tsu），ソ（so）和 ン（n）。第 6 小節會專門練。</div>
+<div class="co tip"><b>學法</b>大量記憶？大拆小，Divide and Conquer。每個小節練到熟，先練自己熟悉的副歌，再練主歌，整個樂譜就會彈了。</div>
+<div class="co note"><b>怎麼用</b>預估全部約 44 分鐘，可以拆成 3 輪。第 1 輪：小節 0 到 2。第 2 輪：3 到 5。第 3 輪：6 到 8。</div>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--note-bg);border-color:var(--accent);color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;align-items:start}
+.cards.br{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.kc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:92px;display:block;width:100%}
+.kc .kh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kc .kf{font:700 46px/1.2 var(--kana)}
+.kc .kr{font:700 22px/1 var(--body);color:var(--accent);visibility:hidden}
+.kc .kd{display:none;margin-top:6px;font-size:14px;line-height:1.55}
+.kc.open{border-color:var(--accent)}
+.kc.open .kr{visibility:visible}.kc.open .kd{display:block}
+.kc .km{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.kc .ks{display:block;color:var(--muted)}
+.kc .kw{display:block;margin-top:4px;color:var(--muted)}
+.kc .kw b{font-family:var(--kana);color:var(--ink)}
+.kc.wide{min-height:0}
+.kc .bn{font:700 18px/1.4 var(--body)}.kc .st{color:#d59a00;font-size:13px;white-space:nowrap}
+.kc .bz{display:block;color:var(--muted);font-size:14px}
+.kc .ba{display:block;font:700 26px/1.4 var(--kana);color:var(--accent)}
+</style>
+
+<section class="step" id="s1">
+<h2>ア・カ行<span class="min">預估 5 分</span></h2>
+<p class="lead">先看字、大聲唸，再點開對答案。每個字都有字源和一個外來語單字。</p>
+<div class="co tip"><b>注意</b>イカ（花枝）和 ウニ（海膽）是和語，不是外來語，只是習慣用片假名寫。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s1" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s1" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s1" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s1"></div>
+<h3>小測驗</h3>
+<div data-quiz="s1"></div>
+</section>
+
+<section class="step" id="s2">
+<h2>サ・タ行<span class="min">預估 5 分</span></h2>
+<p class="lead">這一行有 シ 和 ツ，最容易錯。</p>
+<div class="co warn"><b>シ 和 ツ</b>シ 笑嘻嘻往上揚。ツ 水往下流。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s2" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s2" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s2" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s2"></div>
+<h3>小測驗</h3>
+<div data-quiz="s2"></div>
+</section>
+
+<section class="step" id="s3">
+<h2>ナ・ハ行<span class="min">預估 5 分</span></h2>
+<p class="lead">單字大多是生活用品，很好連結。</p>
+<div class="tools"><button class="btn" data-act="open" data-g="s3" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s3" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s3" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s3"></div>
+<h3>小測驗</h3>
+<div data-quiz="s3"></div>
+</section>
+
+<section class="step" id="s4">
+<h2>マ・ヤ行<span class="min">預估 5 分</span></h2>
+<p class="lead">這一組有幾個很好記的梗。</p>
+<div class="co tip"><b>ミ</b>就是「三」斜著寫，很好記。</div>
+<div class="co warn"><b>ユ 和 コ</b>很像。ユ 下面那橫比較長，往右伸出去。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s4" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s4" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s4" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s4"></div>
+<h3>小測驗</h3>
+<div data-quiz="s4"></div>
+</section>
+
+<section class="step" id="s5">
+<h2>ラ・ワ行・ン<span class="min">預估 5 分</span></h2>
+<p class="lead">最後一組，過完就湊齊 46 個。</p>
+<div class="co warn"><b>ン 和 ソ</b>ン 的第二筆由下往上挑。</div>
+<div class="co tip"><b>ロ 和 ヲ</b>ロ 就是漢字「口」。ヲ 現在幾乎只用平假名「を」，很少用到。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s5" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s5" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s5" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s5"></div>
+<h3>小測驗</h3>
+<div data-quiz="s5"></div>
+</section>
+
+<style>
+.pairs{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.pr .two{display:flex;gap:14px}
+.pr .two div{text-align:center}
+.pr .jp{font-size:40px;line-height:1.2;display:block}
+.pr small{color:var(--muted);font-size:12px}
+.pr p{margin:0;font-size:14.5px}
+</style>
+<section class="step" id="s6">
+<h2>易混淆<span class="min">預估 4 分</span></h2>
+<p class="lead">片假名最難的就是這幾組。差別都在一個小地方。</p>
+<div class="co warn"><b>口訣</b>シ・ン「臉朝左上看」，最後一筆往上挑。ツ・ソ「臉朝下看」，最後一筆往下撇。</div>
+<div class="pairs" id="pairs"></div>
+<div class="co tip"><b>寫的時候</b>日本人也會寫錯。寫的時候注意筆順，就分得出來。</div>
+<h3>小測驗</h3>
+<p class="lead">選項裡會放進長得像的那個字。</p>
+<div data-quiz="s6"></div>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sl{font-size:14px;color:var(--muted);margin:10px 0 2px}
+.note-s{font-size:14px;color:var(--muted);margin:0 0 10px;min-height:1.5em}
+.rule{display:grid;gap:8px;margin:10px 0}
+.rule div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:15px}
+.rule b{color:var(--accent);margin-right:6px}
+.rule .jp{font-size:20px}
+</style>
+<section class="step" id="s7">
+<h2>品牌大挑戰<span class="min">預估 8 分</span></h2>
+<p class="lead">把英文品牌寫成片假名，20 題，★ 越多越難。先在心裡想一遍，再點開看答案。</p>
+<h3>解題祕訣</h3>
+<div class="rule">
+<div><b>1</b>日文沒有單獨的子音，要加母音。<span class="jp">Nike → ナ・イ・キ</span></div>
+<div><b>2</b>拉長的音寫「ー」。<span class="jp">Sony → ソ・ニー</span></div>
+<div><b>3</b>停一拍寫小的「ッ」。<span class="jp">Apple → ア・ッ・プ・ル</span></div>
+</div>
+<div class="sl">難度</div>
+<div class="seg" id="blv">
+<button type="button" data-v="0" aria-pressed="true">全部 20 題</button>
+<button type="button" data-v="1" aria-pressed="false">★</button>
+<button type="button" data-v="2" aria-pressed="false">★★</button>
+<button type="button" data-v="3" aria-pressed="false">★★★</button>
+<button type="button" data-v="4" aria-pressed="false">★★★★</button>
+</div>
+<div class="tools"><button class="btn" id="bopen" type="button">全部翻開</button><button class="btn" id="bclose" type="button">全部蓋住</button><button class="btn" id="bshuf" type="button">洗牌自測</button></div>
+<div class="cards br" id="brands"></div>
+<h3>小測驗</h3>
+<div data-quiz="s7"></div>
+</section>
+
+<section class="step" id="s8">
+<h2>總抽考<span class="min">預估 5 分</span></h2>
+<p class="lead">最後一關。錯過的字會被記下來，之後可以只練錯題。</p>
+<div id="fsetup">
+<div class="sl">範圍</div>
+<div class="seg" data-seg="scope">
+<button type="button" data-v="sei" aria-pressed="true">片假名 46 個</button>
+<button type="button" data-v="pairs" aria-pressed="false" id="pairbtn">易混淆</button>
+<button type="button" data-v="brand" aria-pressed="false">品牌 20 題</button>
+<button type="button" data-v="wrong" aria-pressed="false" id="wrongbtn">我錯過的（0）</button>
+</div>
+<div class="sl">題型</div>
+<div class="seg" data-seg="type">
+<button type="button" data-v="read" aria-pressed="true">看字選音</button>
+<button type="button" data-v="src" aria-pressed="false">看字源選字</button>
+<button type="button" data-v="word" aria-pressed="false">看單字猜意思</button>
+<button type="button" data-v="brand" aria-pressed="false">看英文選片假名</button>
+<button type="button" data-v="brand2" aria-pressed="false">看片假名選品牌</button>
+</div>
+<div class="sl">題數</div>
+<div class="seg" data-seg="n">
+<button type="button" data-v="10" aria-pressed="true">10 題</button>
+<button type="button" data-v="20" aria-pressed="false">20 題</button>
+</div>
+<p class="note-s" id="fnote"></p>
+<button class="btn pri" id="fgo" type="button">開始抽考</button>
+</div>
+<div id="fbox"></div>
+</section>
+</main>
+
+<nav class="pager" aria-label="翻頁">
+<style>
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pg{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.pg .btn{padding:8px 16px}.pg .btn:disabled{opacity:.4;cursor:default}
+#nextb{justify-self:end}#prevb{justify-self:start}
+#doneb{font-weight:700}
+.qs0{display:flex;gap:8px;flex-wrap:wrap}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.qh{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.qk{font:700 76px/1.3 var(--kana);text-align:center}
+.qk.sm{font-size:34px;word-break:break-all}.qk.kana{font-family:var(--kana)}
+.hint{margin:6px 0;color:var(--muted);font-size:14px;text-align:center}
+.mq{font:500 20px/1.6 var(--body);text-align:center;margin:8px 0 14px;padding:8px;border-radius:12px;background:var(--tip-bg)}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 6px;font:700 22px/1.2 var(--body);cursor:pointer;word-break:break-all}
+.opt.kn{font:700 34px/1.2 var(--kana)}
+.opt.long{font:700 16px/1.4 var(--kana)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.bad{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.qf p{margin:6px 0}.good{color:var(--ok);font-weight:700}.miss{color:var(--warn);font-weight:700}
+.dt{font-size:15px}.dt b{font:700 22px var(--kana);margin-right:6px}.dw{color:var(--muted)}
+.dp{font-size:14px;background:var(--note-bg);border-radius:10px;padding:6px 10px}
+.qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.score{font:700 30px/1.3 var(--kana);margin:0}
+.wl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.wc{background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:2px 12px;font-size:14px}
+.wc b{font:700 24px var(--kana);margin-right:6px}
+</style>
+<div class="pg"><button class="btn" id="prevb" type="button">上一節</button><button class="btn" id="doneb" type="button" aria-pressed="false">這節讀完了</button><button class="btn pri" id="nextb" type="button">下一節</button></div>
+</nav>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 資料：全部來自講義。欄位：字、羅馬字、字源漢字、取法、梗、單字、中文、英文、備註 */
+const RAW={
+s1:[['ア','a','阿','取「阝」','','アイス','冰淇淋','ice cream',''],['イ','i','伊','取「亻」','','イカ','花枝','','和語，不是外來語'],['ウ','u','宇','取「宀」','','ウニ','海膽','','和語，不是外來語'],['エ','e','江','取「工」','','エアコン','冷氣','air conditioner',''],['オ','o','於','取「方」','','オレンジ','柳橙','orange',''],['カ','ka','加','取「力」','','カメラ','相機','camera',''],['キ','ki','幾','全字簡化','','キウイ','奇異果','kiwi',''],['ク','ku','久','取「⺈」','','クラス','班級','class',''],['ケ','ke','介','取「𠆢」','','ケーキ','蛋糕','cake',''],['コ','ko','己','取上半','','コーラ','可樂','cola','']],
+s2:[['サ','sa','散','取「龷」','','サラダ','沙拉','salad',''],['シ','shi','之','全字簡化','笑嘻嘻 往上','シール','貼紙','seal',''],['ス','su','須','全字簡化','スシロ','スキー','滑雪','ski',''],['セ','se','世','全字簡化','','セーター','毛衣','sweater',''],['ソ','so','曽','取「丷」','','ソファ','沙發','sofa',''],['タ','ta','多','取「夕」','','タクシー','計程車','taxi',''],['チ','chi','千','全字簡化','','チーズ','起司','cheese',''],['ツ','tsu','川','全字簡化','水往下流','ツアー','旅行團','tour',''],['テ','te','天','全字簡化','','テレビ','電視','television',''],['ト','to','止','取「卜」','','トヨタ','TOYOTA（豐田）','','']],
+s3:[['ナ','na','奈','取「大」','','ナイフ','刀子','knife',''],['ニ','ni','二','全字簡化','','ニュース','新聞','news',''],['ヌ','nu','奴','取「又」','','ヌードル','麵','noodle',''],['ネ','ne','祢','取「礻」','穿衣服 → 領帶','ネクタイ','領帶','necktie',''],['ノ','no','乃','取「丿」','','ノート','筆記本','notebook',''],['ハ','ha','八','全字簡化','','ハム','火腿','ham',''],['ヒ','hi','比','取「匕」','','ヒーター','暖氣機','heater',''],['フ','fu','不','取上半','','フォーク','叉子','fork',''],['ヘ','he','部','取「阝」','','ヘルメット','安全帽','helmet',''],['ホ','ho','保','取「木」','聖誕老人 hohoho','ホテル','飯店','hotel','']],
+s4:[['マ','ma','末','取上半','媽媽','ママ','媽媽','Mom',''],['ミ','mi','三','全字簡化','三 斜著寫','ミルク','牛奶','milk',''],['ム','mu','牟','取「厶」','','ムービー','影片','movie',''],['メ','me','女','全字簡化','「美」女 腳交叉','メール','電子郵件','mail',''],['モ','mo','毛','全字簡化','','モデル','模特兒','model',''],['ヤ','ya','也','全字簡化','','ヤクルト','養樂多','Yakult',''],['ユ','yu','由','全字簡化','','ユニクロ','UNIQLO（優衣庫）','',''],['ヨ','yo','与','取上半','視力檢查 左看成右','トヨタ','TOYOTA（豐田）','','']],
+s5:[['ラ','ra','良','取上半','','ラーメン','拉麵','','源自中文'],['リ','ri','利','取「刂」','','リモコン','遙控器','remote control',''],['ル','ru','流','取「儿」','','ルール','規則','rule',''],['レ','re','礼','取「乚」','','レモン','檸檬','lemon',''],['ロ','ro','呂','取「口」','就是漢字「口」','ロボット','機器人','robot',''],['ワ','wa','和','取「口」','','ワイン','葡萄酒','wine',''],['ヲ','o','乎','全字簡化','','','','','幾乎只當助詞「を」，現代很少用'],['ン','n','','來源有多種說法','第二筆由下往上挑','パン','麵包','pão（葡語）','']]
+};
+const G={},ALL={};
+for(const g in RAW){G[g]=RAW[g].map(([k,r,o,how,m,w,zh,en,note])=>({k,r,o,how,m,w,zh,en,note,g}));G[g].forEach(x=>ALL[x.k]=x)}
+const SEI=Object.values(G).flat();
+const BR=[[1,'IKEA','宜家','イケア',''],[1,'NIKE','耐吉','ナイキ',''],[1,'SONY','索尼','ソニー',''],[1,'TOYOTA','豐田','トヨタ',''],[1,'LEGO','樂高','レゴ',''],[2,'CASIO','卡西歐','カシオ',''],[2,'Tesla','特斯拉','テスラ',''],[2,'UNIQLO','優衣庫','ユニクロ',''],[2,'Apple','蘋果','アップル',''],[2,'Samsung','三星','サムスン',''],[3,'YouTube','','ユーチューブ',''],[3,'Netflix','','ネットフリックス',''],[3,'KitKat','奇巧','キットカット',''],[3,'Rolex','勞力士','ロレックス',''],[3,'Canon','佳能','キヤノン','ヤ是大的！'],[4,'Starbucks','星巴克','スターバックス',''],[4,'McDonald\'s','麥當勞','マクドナルド',''],[4,'7-Eleven','統一超商','セブン-イレブン',''],[4,'Coca-Cola','可口可樂','コカ・コーラ',''],[4,'Häagen-Dazs','哈根達斯','ハーゲンダッツ','']].map(([st,en,zh,k,note],i)=>({n:i+1,st,en,zh,k,note,brand:true}));
+const PAIRS=[['シ','ツ','シ 的點「橫著排」，最後一筆由下往上。ツ 的點「直著排」，最後一筆由上往下'],['ソ','ン','ソ 兩筆都從上往下。ン 第二筆由下往上挑'],['ク','ケ','ケ 多一橫往右伸出去'],['ク','タ','タ 裡面多一點'],['ワ','ウ','ウ 頭上多一點'],['ス','ヌ','ヌ 中間多一點'],['ア','マ','ア 第二筆直直往下，マ 往右下勾'],['チ','テ','チ 頭上撇，テ 頭上一橫'],['ユ','コ','ユ 下面那橫比較長，往右伸出去']];
+const PART={},PN={};
+PAIRS.forEach(([a,b,t])=>{(PART[a]=PART[a]||[]).push(b);(PART[b]=PART[b]||[]).push(a);PN[a]=(PN[a]?PN[a]+' ／ ':'')+t;PN[b]=(PN[b]?PN[b]+' ／ ':'')+t});
+const PAIRSET=Object.keys(PART).map(k=>ALL[k]);
+
+/* 小節與進度 */
+const STEPS=[['s0','先看地圖'],['s1','ア・カ行'],['s2','サ・タ行'],['s3','ナ・ハ行'],['s4','マ・ヤ行'],['s5','ラ・ワ・ン'],['s6','易混淆'],['s7','品牌大挑戰'],['s8','總抽考']];
+const done=new Set(store.get('jp0b-done',[]));let cur=0;
+const chipsEl=$('#chips');
+STEPS.forEach(([id,t],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=`${i} ${t}`;b.onclick=()=>go(i);chipsEl.appendChild(b)});
+$('.bar').setAttribute('aria-valuemax',STEPS.length);
+function refresh(){
+  const n=done.size;$('#prog').textContent=`已完成 ${n} / ${STEPS.length}`;$('#barfill').style.width=(n/STEPS.length*100)+'%';
+  $('.bar').setAttribute('aria-valuenow',n);
+  $$('.chip').forEach((c,i)=>{c.classList.toggle('dn',done.has(STEPS[i][0]));c.classList.toggle('cur',i===cur);c.setAttribute('aria-current',i===cur?'step':'false')});
+  const d=done.has(STEPS[cur][0]);const db=$('#doneb');db.setAttribute('aria-pressed',d);db.textContent=d?'已完成 ✓':'這節讀完了';db.classList.toggle('pri',!d);
+  $('#prevb').disabled=cur===0;$('#nextb').disabled=cur===STEPS.length-1;
+}
+function go(i,scroll=true){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));
+  $$('.step').forEach(s=>s.classList.toggle('on',s.id===STEPS[cur][0]));
+  refresh();
+  const c=$$('.chip')[cur];if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});
+  if(scroll)window.scrollTo({top:0});
+  try{history.replaceState(null,'','#'+STEPS[cur][0])}catch(e){}
+}
+$('#prevb').onclick=()=>go(cur-1);$('#nextb').onclick=()=>go(cur+1);
+$('#doneb').onclick=()=>{const id=STEPS[cur][0];done.has(id)?done.delete(id):done.add(id);store.set('jp0b-done',[...done]);refresh()};
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
+/* 字卡 */
+const wordLine=it=>it.w?`<span class="kw"><b>${it.w}</b> ${it.zh}${it.en?'・'+it.en:''}</span>`:'';
+function cardHTML(it){const src=it.o?`字源：${it.o}，${it.how}`:it.how;return `<button type="button" class="kc" aria-expanded="false"><span class="kh"><span class="kf">${it.k}</span><span class="kr">${it.r}</span></span><span class="kd">${it.m?`<span class="km">${it.m}</span>`:''}<span class="ks">${src}</span>${wordLine(it)}${it.note?`<span class="kw">${it.note}</span>`:''}</span></button>`}
+function bindCards(box){$$('.kc',box).forEach(c=>c.onclick=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)})}
+function renderCards(g,shuf){const box=$(`[data-cards="${g}"]`);const items=shuf?shuffle(G[g]):G[g];box.innerHTML=items.map(cardHTML).join('');bindCards(box)}
+Object.keys(G).forEach(g=>renderCards(g));
+$$('.tools .btn[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,a=b.dataset.act,box=$(`[data-cards="${g}"]`);
+  if(a==='shuffle'){renderCards(g,true);return}
+  $$('.kc',box).forEach(c=>{const o=a==='open';c.classList.toggle('open',o);c.setAttribute('aria-expanded',o)})});
+
+/* 易混淆 */
+$('#pairs').innerHTML=PAIRS.map(([a,b,t])=>`<div class="pr"><div class="two"><div><span class="jp">${a}</span><small>${ALL[a].r}</small></div><div><span class="jp">${b}</span><small>${ALL[b].r}</small></div></div><p>${t}</p></div>`).join('');
+
+/* 品牌卡 */
+const BS={lv:0,shuf:false};
+function brandCard(b){return `<button type="button" class="kc wide" aria-expanded="false"><span class="kh"><span class="bn">${b.n}. ${b.en}</span><span class="st">${'★'.repeat(b.st)}</span></span>${b.zh?`<span class="bz">${b.zh}</span>`:''}<span class="kd"><span class="ba">${b.k}</span>${b.note?`<span class="kw">${b.note}</span>`:''}</span></button>`}
+function renderBrands(){let l=BR.filter(b=>!BS.lv||b.st===BS.lv);if(BS.shuf)l=shuffle(l);const box=$('#brands');box.innerHTML=l.map(brandCard).join('');bindCards(box)}
+$$('#blv button').forEach(b=>b.onclick=()=>{BS.lv=+b.dataset.v;BS.shuf=false;$$('#blv button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderBrands()});
+$('#bopen').onclick=()=>$$('#brands .kc').forEach(c=>{c.classList.add('open');c.setAttribute('aria-expanded',true)});
+$('#bclose').onclick=()=>$$('#brands .kc').forEach(c=>{c.classList.remove('open');c.setAttribute('aria-expanded',false)});
+$('#bshuf').onclick=()=>{BS.shuf=true;renderBrands()};
+renderBrands();
+
+/* 測驗 */
+const wrongSet=new Set(store.get('jp0b-wrong',[]));
+const addWrong=it=>{if(it.brand)return;wrongSet.add(it.k);store.set('jp0b-wrong',[...wrongSet]);wrongCount()};
+const delWrong=it=>{if(it.brand)return;wrongSet.delete(it.k);store.set('jp0b-wrong',[...wrongSet]);wrongCount()};
+function wrongCount(){const b=$('#wrongbtn');if(b)b.textContent=`我錯過的（${wrongSet.size}）`}
+function optsBy(it,uni,f){const s=[it[f]];for(const u of shuffle(uni)){if(s.length>=4)break;if(u[f]&&!s.includes(u[f]))s.push(u[f])}return shuffle(s)}
+function optsKana(it,uni,pt){const s=[it.k];if(pt)(PART[it.k]||[]).forEach(p=>{if(!s.includes(p)&&s.length<4)s.push(p)});for(const u of shuffle(uni)){if(s.length>=4)break;if(!s.includes(u.k))s.push(u.k)}return shuffle(s)}
+function optsRead(it,uni,pt){const s=[it.r];if(pt)(PART[it.k]||[]).forEach(p=>{const x=ALL[p];if(x&&!s.includes(x.r)&&s.length<4)s.push(x.r)});for(const u of shuffle(uni)){if(s.length>=4)break;if(!s.includes(u.r))s.push(u.r)}return shuffle(s)}
+function build(it,type,uni,pt){
+  if(type==='brand')return{hint:'這個品牌的片假名怎麼寫？',q:`<div class="qk sm">${it.en}</div><p class="hint">${it.zh||''} ${'★'.repeat(it.st)}</p>`,opts:optsBy(it,uni,'k'),ans:it.k,cls:'long'};
+  if(type==='brand2')return{hint:'這是哪個品牌？',q:`<div class="qk sm kana">${it.k}</div><p class="hint">${'★'.repeat(it.st)}</p>`,opts:optsBy(it,uni,'en'),ans:it.en,cls:'long'};
+  if(type==='src'&&it.o)return{hint:'字源是哪個字？',q:`<p class="mq">字源：${it.o}，${it.how}</p>`,opts:optsKana(it,uni,pt),ans:it.k,cls:'kn'};
+  if(type==='word'&&it.w)return{hint:'這個外來語是什麼意思？',q:`<div class="qk sm kana">${it.w}</div>`,opts:optsBy(it,uni.filter(x=>x.w),'zh'),ans:it.zh,cls:'long'};
+  return{hint:'先大聲唸出來，再選答案',q:`<div class="qk">${it.k}</div>`,opts:optsRead(it,uni,pt),ans:it.r,cls:''};
+}
+function detail(it,pt){
+  if(it.brand)return `<p class="dt"><b>${it.k}</b>${it.en} ${it.zh||''}</p>${it.note?`<p class="dp">${it.note}</p>`:''}`;
+  const src=it.o?`字源：${it.o}，${it.how}`:(it.how||'');
+  return `<p class="dt"><b>${it.k}</b>${it.r}${it.m?` <span class="mk">${it.m}</span>`:''}${src?`<br><span class="dw">${src}</span>`:''}${it.w?`<br><span class="dw">${it.w} ${it.zh}${it.en?'・'+it.en:''}</span>`:''}${it.note?`<br><span class="dw">${it.note}</span>`:''}</p>${pt&&PN[it.k]?`<p class="dp">${PN[it.k]}</p>`:''}`}
+function runQuiz(root,cfg){
+  const type=cfg.type||'read',list=shuffle(cfg.pool).slice(0,cfg.n),uni=cfg.universe&&cfg.universe.length>=6?cfg.universe:SEI;
+  let i=0,score=0;const wrong=[];
+  root.innerHTML=`<div class="qz"><div class="qh"><span class="qn"></span><span class="qs"></span></div><div class="qq"></div><div class="qo"></div><div class="qf" aria-live="polite"></div><div class="qa"><button type="button" class="btn pri nx" hidden></button></div></div>`;
+  const qn=$('.qn',root),qs=$('.qs',root),qq=$('.qq',root),qo=$('.qo',root),qf=$('.qf',root),nx=$('.nx',root);
+  function show(){
+    const it=list[i],b=build(it,type,uni,cfg.partners);
+    qn.textContent=`第 ${i+1} / ${list.length} 題`;qs.textContent=`答對 ${score}`;qf.innerHTML='';nx.hidden=true;
+    qq.innerHTML=`<p class="hint">${b.hint}</p>${b.q}`;
+    qo.innerHTML=b.opts.map(o=>`<button type="button" class="opt ${b.cls}" data-v="${o}">${o}</button>`).join('');
+    $$('.opt',qo).forEach(btn=>btn.onclick=()=>answer(btn,it,b));
+  }
+  function answer(btn,it,b){
+    const ok=btn.dataset.v===b.ans;
+    $$('.opt',qo).forEach(x=>{x.disabled=true;if(x.dataset.v===b.ans)x.classList.add('ok')});
+    if(ok){score++;cfg.onRight&&cfg.onRight(it)}else{btn.classList.add('bad');wrong.push(it);cfg.onWrong&&cfg.onWrong(it)}
+    qs.textContent=`答對 ${score}`;
+    qf.innerHTML=`<p class="${ok?'good':'miss'}">${ok?'答對了':'正解是 '+b.ans}</p>`+detail(it,cfg.partners);
+    nx.hidden=false;nx.textContent=i<list.length-1?'下一題':'看結果';nx.focus();
+    nx.onclick=()=>{i++;i<list.length?show():finish()};
+  }
+  function finish(){
+    root.innerHTML=`<div class="qz"><p class="score">答對 ${score} / ${list.length}</p><p>${wrong.length?'這幾個再看一眼：':'全對。'}</p><div class="wl">${wrong.map(w=>`<span class="wc"><b>${w.k}</b>${w.brand?w.en:w.r}</span>`).join('')}</div><div class="qa"><button type="button" class="btn pri again">再來一輪</button>${wrong.length?'<button type="button" class="btn only">只練錯的</button>':''}${cfg.back?'<button type="button" class="btn back">回到選擇</button>':''}</div></div>`;
+    $('.again',root).onclick=()=>runQuiz(root,cfg);
+    const o=$('.only',root);if(o)o.onclick=()=>runQuiz(root,{...cfg,pool:wrong,n:wrong.length});
+    const bk=$('.back',root);if(bk)bk.onclick=cfg.back;
+  }
+  show();
+}
+const KT=[['read','看字選音'],['src','看字源選字'],['word','看單字猜意思']];
+const QC={s1:{pool:G.s1,universe:G.s1,n:5,types:KT},s2:{pool:G.s2,universe:G.s2,n:5,types:KT},s3:{pool:G.s3,universe:G.s3,n:5,types:KT},s4:{pool:G.s4,universe:G.s4,n:5,types:KT},s5:{pool:G.s5,universe:G.s5,n:5,types:KT},s6:{pool:PAIRSET,universe:SEI,n:8,partners:true,types:[['read','看字選音'],['src','看字源選字']]},s7:{pool:BR,universe:BR,n:8,types:[['brand','看英文選片假名'],['brand2','看片假名選品牌']]}};
+function renderStart(el,c){
+  el.innerHTML=`<div class="qs0">${c.types.map(([t,l])=>`<button type="button" class="btn pri go" data-t="${t}">${l}（${c.n} 題）</button>`).join('')}</div>`;
+  $$('.go',el).forEach(b=>b.onclick=()=>{const t=b.dataset.t;let pool=c.pool;if(t==='src')pool=pool.filter(x=>x.o);if(t==='word')pool=pool.filter(x=>x.w);
+    runQuiz(el,{...c,type:t,pool,n:Math.min(c.n,pool.length),onWrong:addWrong,onRight:delWrong,back:()=>renderStart(el,c)})});
+}
+$$('[data-quiz]').forEach(el=>renderStart(el,QC[el.dataset.quiz]));
+
+/* 總抽考 */
+const F={scope:'sei',type:'read',n:'10'};
+$('#pairbtn').textContent=`易混淆 ${PAIRSET.length} 個`;
+function fscope(){return F.scope==='sei'?SEI:F.scope==='pairs'?PAIRSET:F.scope==='brand'?BR:[...wrongSet].map(k=>ALL[k]).filter(Boolean)}
+function ftype(){const isB=F.type==='brand'||F.type==='brand2';if(F.scope==='brand')return isB?F.type:'brand';return isB?'read':F.type}
+function fpool(){let p=fscope();const t=ftype();if(t==='src')p=p.filter(x=>x.o);if(t==='word')p=p.filter(x=>x.w);return p}
+function fnote(){const p=fpool(),t=$('#fnote'),isB=F.type==='brand'||F.type==='brand2';let m='';
+  if(F.scope==='wrong'&&!fscope().length)m='目前沒有錯題。先做幾次小測驗，錯過的字會出現在這裡。';
+  else if(F.scope==='brand'&&!isB)m='品牌範圍會用「看英文選片假名」。';
+  else if(F.scope!=='brand'&&isB)m='品牌題型只用在品牌範圍，這裡會改成看字選音。';
+  else if(ftype()==='src'&&p.length<fscope().length)m='ン 沒有字源，會自動略過。';
+  else if(ftype()==='word'&&p.length<fscope().length)m='沒有單字的字會自動略過。';
+  t.textContent=m;$('#fgo').disabled=!p.length}
+$$('#fsetup .seg').forEach(sg=>$$('button',sg).forEach(b=>b.onclick=()=>{F[sg.dataset.seg]=b.dataset.v;$$('button',sg).forEach(x=>x.setAttribute('aria-pressed',x===b));fnote()}));
+function fsetup(){$('#fsetup').hidden=false;$('#fbox').innerHTML='';wrongCount();fnote()}
+$('#fgo').onclick=()=>{const p=fpool();if(!p.length)return;
+  $('#fsetup').hidden=true;
+  runQuiz($('#fbox'),{pool:p,universe:F.scope==='brand'?BR:SEI,n:Math.min(+F.n,p.length),type:ftype(),partners:F.scope==='pairs',onWrong:addWrong,onRight:delWrong,back:fsetup})};
+wrongCount();fnote();
+
+/* 啟動 */
+const h=location.hash.slice(1),hi=STEPS.findIndex(s=>s[0]===h);
+go(hi>=0?hi:0,false);
+addEventListener('hashchange',()=>{const j=STEPS.findIndex(s=>s[0]===location.hash.slice(1));if(j>=0&&j!==cur)go(j)});
+</script>
+</body>
+</html>

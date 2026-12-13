@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日文課第零堂上複習</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="日文入門課「第零堂 上」的互動複習頁。把講義拆成 11 個小節，每節有平假名字卡、可翻開的記憶梗、5 題小測驗，另有易混淆對照、濁音拗音表、拍子練習、招呼語和總抽考。重點用紅黃藍標色，可打勾記錄進度，手機和電腦都能用。類似閃卡加測驗的單字學習 app。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{/* 版面：上方進度與小節列，中間一次一小節，下方固定翻頁。紅=易錯 黃=記憶梗 藍=重點 綠=答對 */--bg:#f5f3fb;--card:#fff;--ink:#241f3f;--muted:#6a6585;--line:#e2deef;--accent:#5a49d6;--on-accent:#fff;--sakura:#d63c72;--warn:#c52f3c;--warn-bg:#fdebed;--mark:#ffe36a;--tip-bg:#fff6cc;--note-bg:#ece9ff;--ok:#16794f;--ok-bg:#e0f4ea;--kana:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans TC',sans-serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--warn:#ff939b;--warn-bg:#3d1f2c;--mark:#6f5f05;--tip-bg:#37320f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--warn:#ff939b;--warn-bg:#3d1f2c;--mark:#6f5f05;--tip-bg:#37320f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 8px}
+.top-in{max-width:760px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.brand h1{margin:0;font:700 17px/1.3 var(--kana)}
+.brand span{font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:var(--line);margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font:500 14px/1.6 var(--kana);cursor:pointer;white-space:nowrap}
+.chip.cur{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip.dn::after{content:" ✓";color:var(--ok)}
+.chip.cur.dn::after{color:var(--on-accent)}
+.chip:focus-visible,.btn:focus-visible,.kc:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
+</style>
+<div class="top-in">
+<div class="brand"><h1>日文課 第零堂 上</h1><span id="prog">已完成 0 / 11</span></div>
+<div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i id="barfill"></i></div>
+<nav class="chips" id="chips" aria-label="小節"></nav>
+</div>
+</header>
+
+<main>
+<style>
+main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+.step{display:none}.step.on{display:block}
+.step h2{margin:4px 0 4px;font:700 28px/1.3 var(--kana)}
+.min{display:inline-block;margin-left:8px;vertical-align:middle;font:500 12px/1.6 var(--body);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.lead{margin:0 0 14px;color:var(--muted)}
+h3{margin:26px 0 10px;font-size:17px}
+.co{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid;font-size:15px}
+.co b:first-child{margin-right:6px}
+.co.warn{background:var(--warn-bg);border-color:var(--warn)}.co.warn b:first-child{color:var(--warn)}
+.co.tip{background:var(--tip-bg);border-color:#e0b800}
+.co.note{background:var(--note-bg);border-color:var(--accent)}.co.note b:first-child{color:var(--accent)}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);border-radius:2px}
+.jp{font-family:var(--kana);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tc .big{font:700 26px/1.3 var(--kana)}
+.tc p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.sent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:700 26px/2 var(--kana);margin:8px 0}
+.kj{color:var(--sakura)}.hi{color:var(--accent)}.ka{color:var(--ok)}
+.sent rt{font-size:11px;font-weight:500}
+.legend{font-size:13px;color:var(--muted);margin:0 0 8px}
+.gojuon{display:grid;grid-template-columns:44px repeat(4,1fr);gap:6px;max-width:420px;margin:10px 0;text-align:center}
+.gojuon>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 0}
+.gojuon .h{background:none;border:0;color:var(--muted);font-size:13px}
+.gojuon .jp{font-size:22px;line-height:1.2}.gojuon small{display:block;font-size:11px;color:var(--muted)}
+.gojuon .bad{background:var(--warn-bg);border-color:var(--warn)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:500}
+details ol{margin:8px 0 4px;padding-left:20px;font-size:15px}
+</style>
+
+<section class="step on" id="s0">
+<h2>先看地圖<span class="min">預估 3 分</span></h2>
+<p class="lead">這頁把講義拆成 11 小節，一次只看一小節。每節大聲唸、點開對答案、做小測驗，就好。</p>
+
+<div class="co warn"><b>先記住 4 個例外</b>し＝shi（不是 si）、ち＝chi（不是 ti）、つ＝tsu（不是 tu），再加 ふ＝fu。</div>
+
+<h3>日文有 3 種文字</h3>
+<p class="sent"><ruby><span class="kj">私</span><rt>わたし</rt></ruby><span class="hi">は</span><span class="ka">コーヒー</span><span class="hi">が</span><ruby><span class="kj">好</span><rt>す</rt></ruby><span class="hi">きです。</span></p>
+<p class="legend"><span class="kj">漢字</span> ・ <span class="hi">平假名</span> ・ <span class="ka">片假名</span>　我喜歡咖啡。一句話裡三種都出現了。</p>
+<div class="tri">
+<div class="tc"><div class="big hi">あ い う</div><b>平假名（ひらがな）</b><p>圓圓的基本文字。助詞、動詞尾巴、小朋友的書都用它。</p></div>
+<div class="tc"><div class="big ka">ア イ ウ</div><b>片假名（カタカナ）</b><p>直直尖尖的。寫外來語（コーヒー＝coffee）、外國人名、擬聲語。</p></div>
+<div class="tc"><div class="big kj">私 好 日本</div><b>漢字（かんじ）</b><p>從中國傳來，表示意思。很多字一看就懂，是台灣人的優勢。</p></div>
+</div>
+<div class="co note"><b>ふりがな</b>漢字上面的小字（私→わたし）是用平假名標讀音，像中文的注音。學會平假名，就看得懂所有漢字的讀音。</div>
+<div class="co tip"><b>目標</b>平假名 46 個，看到就唸得出來。這份講義只有平假名。漢字之後每一課慢慢學。</div>
+
+<h3>五十音表怎麼看</h3>
+<div class="gojuon" aria-label="五十音表前四行">
+<div class="h"></div><div class="h">あ行</div><div class="h">か行</div><div class="h">さ行</div><div class="h">た行</div>
+<div class="h">a 段</div><div><span class="jp">あ</span><small>a</small></div><div><span class="jp">か</span><small>ka</small></div><div><span class="jp">さ</span><small>sa</small></div><div><span class="jp">た</span><small>ta</small></div>
+<div class="h">i 段</div><div><span class="jp">い</span><small>i</small></div><div><span class="jp">き</span><small>ki</small></div><div class="bad"><span class="jp">し</span><small>shi</small></div><div class="bad"><span class="jp">ち</span><small>chi</small></div>
+<div class="h">u 段</div><div><span class="jp">う</span><small>u</small></div><div><span class="jp">く</span><small>ku</small></div><div><span class="jp">す</span><small>su</small></div><div class="bad"><span class="jp">つ</span><small>tsu</small></div>
+<div class="h">e 段</div><div><span class="jp">え</span><small>e</small></div><div><span class="jp">け</span><small>ke</small></div><div><span class="jp">せ</span><small>se</small></div><div><span class="jp">て</span><small>te</small></div>
+<div class="h">o 段</div><div><span class="jp">お</span><small>o</small></div><div><span class="jp">こ</span><small>ko</small></div><div><span class="jp">そ</span><small>so</small></div><div><span class="jp">と</span><small>to</small></div>
+</div>
+<p><span class="mk">直的叫「行」</span>：同一個子音，か行＝k＋母音。<span class="mk">橫的叫「段」</span>：同一個母音，a 段＝あ か さ た…。子音 × 母音＝一個假名，學會 5 個母音加 9 個子音，幾乎全部都能拼出來。</p>
+<p>5 段 × 10 行＝50 格，但や行、わ行有空格，實際在用的是 46 個。</p>
+
+<details>
+<summary>速成班的 8 個約定（一分鐘掃過）</summary>
+<ol>
+<li>速成＝大量複習，一天複習好幾次才有效果。</li>
+<li>次數大於時長：每天 15 分鐘 × 3 次，勝過一天爆讀 10 小時。</li>
+<li>想清楚為什麼要學，握緊你的初心。</li>
+<li>會有點累，這是速成班。</li>
+<li>開口說，大膽犯錯。初級時錯越多，之後進步越快。</li>
+<li>耐心。漢字讀音多看幾次，直到腦袋無條件反射。</li>
+<li>先愛上文化，再學語言。動漫、歌曲、日文教學短影音都算複習。</li>
+<li>把講義丟進 NotebookLM，請它出單字抽考和閃卡。</li>
+</ol>
+</details>
+<div class="co note"><b>怎麼用</b>預估全部約 48 分鐘，可以拆成 3 輪。第 1 輪：小節 1 到 3。第 2 輪：4 到 7。第 3 輪：8 到 11。</div>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--note-bg);border-color:var(--accent);color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;align-items:start}
+.kc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:92px;display:block;width:100%}
+.kc .kh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kc .kf{font:700 46px/1.2 var(--kana)}
+.kc .kr{font:700 22px/1 var(--body);color:var(--accent);visibility:hidden}
+.kc .kd{display:none;margin-top:6px;font-size:14px;line-height:1.55}
+.kc.open{border-color:var(--accent)}
+.kc.open .kr{visibility:visible}.kc.open .kd{display:block}
+.kc .km{display:inline;background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.kc .kw{display:block;margin-top:4px;color:var(--muted)}
+.kc .kw b{font-family:var(--kana);color:var(--ink)}
+.kc.wide{min-height:0}.kc.wide .kf{font-size:24px}
+.kc.wide .kr{font-size:15px;color:var(--ink);font-weight:500}
+.vow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.vow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}
+.vow .jp{font-size:26px;display:block;line-height:1.2}
+.vow b{color:var(--accent)}
+</style>
+
+<section class="step" id="s1">
+<h2>あ・か行<span class="min">預估 5 分</span></h2>
+<p class="lead">先看字、大聲唸，再點開對答案。</p>
+<h3>5 個母音的嘴型</h3>
+<div class="vow">
+<div><span class="jp">あ</span><b>a ≈ ㄚ</b><br>嘴巴張大，像「啊～」</div>
+<div><span class="jp">い</span><b>i ≈ ㄧ</b><br>嘴角往兩邊拉，像微笑</div>
+<div><span class="jp">う</span><b>u ≈ ㄨ</b><br>比ㄨ扁一點、放鬆</div>
+<div><span class="jp">え</span><b>e ≈ ㄝ</b><br>介於ㄝ和「欸」之間，嘴巴半開</div>
+<div><span class="jp">お</span><b>o ≈ ㄛ</b><br>嘴巴圓圓的，像「喔」</div>
+</div>
+<div class="co warn"><b>最常錯</b>う 的嘴唇不要嘟出去。嘟成ㄨ，聽起來會很像中文。</div>
+<div class="co tip"><b>字源邏輯</b>楷書 → 草書 → 平假名。字源漢字只借聲音，寫得越來越草，就變成平假名。</div>
+<div class="co warn"><b>き</b>有 4 筆，下面兩筆是分開的，印刷體常連在一起。筆順看講義第 6 頁的彩色箭頭。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s1" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s1" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s1" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s1"></div>
+<h3>小測驗</h3>
+<div data-quiz="s1"></div>
+</section>
+
+<section class="step" id="s2">
+<h2>さ・た行<span class="min">預估 5 分</span></h2>
+<p class="lead">這一行有 3 個不照規則的字，先盯緊它們。</p>
+<div class="co warn"><b>不照規則</b>し＝shi、ち＝chi、つ＝tsu。這 3 個不是 si、ti、tu。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s2" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s2" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s2" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s2"></div>
+<h3>小測驗</h3>
+<div data-quiz="s2"></div>
+</section>
+
+<section class="step" id="s3">
+<h2>な・は行<span class="min">預估 5 分</span></h2>
+<p class="lead">這一行有幾個長得像的，先分清楚再背。</p>
+<div class="co warn"><b>ふ</b>＝fu，介於 fu 和 hu 之間，兩個切換著唸、念快一點。</div>
+<div class="co tip"><b>へ</b>平假名和片假名長得一樣。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s3" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s3" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s3" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s3"></div>
+<h3>小測驗</h3>
+<div data-quiz="s3"></div>
+</section>
+
+<section class="step" id="s4">
+<h2>ま・や行<span class="min">預估 5 分</span></h2>
+<p class="lead">や行只有 3 個，背起來很快。</p>
+<div class="co tip"><b>や行</b>只有 や・ゆ・よ。yi、ye 不用了。</div>
+<div class="co warn"><b>ぬ 和 め</b>長很像。多繞一圈的是 ぬ（奴），め 是女。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s4" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s4" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s4" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s4"></div>
+<h3>小測驗</h3>
+<div data-quiz="s4"></div>
+</section>
+
+<section class="step" id="s5">
+<h2>ら・わ行・ん<span class="min">預估 5 分</span></h2>
+<p class="lead">清音的最後一組，過完就湊齊 46 個。</p>
+<div class="co tip"><b>ら行</b>的 r 是彈舌，介於ㄌ和ㄖ之間。</div>
+<div class="co warn"><b>を 和 ん</b>を 唸 o，只當助詞用。ん 自己就算一拍。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="s5" type="button">全部翻開</button><button class="btn" data-act="close" data-g="s5" type="button">全部蓋住</button><button class="btn" data-act="shuffle" data-g="s5" type="button">洗牌自測</button></div>
+<div class="cards" data-cards="s5"></div>
+<h3>小測驗</h3>
+<div data-quiz="s5"></div>
+</section>
+
+<style>
+.pairs{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.pr .two{display:flex;gap:14px}
+.pr .two div{text-align:center}
+.pr .jp{font-size:40px;line-height:1.2;display:block}
+.pr small{color:var(--muted);font-size:12px}
+.pr p{margin:0;font-size:14.5px}
+</style>
+<section class="step" id="s6">
+<h2>易混淆<span class="min">預估 3 分</span></h2>
+<p class="lead">這 7 組最容易看錯。差別就在一個小地方。</p>
+<div class="pairs" id="pairs"></div>
+<div class="co tip"><b>る 和 ろ</b>「る」有圈圈，像捲起來的舌頭，唸 ru。「ろ」沒有圈，口開開，唸 ro。寫字時把尾巴寫清楚，就不會混。</div>
+<h3>小測驗</h3>
+<p class="lead">選項裡會放進長得像的那個字。</p>
+<div data-quiz="s6"></div>
+</section>
+
+<style>
+.rowg{display:grid;gap:6px;margin:6px 0;align-items:stretch}
+.rowg.d{grid-template-columns:78px repeat(5,1fr)}.rowg.y{grid-template-columns:78px repeat(3,1fr);max-width:420px}
+.rl{font-size:13px;line-height:1.3;color:var(--muted);display:flex;flex-direction:column;justify-content:center}
+.rl b{color:var(--ink);font-size:15px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:4px 0}
+.cell .jp{font-size:24px;line-height:1.25;display:block}.cell small{font-size:12px;color:var(--muted)}
+.cell.p{background:var(--warn-bg);border-color:var(--warn)}
+.cell.z{background:var(--tip-bg)}
+</style>
+<section class="step" id="s7">
+<h2>濁音・拗音<span class="min">預估 5 分</span></h2>
+<p class="lead">清音加記號或加小字，就變出一大堆新音。</p>
+<h3>濁音 20 個、半濁音 5 個</h3>
+<div class="co note"><b>゛ 濁點</b>聲帶會震動，手摸喉嚨看有沒有震動。か ka → が ga、さ sa → ざ za、た ta → だ da、は ha → ば ba。</div>
+<div class="co note"><b>゜ 半濁點</b>只會出現在 は行。は ha → ぱ pa。小魚 popopopo。</div>
+<div id="dk"></div>
+<div class="co warn"><b>同音雙胞胎</b>じ＝ぢ＝ji，ず＝づ＝zu。平常幾乎都用 じ・ず，ぢ・づ 很少見。</div>
+<h3>拗音 33 個</h3>
+<div class="co note"><b>い段＋小的 ゃ ゅ ょ</b>き＋ゃ＝きゃ，唸 kya，<span class="mk">一拍</span>，不是 ki-ya 兩拍。小字要寫在右下角、寫小一點。</div>
+<div id="yo"></div>
+<div class="co warn"><b>大小差很多</b>びょういん（病院）是 4 拍，びよういん（美容院）是 5 拍。ょ 寫大寫小，意思完全不同。</div>
+<h3>小測驗</h3>
+<div data-quiz="s7"></div>
+</section>
+
+<style>
+.bgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.brow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.bw{min-width:118px}.bw .jp{font-size:26px;line-height:1.2}.bw small{display:block;color:var(--muted);font-size:13px}
+.bxs{display:flex;gap:6px;flex-wrap:wrap}
+.bx{width:46px;height:56px;border:2px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px/1.1 var(--kana);transition:background .15s,border-color .15s}
+.bx.s{border-color:var(--warn);color:var(--warn)}.bx.n{border-color:var(--accent);color:var(--accent)}.bx.l{border-color:var(--sakura);color:var(--sakura)}
+.bx.hit{background:var(--mark);color:var(--ink)}
+.bx small{font:500 11px/1 var(--body);margin-top:3px;color:var(--muted)}
+.bc{font:700 20px var(--kana);min-width:42px;text-align:right;color:var(--accent)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0}
+.key i{font-style:normal;font-weight:700}
+</style>
+<section class="step" id="s8">
+<h2>拍子<span class="min">預估 4 分</span></h2>
+<p class="lead">日文是一個假名一拍，每拍一樣長。小小的字也佔一拍，少一拍意思就變。</p>
+<div class="key"><span><i style="color:var(--warn)">紅</i> 促音 っ，停一拍</span><span><i style="color:var(--accent)">藍</i> 撥音 ん，自己一拍</span><span><i style="color:var(--sakura)">粉</i> 長音，拉長一拍</span></div>
+<div class="co tip"><b>練習法</b>按「拍給我聽」，跟著邊拍手邊唸，一個格子拍一下。</div>
+<div id="beats"></div>
+<div class="co note"><b>っ</b>不發音，但要憋住停一拍，下一個子音唸得很用力。<b>ん</b>是鼻音，像ㄣ或ㄥ，要唸滿一拍。<b>長音</b>平假名用 あ い う 拉長，片假名用「ー」。</div>
+</section>
+
+<style>
+.dlg{display:grid;gap:8px;margin:10px 0}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.ln b{font-size:13px;color:var(--accent)}
+.ln .jp{display:block;font-size:19px;line-height:1.7}
+.ln span.zh{font-size:14px;color:var(--muted)}
+rt{font-size:10px}
+</style>
+<section class="step" id="s9">
+<h2>招呼語<span class="min">預估 3 分</span></h2>
+<p class="lead">用剛學的假名，說第一句日文。先看日文唸出來，再點開看中文。</p>
+<div class="co warn"><b>は 唸 wa</b>こんにちは、こんばんは 的最後一個 は 要唸 wa。它原本是「今日は（ご機嫌いかがですか）」，也就是「今天（您好嗎）」的前半句。助詞的 は 一律唸 wa，第 1 課會正式學。</div>
+<div class="tools"><button class="btn" data-act="open" data-g="gr" type="button">全部翻開</button><button class="btn" data-act="close" data-g="gr" type="button">全部蓋住</button></div>
+<div class="cards" id="gr" data-cards="gr"></div>
+<h3>小對話</h3>
+<div class="dlg">
+<div class="ln"><b><ruby>炭治郎<rt>たんじろう</rt></ruby></b><span class="jp">はじめまして。たんじろうです。</span><span class="zh">初次見面，我是炭治郎。</span></div>
+<div class="ln"><b><ruby>善逸<rt>ぜんいつ</rt></ruby></b><span class="jp">ぜんいつです。よろしく<ruby>お願<rt>ねが</rt></ruby>いします。</span><span class="zh">我是善逸，請多指教。</span></div>
+<div class="ln"><b><ruby>炭治郎<rt>たんじろう</rt></ruby></b><span class="jp">よろしく<ruby>お願<rt>ねが</rt></ruby>いします！</span><span class="zh">請多指教！</span></div>
+</div>
+<div class="co tip"><b>自我介紹</b>最後一定要說 よろしくお願いします。</div>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sl{font-size:14px;color:var(--muted);margin:10px 0 2px}
+.note-s{font-size:14px;color:var(--muted);margin:0 0 10px;min-height:1.5em}
+</style>
+<section class="step" id="s10">
+<h2>總抽考<span class="min">預估 5 分</span></h2>
+<p class="lead">最後一關。錯過的字會被記下來，之後可以只練錯題。</p>
+<div id="fsetup">
+<div class="sl">範圍</div>
+<div class="seg" data-seg="scope">
+<button type="button" data-v="sei" aria-pressed="true">平假名 46 個</button>
+<button type="button" data-v="pairs" aria-pressed="false">易混淆 13 個</button>
+<button type="button" data-v="dk" aria-pressed="false">濁音半濁音</button>
+<button type="button" data-v="yo" aria-pressed="false">拗音</button>
+<button type="button" data-v="wrong" aria-pressed="false" id="wrongbtn">我錯過的（0）</button>
+</div>
+<div class="sl">題型</div>
+<div class="seg" data-seg="type">
+<button type="button" data-v="read" aria-pressed="true">看字選音</button>
+<button type="button" data-v="mnem" aria-pressed="false">看梗選字</button>
+</div>
+<div class="sl">題數</div>
+<div class="seg" data-seg="n">
+<button type="button" data-v="10" aria-pressed="true">10 題</button>
+<button type="button" data-v="20" aria-pressed="false">20 題</button>
+</div>
+<p class="note-s" id="fnote"></p>
+<button class="btn pri" id="fgo" type="button">開始抽考</button>
+</div>
+<div id="fbox"></div>
+</section>
+</main>
+
+<nav class="pager" aria-label="翻頁">
+<style>
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pg{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.pg .btn{padding:8px 16px}.pg .btn:disabled{opacity:.4;cursor:default}
+#nextb{justify-self:end}#prevb{justify-self:start}
+#doneb{font-weight:700}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.qh{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.qk{font:700 76px/1.3 var(--kana);text-align:center}
+.hint{margin:6px 0;color:var(--muted);font-size:14px;text-align:center}
+.mq{font:500 20px/1.6 var(--body);text-align:center;margin:8px 0 14px;padding:8px;border-radius:12px;background:var(--tip-bg)}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 6px;font:700 22px/1.2 var(--body);cursor:pointer}
+.opt.kn{font:700 34px/1.2 var(--kana)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.bad{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.qf p{margin:6px 0}.good{color:var(--ok);font-weight:700}.miss{color:var(--warn);font-weight:700}
+.dt{font-size:15px}.dt b{font:700 22px var(--kana);margin-right:6px}.dw{color:var(--muted)}
+.dp{font-size:14px;background:var(--note-bg);border-radius:10px;padding:6px 10px}
+.qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.score{font:700 30px/1.3 var(--kana);margin:0}
+.wl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.wc{background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:2px 12px;font-size:14px}
+.wc b{font:700 24px var(--kana);margin-right:6px}
+</style>
+<div class="pg"><button class="btn" id="prevb" type="button">上一節</button><button class="btn" id="doneb" type="button" aria-pressed="false">這節讀完了</button><button class="btn pri" id="nextb" type="button">下一節</button></div>
+</nav>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 資料：全部來自講義 */
+const RAW={
+s1:[['あ','a','就是安。','あさ','早上'],['い','i','以色列的以','しばいぬ','柴犬'],['う','u','宇宙的宇，寶蓋頭','うさぎ','兔子'],['え','e','來源衣，但 i 被用過','えき','車站'],['お','o','老爺爺說 o、眉毛','おに','鬼'],['か','ka','ka u 力量！！','かさ','雨傘'],['き','ki','譏笑，不等於微笑','きもの','和服'],['く','ku','哭，身體彎曲','くつ','鞋子'],['け','ke','字源：計的草書','会計 かいけい','會計'],['こ','ko','摳...','こども','小孩']],
+s2:[['さ','sa','殺鬼 十字架 笑','さくら','櫻花'],['し','shi','吸，引魚的鉤子','しお','鹽'],['す','su','吸管...suuu','すし','壽司'],['せ','se','跟注音ㄝ很像...','せんせい','老師'],['そ','so','公爵腰挺說 so?','そら','天空'],['た','ta','字源：太','たこ焼き','章魚燒'],['ち','chi','黑色星 chi 五','ちず','地圖'],['つ','tsu','字源：川，水流轉圈','つき','月亮'],['て','te','table...','て','手'],['と','to','小偷被踢飛的樣子...','焼き鳥 やきとり','燒鳥']],
+s3:[['な','na','字源：奈','奈々子 ななこ','人名'],['に','ni','人站直 雙手指 你','にく','肉'],['ぬ','nu','字源：奴，雙手被銬','ぬいぐるみ','布偶'],['ね','ne','貓尾巴','こねこ','子貓'],['の','no','台灣の人','のり','海苔'],['は','ha','左手 翹二郎腿 haha','はな','花'],['ひ','hi','笑 hihi','ひと','人'],['ふ','fu','字源：不','ふね','船'],['へ','he','ㄟ...','へや','房間'],['ほ','ho','ha 完後被蓋帽子 齁','ほし','星星']],
+s4:[['ま','ma','字源：末','まど','窗戶'],['み','mi','被 21 咪咪眼','みみ','耳朵'],['む','mu','一隻蟲在爬','むし','蟲'],['め','me','眼睛 睫毛','め','眼睛'],['も','mo','字源：毛','もも','桃子'],['や','ya','字源：也','やま','山'],['ゆ','yu','字源：由','ゆき','雪'],['よ','yo','翹腳頭往前點 yoo','よる','晚上']],
+s5:[['ら','ra','黑色星期五買太多拉賽...','',''],['り','ri','字源：利','りんご','蘋果'],['る','ru','舌頭..!','さる','猴子'],['れ','re','送禮，尾巴上翹','れいぞうこ','冷蔵庫（冰箱）'],['ろ','ro','嘴巴發 o','ろうそく','蠟燭'],['わ','wa','人很驚訝 wa','わに','鱷魚'],['を','o','HTC','ほんを よむ','讀書（只當助詞用）'],['ん','n','n 被拉耳朵','みかん','橘子']]
+};
+const G={},ALL={};
+for(const g in RAW){G[g]=RAW[g].map(([k,r,m,w,wm])=>({k,r,m,w,wm,g}));G[g].forEach(x=>ALL[x.k]=x)}
+const SEI=Object.values(G).flat();
+const DKROWS=[['が行','か行＋゛',[['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go']],'z'],['ざ行','さ行＋゛',[['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo']],'z'],['だ行','た行＋゛',[['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do']],'z'],['ば行','は行＋゛',[['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo']],'z'],['ぱ行','は行＋゜',[['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']],'p']];
+const YOROWS=[['き','ki',[['きゃ','kya'],['きゅ','kyu'],['きょ','kyo']]],['し','shi',[['しゃ','sha'],['しゅ','shu'],['しょ','sho']]],['ち','chi',[['ちゃ','cha'],['ちゅ','chu'],['ちょ','cho']]],['に','ni',[['にゃ','nya'],['にゅ','nyu'],['にょ','nyo']]],['ひ','hi',[['ひゃ','hya'],['ひゅ','hyu'],['ひょ','hyo']]],['み','mi',[['みゃ','mya'],['みゅ','myu'],['みょ','myo']]],['り','ri',[['りゃ','rya'],['りゅ','ryu'],['りょ','ryo']]],['ぎ','gi',[['ぎゃ','gya'],['ぎゅ','gyu'],['ぎょ','gyo']]],['じ','ji',[['じゃ','ja'],['じゅ','ju'],['じょ','jo']]],['び','bi',[['びゃ','bya'],['びゅ','byu'],['びょ','byo']]],['ぴ','pi',[['ぴゃ','pya'],['ぴゅ','pyu'],['ぴょ','pyo']]]];
+const DK=DKROWS.flatMap(r=>r[2].map(([k,r2])=>({k,r:r2}))),YO=YOROWS.flatMap(r=>r[2].map(([k,r2])=>({k,r:r2})));
+[...DK,...YO].forEach(x=>ALL[x.k]=x);
+const PAIRS=[['ぬ','め','ぬ 尾巴多繞一圈（像「奴」多一筆）'],['ね','れ','ね 尾巴捲一圈（ねこ）。れ 是送禮，尾巴往上翹'],['る','ろ','る 有舌頭（有圈圈）。ろ 沒有'],['は','ほ','ほ 右上多一橫（帽子）'],['い','り','り 右邊比較長'],['き','さ','き 是譏笑，不等於微笑。さ 是殺鬼十字架'],['わ','ね','わ 是 waaa 嘴張大。ね 尾巴捲一圈（ねこ）']];
+const PART={ぬ:['め'],め:['ぬ'],ね:['れ','わ'],れ:['ね'],る:['ろ'],ろ:['る'],は:['ほ'],ほ:['は'],い:['り'],り:['い'],き:['さ'],さ:['き'],わ:['ね']};
+const PAIRSET=Object.keys(PART).map(k=>ALL[k]);
+const PN={};PAIRS.forEach(([a,b,t])=>{PN[a]=(PN[a]?PN[a]+' ／ ':'')+t;PN[b]=(PN[b]?PN[b]+' ／ ':'')+t});
+
+/* 小節與進度 */
+const STEPS=[['s0','先看地圖'],['s1','あ・か行'],['s2','さ・た行'],['s3','な・は行'],['s4','ま・や行'],['s5','ら・わ・ん'],['s6','易混淆'],['s7','濁音・拗音'],['s8','拍子'],['s9','招呼語'],['s10','總抽考']];
+const done=new Set(store.get('jp0-done',[]));let cur=0;
+const chipsEl=$('#chips');
+STEPS.forEach(([id,t],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=`${i} ${t}`;b.onclick=()=>go(i);chipsEl.appendChild(b)});
+function refresh(){
+  const n=done.size;$('#prog').textContent=`已完成 ${n} / ${STEPS.length}`;$('#barfill').style.width=(n/STEPS.length*100)+'%';
+  const pb=$('.bar');pb.setAttribute('aria-valuenow',n);
+  $$('.chip').forEach((c,i)=>{c.classList.toggle('dn',done.has(STEPS[i][0]));c.classList.toggle('cur',i===cur);c.setAttribute('aria-current',i===cur?'step':'false')});
+  const d=done.has(STEPS[cur][0]);const db=$('#doneb');db.setAttribute('aria-pressed',d);db.textContent=d?'已完成 ✓':'這節讀完了';db.classList.toggle('pri',!d);
+  $('#prevb').disabled=cur===0;$('#nextb').disabled=cur===STEPS.length-1;
+}
+function go(i,scroll=true){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));
+  $$('.step').forEach(s=>s.classList.toggle('on',s.id===STEPS[cur][0]));
+  refresh();
+  const c=$$('.chip')[cur];if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});
+  if(scroll)window.scrollTo({top:0});
+  try{history.replaceState(null,'','#'+STEPS[cur][0])}catch(e){}
+}
+$('#prevb').onclick=()=>go(cur-1);$('#nextb').onclick=()=>go(cur+1);
+$('#doneb').onclick=()=>{const id=STEPS[cur][0];done.has(id)?done.delete(id):done.add(id);store.set('jp0-done',[...done]);refresh()};
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
+/* 字卡 */
+function cardHTML(it){return `<button type="button" class="kc" aria-expanded="false"><span class="kh"><span class="kf">${it.k}</span><span class="kr">${it.r}</span></span><span class="kd"><span class="km">${it.m}</span>${it.w?`<span class="kw"><b>${it.w}</b> ${it.wm}</span>`:''}</span></button>`}
+function bindCards(box){$$('.kc',box).forEach(c=>c.onclick=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)})}
+const orders={};
+function renderCards(g,shuf){const box=$(`[data-cards="${g}"]`);const items=shuf?shuffle(G[g]):G[g];box.innerHTML=items.map(cardHTML).join('');bindCards(box)}
+Object.keys(G).forEach(g=>renderCards(g));
+const GR=[['おはよう ございます','早安','早上'],['こんにちは','你好・午安','白天。は 唸 wa'],['こんばんは','晚安（見面時）','晚上。は 唸 wa'],['さようなら','再見','比較正式的道別'],['ありがとう ございます','謝謝','禮貌說法'],['すみません','不好意思・對不起','也可以叫店員'],['はじめまして','初次見面','第一次見面'],['よろしく お願いします','請多指教','自我介紹最後一定說']];
+$('#gr').innerHTML=GR.map(([j,z,n])=>`<button type="button" class="kc wide" aria-expanded="false"><span class="kh"><span class="kf">${j}</span></span><span class="kd"><b>${z}</b><span class="kw">${n}</span></span></button>`).join('');
+bindCards($('#gr'));
+$$('.tools .btn').forEach(b=>b.onclick=()=>{const g=b.dataset.g,a=b.dataset.act,box=$(`[data-cards="${g}"]`);
+  if(a==='shuffle'){renderCards(g,true);return}
+  $$('.kc',box).forEach(c=>{const o=a==='open';c.classList.toggle('open',o);c.setAttribute('aria-expanded',o)})});
+
+/* 易混淆、濁音、拗音 */
+$('#pairs').innerHTML=PAIRS.map(([a,b,t])=>`<div class="pr"><div class="two"><div><span class="jp">${a}</span><small>${ALL[a].r}</small></div><div><span class="jp">${b}</span><small>${ALL[b].r}</small></div></div><p>${t}</p></div>`).join('');
+$('#dk').innerHTML=DKROWS.map(([n,s,cells,t])=>`<div class="rowg d"><div class="rl"><b>${n}</b>${s}</div>${cells.map(([k,r])=>`<div class="cell ${t}"><span class="jp">${k}</span><small>${r}</small></div>`).join('')}</div>`).join('');
+$('#yo').innerHTML=YOROWS.map(([k,r,cells])=>`<div class="rowg y"><div class="rl"><b>${k}</b>＋ゃゅょ</div>${cells.map(([a,b])=>`<div class="cell"><span class="jp">${a}</span><small>${b}</small></div>`).join('')}</div>`).join('');
+
+/* 拍子 */
+const BE=[[['きて','來',[['き'],['て']]],['きって','郵票',[['き'],['っ','s'],['て']]]],[['ほん','書',[['ほ'],['ん','n']]],['にほん','日本',[['に'],['ほ'],['ん','n']]]],[['おばさん','阿姨',[['お'],['ば'],['さ'],['ん','n']]],['おばあさん','奶奶',[['お'],['ば'],['あ','l'],['さ'],['ん','n']]]],[['ビル','大樓',[['ビ'],['ル']]],['ビール','啤酒',[['ビ'],['ー','l'],['ル']]]]];
+$('#beats').innerHTML=BE.map(grp=>`<div class="bgrp">${grp.map(([w,zh,ms])=>`<div class="brow" data-n="${ms.length}"><div class="bw"><span class="jp">${w}</span><small>${zh}・${ms.length} 拍</small></div><div class="bxs">${ms.map(([c,t],i)=>`<div class="bx ${t||''}">${c}<small>${i+1}</small></div>`).join('')}</div><span class="bc" aria-live="polite">0</span><button class="btn pb" type="button">拍給我聽</button></div>`).join('')}</div>`).join('');
+$$('.brow').forEach(row=>$('.pb',row).onclick=()=>{
+  if(row._t)return;const bx=$$('.bx',row),cnt=$('.bc',row);bx.forEach(b=>b.classList.remove('hit'));cnt.textContent='0';let n=0;
+  const tick=()=>{if(n<bx.length){bx[n].classList.add('hit');n++;cnt.textContent=n;row._t=setTimeout(tick,520)}else row._t=null};tick()});
+
+/* 測驗 */
+const wrongSet=new Set(store.get('jp0-wrong',[]));
+const addWrong=it=>{wrongSet.add(it.k);store.set('jp0-wrong',[...wrongSet]);wrongCount()};
+const delWrong=it=>{wrongSet.delete(it.k);store.set('jp0-wrong',[...wrongSet]);wrongCount()};
+function wrongCount(){const b=$('#wrongbtn');if(b)b.textContent=`我錯過的（${wrongSet.size}）`}
+const mask=(m,k)=>m.split(k).join('＿');
+function optsRead(it,uni,pt){const s=[it.r];if(pt)(PART[it.k]||[]).forEach(p=>{const x=ALL[p];if(x&&!s.includes(x.r)&&s.length<4)s.push(x.r)});for(const u of shuffle(uni)){if(s.length>=4)break;if(!s.includes(u.r))s.push(u.r)}return shuffle(s)}
+function optsMnem(it,uni,pt){const s=[it.k];if(pt)(PART[it.k]||[]).forEach(p=>{if(!s.includes(p)&&s.length<4)s.push(p)});for(const u of shuffle(uni.filter(x=>x.m))){if(s.length>=4)break;if(!s.includes(u.k))s.push(u.k)}return shuffle(s)}
+function detail(it,pt){return `<p class="dt"><b>${it.k}</b>${it.r}${it.m?` <span class="mk">${it.m}</span>`:''}${it.w?`<br><span class="dw">${it.w} ${it.wm}</span>`:''}</p>${pt&&PN[it.k]?`<p class="dp">${PN[it.k]}</p>`:''}`}
+function runQuiz(root,cfg){
+  const type=cfg.type||'read',list=shuffle(cfg.pool).slice(0,cfg.n),uni=cfg.universe&&cfg.universe.length>=6?cfg.universe:SEI;
+  let i=0,score=0;const wrong=[];
+  root.innerHTML=`<div class="qz"><div class="qh"><span class="qn"></span><span class="qs"></span></div><div class="qq"></div><div class="qo"></div><div class="qf" aria-live="polite"></div><div class="qa"><button type="button" class="btn pri nx" hidden></button></div></div>`;
+  const qn=$('.qn',root),qs=$('.qs',root),qq=$('.qq',root),qo=$('.qo',root),qf=$('.qf',root),nx=$('.nx',root);
+  function show(){
+    const it=list[i],mn=type==='mnem'&&it.m;
+    qn.textContent=`第 ${i+1} / ${list.length} 題`;qs.textContent=`答對 ${score}`;qf.innerHTML='';nx.hidden=true;
+    qq.innerHTML=mn?`<p class="hint">這個梗是哪個字？</p><p class="mq">${mask(it.m,it.k)}</p>`:`<p class="hint">先大聲唸出來，再選答案</p><div class="qk">${it.k}</div>`;
+    const opts=mn?optsMnem(it,uni,cfg.partners):optsRead(it,uni,cfg.partners);
+    qo.innerHTML=opts.map(o=>`<button type="button" class="opt${mn?' kn':''}" data-v="${o}">${o}</button>`).join('');
+    $$('.opt',qo).forEach(b=>b.onclick=()=>answer(b,it,mn));
+  }
+  function answer(btn,it,mn){
+    const ans=mn?it.k:it.r,ok=btn.dataset.v===ans;
+    $$('.opt',qo).forEach(b=>{b.disabled=true;if(b.dataset.v===ans)b.classList.add('ok')});
+    if(ok){score++;cfg.onRight&&cfg.onRight(it)}else{btn.classList.add('bad');wrong.push(it);cfg.onWrong&&cfg.onWrong(it)}
+    qs.textContent=`答對 ${score}`;
+    qf.innerHTML=`<p class="${ok?'good':'miss'}">${ok?'答對了':'正解是 '+ans}</p>`+detail(it,cfg.partners);
+    nx.hidden=false;nx.textContent=i<list.length-1?'下一題':'看結果';nx.focus();
+    nx.onclick=()=>{i++;i<list.length?show():finish()};
+  }
+  function finish(){
+    root.innerHTML=`<div class="qz"><p class="score">答對 ${score} / ${list.length}</p><p>${wrong.length?'這幾個字再看一眼：':'全對。'}</p><div class="wl">${wrong.map(w=>`<span class="wc"><b>${w.k}</b>${w.r}</span>`).join('')}</div><div class="qa"><button type="button" class="btn pri again">再來一輪</button>${wrong.length?'<button type="button" class="btn only">只練錯的</button>':''}${cfg.back?'<button type="button" class="btn back">回到設定</button>':''}</div></div>`;
+    $('.again',root).onclick=()=>runQuiz(root,cfg);
+    const o=$('.only',root);if(o)o.onclick=()=>runQuiz(root,{...cfg,pool:wrong,n:wrong.length});
+    const b=$('.back',root);if(b)b.onclick=cfg.back;
+  }
+  show();
+}
+const QC={s1:{pool:G.s1,universe:G.s1,n:5},s2:{pool:G.s2,universe:G.s2,n:5},s3:{pool:G.s3,universe:G.s3,n:5},s4:{pool:G.s4,universe:G.s4,n:5},s5:{pool:G.s5,universe:G.s5,n:5},s6:{pool:PAIRSET,universe:SEI,n:8,partners:true},s7:{pool:[...DK,...YO],universe:[...DK,...YO],n:8}};
+$$('[data-quiz]').forEach(el=>{const c=QC[el.dataset.quiz];el.innerHTML=`<button type="button" class="btn pri go">開始小測驗（${c.n} 題）</button>`;$('.go',el).onclick=()=>runQuiz(el,{...c,onWrong:addWrong,onRight:delWrong})});
+
+/* 總抽考 */
+const F={scope:'sei',type:'read',n:'10'};
+function fscope(){return F.scope==='sei'?SEI:F.scope==='pairs'?PAIRSET:F.scope==='dk'?DK:F.scope==='yo'?YO:[...wrongSet].map(k=>ALL[k]).filter(Boolean)}
+function fnote(){const p=fscope(),t=$('#fnote');let m='';
+  if(F.scope==='wrong'&&!p.length)m='目前沒有錯題。先做幾次小測驗，錯過的字會出現在這裡。';
+  else if(F.type==='mnem'&&p.some(x=>!x.m))m='這個範圍沒有記憶梗，會改用看字選音。';
+  t.textContent=m;$('#fgo').disabled=!p.length}
+$$('.seg').forEach(sg=>$$('button',sg).forEach(b=>b.onclick=()=>{F[sg.dataset.seg]=b.dataset.v;$$('button',sg).forEach(x=>x.setAttribute('aria-pressed',x===b));fnote()}));
+function fsetup(){$('#fsetup').hidden=false;$('#fbox').innerHTML='';wrongCount();fnote()}
+$('#fgo').onclick=()=>{const p=fscope();if(!p.length)return;const type=F.type==='mnem'&&!p.some(x=>!x.m)?'mnem':'read';
+  $('#fsetup').hidden=true;
+  runQuiz($('#fbox'),{pool:p,universe:F.scope==='sei'||F.scope==='pairs'||F.scope==='wrong'?SEI:p,n:Math.min(+F.n,p.length),type,partners:F.scope==='pairs',onWrong:addWrong,onRight:delWrong,back:fsetup})};
+wrongCount();fnote();
+
+/* 啟動 */
+const h=location.hash.slice(1),hi=STEPS.findIndex(s=>s[0]===h);
+go(hi>=0?hi:0,false);
+</script>
+</body>
+</html>
