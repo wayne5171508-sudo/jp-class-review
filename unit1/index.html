@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日文課第1課はじめまして複習</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="日文 N5 第 1 課「はじめまして」的互動複習頁。分 15 個小節：濁音拗音促音長音、假名練習、7 組單字字卡、名字讀音、6 個文法句型、動漫本文對話、JLPT 宿題和總抽考。可隱藏讀音或中文、翻卡、小測驗、打勾進度，手機和電腦都能用。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{/* 版面：上方進度與小節列，中間一次一小節，下方固定翻頁。紅=易錯 黃=重點 藍=規則 綠=答對 */--bg:#f5f3fb;--card:#fff;--ink:#241f3f;--muted:#6a6585;--line:#e2deef;--accent:#5a49d6;--on-accent:#fff;--sakura:#d63c72;--teal:#0f8a8a;--warn:#c52f3c;--warn-bg:#fdebed;--mark:#ffe36a;--tip-bg:#fff6cc;--note-bg:#ece9ff;--ok:#16794f;--ok-bg:#e0f4ea;--kana:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans TC',sans-serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--teal:#5fd4d4;--warn:#ff939b;--warn-bg:#3d1f2c;--mark:#6f5f05;--tip-bg:#37320f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#201d3c;--ink:#eeeaff;--muted:#a8a3cc;--line:#37335c;--accent:#a99bff;--on-accent:#15122b;--sakura:#ff86ad;--teal:#5fd4d4;--warn:#ff939b;--warn-bg:#3d1f2c;--mark:#6f5f05;--tip-bg:#37320f;--note-bg:#2c2858;--ok:#63d9a5;--ok-bg:#16382d;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+button{font:inherit;color:inherit}
+body.nort rt{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 8px}
+.top-in{max-width:760px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand h1{margin:0;font:700 17px/1.3 var(--kana)}
+.brand .r{display:flex;align-items:center;gap:8px}
+.brand span{font-size:13px;color:var(--muted);white-space:nowrap}
+.rtbtn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+.rtbtn[aria-pressed="true"]{background:var(--note-bg);color:var(--accent);border-color:var(--accent)}
+.bar{height:6px;border-radius:99px;background:var(--line);margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font:500 14px/1.6 var(--kana);cursor:pointer;white-space:nowrap}
+.chip.cur{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip.dn::after{content:" ✓";color:var(--ok)}
+.chip.cur.dn::after{color:var(--on-accent)}
+button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
+</style>
+<div class="top-in">
+<div class="brand"><h1>第 1 課 はじめまして</h1><div class="r"><button class="rtbtn" id="rtbtn" type="button" aria-pressed="false">隱藏讀音</button><span id="prog">0 / 15</span></div></div>
+<div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><i id="barfill"></i></div>
+<nav class="chips" id="chips" aria-label="小節"></nav>
+</div>
+</header>
+
+<main>
+<style>
+main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+.step{display:none}.step.on{display:block}
+.step h2{margin:4px 0 4px;font:700 26px/1.35 var(--kana);text-wrap:balance}
+.min{display:inline-block;margin-left:8px;vertical-align:middle;font:500 12px/1.6 var(--body);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.lead{margin:0 0 14px;color:var(--muted)}
+h3{margin:26px 0 10px;font-size:17px}
+.co{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid;font-size:15px}
+.co>b:first-child{margin-right:6px}
+.co.warn{background:var(--warn-bg);border-color:var(--warn)}.co.warn>b:first-child{color:var(--warn)}
+.co.tip{background:var(--tip-bg);border-color:#e0b800}
+.co.note{background:var(--note-bg);border-color:var(--accent)}.co.note>b:first-child{color:var(--accent)}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);border-radius:2px}
+.jp{font-family:var(--kana);font-weight:700}
+rt{font:500 .5em/1 var(--body);color:var(--sakura)}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:500;background:var(--bg)}
+td.k{font:700 19px/1.4 var(--kana);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;align-items:start}
+.kc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;display:block;width:100%;min-height:78px}
+.kc .kf{display:block;font:700 26px/1.35 var(--kana);word-break:break-all}
+.kc .kq{display:block;font-size:14px;color:var(--muted)}
+.kc .kd{display:none;margin-top:4px;font-size:14px;line-height:1.55}
+.kc .kd .ka{display:block;font:700 22px/1.4 var(--kana);color:var(--accent)}
+.kc .kd .kr{display:block;font:700 16px/1.4 var(--kana);color:var(--sakura)}
+.kc.open{border-color:var(--accent)}.kc.open .kd{display:block}
+.pairs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px}
+.pc .jp{font-size:22px;display:block;line-height:1.3}.pc small{color:var(--muted);font-size:13px}
+.pc i{font-style:normal;color:var(--muted)}
+</style>
+
+<section class="step on" id="s0">
+<h2>先看地圖<span class="min">預估 4 分</span></h2>
+<p class="lead">這課分 15 小節，一次只看一小節。右上角「隱藏讀音」可以把假名小字藏起來，自己考自己。</p>
+<div class="co tip"><b>這課有什麼</b>假名進階（濁音、拗音、促音、長音）、延伸單字 7 組、6 個文法句型、一段動漫本文，最後是 JLPT 宿題。</div>
+<h3>假名是怎麼來的</h3>
+<p>古代日本只有語言、沒有文字，於是直接借用漢字。一開始只借漢字的<span class="mk">發音</span>，不管意思：「やま（山）」寫成「夜麻」，就像中文用「沙發」寫 sofa。這種當注音用的漢字叫「萬葉假名」。</p>
+<div class="tw"><table>
+<tr><th></th><th>平假名</th><th>片假名</th></tr>
+<tr><th>誕生</th><td>宮廷・貴族的私人生活</td><td>奈良等地的寺院</td></tr>
+<tr><th>誰寫</th><td>宮廷女性、和歌作者（稱「女手」）</td><td>僧侶、學者</td></tr>
+<tr><th>目的</th><td>寫日文文章本身：書信、和歌、物語</td><td>在漢文佛經行間標註讀音</td></tr>
+<tr><th>要求</th><td>流暢、優美</td><td>小、快、清楚</td></tr>
+<tr><th>做法</th><td>整個漢字草書化（安→あ、加→か）</td><td>截取漢字一部分（八→ハ、三→ミ）</td></tr>
+<tr><th>今天</th><td>日文的骨架：助詞（は・を・に）、送假名、活用語尾、不寫漢字的和語</td><td>標記：外來語（コーヒー）、外國人名地名、擬聲語（ドキドキ）、動植物學名、強調</td></tr>
+</table></div>
+<div class="co note"><b>一句話記</b>平假名是「書寫用的文字」，片假名是「註解用的工具」。</div>
+<p>為什麼借的漢字不同？寺院與宮廷各自獨立誕生、各挑順手的字：截取選好切、筆畫少的字，草書化選寫起來流暢的字（波→は、美→み）。原本一音多字，1900 年統一時兩邊各取自己最常用的字。</p>
+<details class="dd">
+<summary>速成班的 8 個約定（一分鐘掃過）</summary>
+<ol>
+<li>速成＝大量複習，一天複習好幾次才有效果。</li>
+<li>次數大於時長：每天 15 分鐘 × 3 次，勝過一天爆讀 10 小時。</li>
+<li>想清楚為什麼要學，握緊你的初心。</li>
+<li>會有點累，這是速成班。</li>
+<li>開口說，大膽犯錯。初級時錯越多，之後進步越快。</li>
+<li>耐心。漢字讀音多看幾次，直到腦袋無條件反射。</li>
+<li>先愛上文化，再學語言。動漫、歌曲、日文教學短影音都算複習。</li>
+<li>把講義丟進 NotebookLM，請它出單字抽考和閃卡。</li>
+</ol>
+</details>
+<div class="co note"><b>建議拆 4 輪</b>第 1 輪：小節 1 到 3（假名）。第 2 輪：4 到 5（單字、名字）。第 3 輪：6 到 11（文法）。第 4 輪：12 到 14（本文、宿題、抽考）。</div>
+<style>.dd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}.dd summary{cursor:pointer;font-weight:500}.dd ol{margin:8px 0 4px;padding-left:20px;font-size:15px}</style>
+</section>
+
+<section class="step" id="s1">
+<h2>濁音・拗音<span class="min">預估 5 分</span></h2>
+<p class="lead">清音加點、加小字，就變出新的音。平假名和片假名規則一樣。</p>
+<h3>濁音 ゛ 和半濁音 ゜</h3>
+<div class="co note"><b>゛兩點</b>聲帶振動。k→g（か→が）、s→z（さ→ざ）、t→d（た→だ）、h→b（は→ば）。</div>
+<div class="co note"><b>゜圈圈</b>只有 は行。h→p（は→ぱ），嘴唇緊閉再爆開。記得魚在水中吹泡泡，波波波。</div>
+<div class="tw"><table id="dkt"></table></div>
+<div class="co warn"><b>同音雙胞胎</b>ぢ＝じ、づ＝ず，發音一樣，平常幾乎都寫 じ・ず。</div>
+<p>清音和濁音意思不一樣，點一下看答案：</p>
+<div class="pairs2" id="dkp"></div>
+<h3>拗音：い段＋小字 ゃ ゅ ょ</h3>
+<div class="co note"><b>兩個字，唸一拍</b>い段（き・し・ち…）加小一號的 ゃ・ゅ・ょ。小字要寫在右下角。</div>
+<div class="tw"><table id="yot"></table></div>
+<div class="co warn"><b>大字和小字，意思完全不同</b>びよういん（美容院）是 5 拍，びょういん（醫院）是 4 拍。じゆう（自由）／じゅう（十）也一樣。</div>
+<div class="co tip"><b>拍數小提醒</b>講義這裡寫 4 拍和 3 拍，但照「一個假名一拍、ん 和長音也各算一拍」來數：び・よ・う・い・ん 是 5 拍，びょ・う・い・ん 是 4 拍。兩個差一拍，這點不變。可以上課時跟老師確認。</div>
+<p>你一定聽過：<span class="jp">ぎゅうどん</span>（牛丼）・<span class="jp">しゃしん</span>（照片）・<span class="jp">りょこう</span>（旅行）・<span class="jp">ジュース</span>・<span class="jp">チョコ</span>・<span class="jp">キャベツ</span></p>
+</section>
+
+<section class="step" id="s2">
+<h2>促音・長音・片假名語感<span class="min">預估 5 分</span></h2>
+<p class="lead">小小的字和拉長的音也各佔一拍，少一拍意思就變。</p>
+<h3>促音：小「っ／ッ」＝停一拍</h3>
+<div class="co note"><b>怎麼唸</b>在小 っ 的位置憋住一拍，不發聲，再接下一個音。羅馬拼音寫成下一個子音重複兩次（kitte）。</div>
+<p class="jp" style="font-size:20px">ちょっと・がっこう・ざっし・ネット・ベッド・カップ</p>
+<h3>長音：拉長一拍</h3>
+<div class="tw"><table>
+<tr><th>段</th><th>平假名加</th><th>例</th></tr>
+<tr><td>あ段</td><td class="k">あ</td><td class="k">おかあさん</td></tr>
+<tr><td>い段</td><td class="k">い</td><td class="k">おにいさん</td></tr>
+<tr><td>う段</td><td class="k">う</td><td class="k">くうき</td></tr>
+<tr><td>え段</td><td class="k">い（或え）</td><td class="k">せんせい</td></tr>
+<tr><td>お段</td><td class="k">う（或お）</td><td class="k">とうきょう</td></tr>
+</table></div>
+<div class="co tip"><b>片假名</b>一律用「ー」：ラーメン、コーヒー、ケーキ。</div>
+<p>長短、有沒有 っ，意思不一樣，點一下看答案：</p>
+<div class="pairs2" id="lp"></div>
+<h3>片假名的語感</h3>
+<p>一般外來語只是標準寫法，日本人看了沒有特別感覺。<span class="mk">把平常寫平假名、漢字的詞「故意」寫成片假名</span>，才會多出語感：洋派、新潮、強調或諷刺。</p>
+<div class="tw"><table>
+<tr><th>一般寫法</th><th>片假名</th><th>感覺</th></tr>
+<tr><td class="k">かわいい</td><td class="k">カワイイ</td><td>可愛到誇張</td></tr>
+<tr><td class="k">すごい</td><td class="k">スゴイ</td><td>超強！</td></tr>
+<tr><td class="k">だめ</td><td class="k">ダメ</td><td>不行！（強調）</td></tr>
+<tr><td class="k">まじ</td><td class="k">マジ</td><td>真的假的（口語）</td></tr>
+<tr><td class="k">やばい</td><td class="k">ヤバい</td><td>太扯了</td></tr>
+</table></div>
+<div class="co note"><b>為什麼是 ヤバい 不是 ヤバイ</b>「い」是形容詞詞尾，會變化（ヤバくない、ヤバかった），所以留平假名，和 高い 的道理一樣。全片假名 ヤバイ 也看得到，是更誇張的效果字。</div>
+<div class="tw"><table>
+<tr><th>用途</th><th>例子</th></tr>
+<tr><td>外來語</td><td>コーヒー（coffee）、パン（葡萄牙語 pão）、アルバイト（德語 Arbeit）</td></tr>
+<tr><td>和製英語</td><td>スマホ（smart phone）、コンビニ、パソコン、サラリーマン。英美人反而聽不懂</td></tr>
+<tr><td>時髦</td><td>店名・品牌・歌名，類似台灣人在中文裡夾英文：「這個很 cute」</td></tr>
+<tr><td>冷硬・諷刺</td><td>漫畫裡的機器人說話、「オトナの事情」（大人的隱情）</td></tr>
+<tr><td>擬聲擬態語</td><td>ドキドキ（心跳）、キラキラ（閃亮）、ワクワク（期待）</td></tr>
+<tr><td>漫畫裡的外國人</td><td>台詞寫成片假名，表示「腔調怪怪的」</td></tr>
+<tr><td>中性</td><td>動植物正式名稱：ネコ、サクラ，圖鑑、學術寫法，沒有潮的感覺</td></tr>
+</table></div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;cursor:pointer;font-size:14px;font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.subh{font-size:14px;color:var(--muted);margin:16px 0 6px;font-weight:700}
+.trivia{font-size:14px}
+</style>
+<section class="step" id="s3">
+<h2>假名練習<span class="min">預估 8 分</span></h2>
+<p class="lead">看羅馬拼音和中文，先在心裡（或紙上）寫出假名，再點開對答案。ō・ū・ī 是長音。</p>
+<div class="tabs" id="kptabs"></div>
+<p class="note-s" id="kpnote"></p>
+<div class="tools"><button class="btn" data-kp="open" type="button">全部翻開</button><button class="btn" data-kp="close" type="button">全部蓋住</button><button class="btn" data-kp="shuffle" type="button">洗牌</button></div>
+<div class="cards" id="kpcards"></div>
+<h3>小測驗</h3>
+<div id="kpquiz"></div>
+</section>
+
+<section class="step" id="s4">
+<h2>延伸單字<span class="min">預估 15 分</span></h2>
+<p class="lead">7 組，一次挑一組。字卡正面是單字，點開看讀音和中文。</p>
+<div class="tabs" id="vtabs"></div>
+<div class="tools"><button class="btn" data-vt="open" type="button">全部翻開</button><button class="btn" data-vt="close" type="button">全部蓋住</button><button class="btn" data-vt="shuffle" type="button">洗牌自測</button></div>
+<div id="vcards"></div>
+<div class="co tip trivia" id="ryo" hidden><b>吉田寮（よしだりょう）</b>京大的學生宿舍。1913 年用舊宿舍的木材蓋成，日本現存最古老的大學宿舍。房租每月只要 400 日圓、沒有大門，訪客可以自由走進去、部分房間可以養寵物、舊食堂變成樂團和劇團的表演據點。學生和學校打了好幾年官司，才把宿舍保住。</div>
+<h3>這組小測驗</h3>
+<div id="vquiz"></div>
+</section>
+
+<section class="step" id="s5">
+<h2>名字怎麼唸<span class="min">預估 5 分</span></h2>
+<p class="lead">本文人物、日本名人、動漫角色的漢字讀音。先自己唸，再點開。</p>
+<div class="tabs" id="ntabs"></div>
+<div class="tools"><button class="btn" data-nt="open" type="button">全部翻開</button><button class="btn" data-nt="close" type="button">全部蓋住</button></div>
+<div class="cards" id="ncards"></div>
+<h3>小測驗</h3>
+<div id="nquiz"></div>
+</section>
+
+<style>
+.gr .conn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.gr .conn p{margin:2px 0}.gr .conn b{color:var(--accent);margin-right:8px;font-size:13px}
+.fig{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.fig .ln{font:700 21px/2.2 var(--kana)}
+.fig .ln small{font:500 14px var(--body);color:var(--muted);margin-left:8px}
+.fig p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.pt{color:var(--sakura)}.pt2{color:var(--teal)}
+.ex{display:grid;gap:8px;margin:10px 0}
+.ex div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.ex .jp{display:block;font-size:19px;line-height:2}
+.ex span.zh{font-size:14px;color:var(--muted)}
+.trap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.trap div{border-radius:12px;padding:8px 12px;font:700 17px/2 var(--kana)}
+.trap .x{background:var(--warn-bg);color:var(--warn)}.trap .o{background:var(--ok-bg);color:var(--ok)}
+.trap small{display:block;font:700 12px var(--body)}
+.build{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.cols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
+.cols .col{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--bg)}
+.cols .fix{font-weight:700}
+.bout{font:700 22px/2.2 var(--kana);min-height:2.2em;margin:8px 0}
+.qa2{display:grid;gap:8px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.qc .q{font-size:16px;line-height:2}
+.qc .a{display:none;margin-top:4px;padding:4px 10px;background:var(--ok-bg);border-radius:10px;color:var(--ok);font:700 17px/2 var(--kana)}
+.qc.open .a{display:block}
+.qc button{margin-top:4px;font-size:13px;padding:2px 12px}
+.colbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.colbox div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.colbox .jp{font-size:20px;display:block}
+</style>
+<section class="step gr" id="s6"></section>
+<section class="step gr" id="s7"></section>
+<section class="step gr" id="s8"></section>
+<section class="step gr" id="s9"></section>
+<section class="step gr" id="s10"></section>
+<section class="step gr" id="s11"></section>
+
+<style>
+.dlg{display:grid;gap:8px;margin:10px 0}
+.dl{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.dl .no{color:var(--muted);font-size:13px;padding-top:6px}
+.dl .sp{font-size:13px;color:var(--accent);font-weight:700}
+.dl .jp{display:block;font-size:19px;line-height:2.1}
+.dl .zh{font-size:14px;color:var(--muted)}
+body.nozh .dl .zh{visibility:hidden}
+.scene{font-size:14px;color:var(--muted);background:var(--card);border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+</style>
+<section class="step" id="s12">
+<h2>本文：アニメの せかいで はじめまして<span class="min">預估 8 分</span></h2>
+<p class="scene">【場面】林小宇在東京動畫展睡著，醒來掉進動畫世界。</p>
+<div class="tools"><button class="btn" id="zhbtn" type="button" aria-pressed="false">隱藏中文</button><button class="btn" id="rtbtn2" type="button" aria-pressed="false">隱藏讀音</button></div>
+<div class="co tip"><b>練法</b>先藏中文，自己翻譯一遍；再藏讀音，看漢字唸出來。找找看哪幾句用了 で、（文法⑤）和 こちら（文法⑥）。</div>
+<div class="dlg" id="dlg"></div>
+</section>
+
+<style>
+.jq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.jq .hd{font-size:13px;color:var(--muted)}
+.jq .q{font-size:17px;line-height:2.1;margin:4px 0 8px}
+.jq .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.jq .exp{margin-top:8px;font-size:14px}
+.meishi{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 16px;background:var(--bg);font-family:var(--kana);line-height:1.6}
+.passage{background:var(--bg);border-radius:10px;padding:6px 12px;line-height:2.1}
+</style>
+<section class="step" id="s13">
+<h2>JLPT 宿題<span class="min">預估 8 分</span></h2>
+<p class="lead">講義最後兩頁的 15 題。選了就會顯示對錯和重點。</p>
+<div id="jlpt"></div>
+<div class="tools"><button class="btn" id="jreset" type="button">全部重做</button></div>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:500;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sl{font-size:14px;color:var(--muted);margin:10px 0 2px}
+.note-s{font-size:14px;color:var(--muted);margin:0 0 10px;min-height:1.5em}
+</style>
+<section class="step" id="s14">
+<h2>總抽考<span class="min">預估 5 分</span></h2>
+<p class="lead">最後一關。錯過的會被記下來，之後可以只練錯題。</p>
+<div id="fsetup">
+<div class="sl">範圍</div>
+<div class="seg" data-seg="scope" id="fscope"></div>
+<div class="sl">題型</div>
+<div class="seg" data-seg="type">
+<button type="button" data-v="zh" aria-pressed="true">看日文選中文</button>
+<button type="button" data-v="jp" aria-pressed="false">看中文選日文</button>
+<button type="button" data-v="rd" aria-pressed="false">看漢字選讀音</button>
+</div>
+<div class="sl">題數</div>
+<div class="seg" data-seg="n">
+<button type="button" data-v="10" aria-pressed="true">10 題</button>
+<button type="button" data-v="20" aria-pressed="false">20 題</button>
+<button type="button" data-v="40" aria-pressed="false">40 題</button>
+</div>
+<p class="note-s" id="fnote"></p>
+<button class="btn pri" id="fgo" type="button">開始抽考</button>
+</div>
+<div id="fbox"></div>
+</section>
+</main>
+
+<nav class="pager" aria-label="翻頁">
+<style>
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pg{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.pg .btn{padding:8px 16px}.pg .btn:disabled{opacity:.4;cursor:default}
+#nextb{justify-self:end}#prevb{justify-self:start}
+#doneb{font-weight:700}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.qh{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.qk{font:700 40px/1.4 var(--kana);text-align:center;word-break:break-all}
+.qk.sm{font-size:24px}
+.qsub{text-align:center;color:var(--muted);font-size:15px;margin:0}
+.hint{margin:6px 0;color:var(--muted);font-size:14px;text-align:center}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 6px;font:700 17px/1.4 var(--body);cursor:pointer;word-break:break-all}
+.opt.kn{font:700 20px/1.4 var(--kana)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.bad{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.qf p{margin:6px 0}.good{color:var(--ok);font-weight:700}.miss{color:var(--warn);font-weight:700}
+.dt{font-size:15px}.dt b{font:700 20px var(--kana);margin-right:6px}.dw{color:var(--muted)}
+.qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.score{font:700 30px/1.3 var(--kana);margin:0}
+.wl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.wc{background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:2px 12px;font-size:14px}
+.wc b{font:700 18px var(--kana);margin-right:6px}
+</style>
+<div class="pg"><button class="btn" id="prevb" type="button">上一節</button><button class="btn" id="doneb" type="button" aria-pressed="false">這節讀完了</button><button class="btn pri" id="nextb" type="button">下一節</button></div>
+</nav>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* {漢字|かな} → ruby */
+const R=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const P=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'$1');
+const HAN=/[一-鿿々]/;
+
+/* ===== 資料：全部取自講義 ===== */
+/* 單字：[字, 讀音(全部假名，純假名字留空), 中文] */
+const VG=[
+{t:'人與稱呼',subs:[
+['人稱',[['私','わたし','我'],['あなた','','你（少用）'],['僕','ぼく','我（男生）'],['彼','かれ','他'],['彼女','かのじょ','她'],['私たち','わたしたち','我們'],['誰','だれ','誰'],['どなた','','哪位（禮貌）'],['皆さん','みなさん','各位'],['あの人','あのひと','那個人']]],
+['稱呼',[['〜さん','','〜先生／小姐'],['〜くん','','對男孩'],['〜ちゃん','','對小孩・暱稱'],['〜様','〜さま','最尊敬'],['〜先生','〜せんせい','老師・醫生'],['お父さん','おとうさん','爸爸'],['お母さん','おかあさん','媽媽'],['お兄さん','おにいさん','哥哥'],['お姉さん','おねえさん','姊姊'],['弟','おとうと','弟弟'],['妹','いもうと','妹妹']]],
+['人',[['人','ひと','人'],['男の人','おとこのひと','男生'],['女の人','おんなのひと','女生'],['男の子','おとこのこ','男孩'],['女の子','おんなのこ','女孩'],['子ども','こども','小孩'],['大人','おとな','大人'],['友だち','ともだち','朋友'],['家族','かぞく','家人'],['恋人','こいびと','戀人']]],
+['名字・個人資料',[['名前','なまえ','名字'],['名字','みょうじ','姓'],['名刺','めいし','名片'],['自己紹介','じこしょうかい','自我介紹'],['出身','しゅっしん','出身'],['趣味','しゅみ','興趣'],['誕生日','たんじょうび','生日'],['住所','じゅうしょ','地址'],['電話番号','でんわばんごう','電話號碼'],['国籍','こくせき','國籍']]]]},
+{t:'學校',subs:[
+['〜生（學生）',[['学生','がくせい','學生'],['小学生','しょうがくせい','小學生'],['中学生','ちゅうがくせい','國中生'],['高校生','こうこうせい','高中生'],['大学生','だいがくせい','大學生'],['留学生','りゅうがくせい','留學生'],['大学院生','だいがくいんせい','研究生'],['先輩','せんぱい','學長姐'],['後輩','こうはい','學弟妹'],['同級生','どうきゅうせい','同學'],['クラスメート','','同班同學'],['生徒','せいと','學生']]],
+['學校',[['学校','がっこう','學校'],['小学校','しょうがっこう','小學'],['中学校','ちゅうがっこう','國中'],['高校','こうこう','高中'],['大学','だいがく','大學'],['日本語学校','にほんごがっこう','日語學校'],['語学学校','ごがくがっこう','語言學校'],['専門学校','せんもんがっこう','專科學校'],['教室','きょうしつ','教室'],['クラス','','班級']]],
+['學校生活',[['授業','じゅぎょう','上課'],['宿題','しゅくだい','作業'],['試験','しけん','考試'],['教科書','きょうかしょ','課本'],['図書館','としょかん','圖書館'],['食堂','しょくどう','餐廳'],['体育館','たいいくかん','體育館'],['寮','りょう','宿舍'],['制服','せいふく','制服'],['夏休み','なつやすみ','暑假'],['時間割','じかんわり','課表']]]]},
+{t:'年級・社團',subs:[
+['〜年生（年級）',[['〜年生','〜ねんせい','〜年級'],['一年生','いちねんせい','一年級'],['二年生','にねんせい','二年級'],['三年生','さんねんせい','三年級'],['四年生','よねんせい','四年級'],['五年生','ごねんせい','五年級'],['何年生','なんねんせい','幾年級'],['新入生','しんにゅうせい','新生'],['卒業生','そつぎょうせい','畢業生']]],
+['部活（社團）',[['部活','ぶかつ','社團活動'],['空手部','からてぶ','空手道社'],['野球部','やきゅうぶ','棒球社'],['サッカー部','サッカーぶ','足球社'],['テニス部','テニスぶ','網球社'],['バスケ部','バスケぶ','籃球社'],['美術部','びじゅつぶ','美術社'],['軽音部','けいおんぶ','熱音社'],['ダンス部','ダンスぶ','熱舞社'],['合唱部','がっしょうぶ','歌唱社・合唱團'],['部員','ぶいん','社員（社團成員）'],['部長','ぶちょう','社長'],['主将','しゅしょう','隊長']]],
+['更多社團（有趣版）',[['帰宅部','きたくぶ','回家社'],['運動部','うんどうぶ','運動類社團'],['文化部','ぶんかぶ','文藝類社團'],['弦楽部','げんがくぶ','弦樂團'],['演劇部','えんげきぶ','戲劇社'],['写真部','しゃしんぶ','攝影社'],['茶道部','さどうぶ','茶道社'],['書道部','しょどうぶ','書法社'],['放送部','ほうそうぶ','廣播社'],['マネージャー','','球隊經理']]]]},
+{t:'職業',subs:[
+['職業',[['先生','せんせい','老師'],['医者','いしゃ','醫生'],['看護師','かんごし','護理師'],['探偵','たんてい','偵探'],['剣士','けんし','劍士'],['歌手','かしゅ','歌手'],['選手','せんしゅ','選手'],['警察官','けいさつかん','警察'],['弁護士','べんごし','律師'],['主婦','しゅふ','家庭主婦'],['医学生','いがくせい','醫學生']]],
+['〜員（職員）',[['会社員','かいしゃいん','上班族'],['会社','かいしゃ','公司'],['社員','しゃいん','員工'],['店員','てんいん','店員'],['駅員','えきいん','站務員'],['銀行員','ぎんこういん','銀行員'],['公務員','こうむいん','公務員'],['研究員','けんきゅういん','研究員'],['銀行','ぎんこう','銀行'],['駅','えき','車站']]],
+['〜家（專家）',[['〜家','〜か','〜家'],['作家','さっか','作家'],['画家','がか','畫家'],['漫画家','まんがか','漫畫家'],['音楽家','おんがくか','音樂家'],['写真家','しゃしんか','攝影師'],['政治家','せいじか','政治家'],['専門家','せんもんか','專家'],['小説家','しょうせつか','小說家']]],
+['工作',[['仕事','しごと','工作'],['社長','しゃちょう','老闆'],['エンジニア','','工程師'],['デザイナー','','設計師'],['アルバイト','','打工'],['アイドル','','偶像'],['モデル','','模特兒'],['パイロット','','機師'],['ユーチューバー','','YouTuber'],['会社','かいしゃ','公司']]]]},
+{t:'職場・教練・標籤',subs:[
+['〜長（主管）',[['〜長','〜ちょう','〜長'],['部長','ぶちょう','部門主管・經理'],['課長','かちょう','課長'],['店長','てんちょう','店長'],['校長','こうちょう','校長（中小學）'],['学長','がくちょう','大學校長'],['上司','じょうし','上司'],['部下','ぶか','部下'],['会長','かいちょう','董事長・會長']]],
+['教練・老師',[['コーチ','','教練'],['ボイストレーナー','','歌唱教練'],['ボイトレ','','歌唱訓練（略）'],['ダンスの先生','ダンスのせんせい','舞蹈老師'],['塾の先生','じゅくのせんせい','補習班老師'],['家庭教師','かていきょうし','家教'],['監督','かんとく','總教練・導演'],['トレーナー','','健身教練']]],
+['〜家（有趣版）',[['愛妻家','あいさいか','愛老婆的人'],['恐妻家','きょうさいか','怕老婆的人'],['愛犬家','あいけんか','狗奴'],['愛猫家','あいびょうか','貓奴'],['努力家','どりょくか','超努力的人'],['読書家','どくしょか','書蟲'],['倹約家','けんやくか','超節儉的人'],['酒豪','しゅごう','酒國英雄'],['夢想家','むそうか','愛做夢的人'],['野心家','やしんか','野心家']]],
+['人的標籤（網路用語）',[['オタク','','宅'],['社畜','しゃちく','社畜'],['ニート','','尼特族'],['陽キャ','ようキャ','陽光外向'],['陰キャ','いんキャ','內向邊緣'],['リア充','リアじゅう','現充'],['推し','おし','本命・推'],['推し活','おしかつ','追星'],['天然','てんねん','天然呆'],['草食系男子','そうしょくけいだんし','草食男'],['肉食系女子','にくしょくけいじょし','肉食女']]]]},
+{t:'國家・語言・年齡',subs:[
+['國家',[['国','くに','國家'],['日本','にほん','日本'],['台湾','たいわん','台灣'],['韓国','かんこく','韓國'],['中国','ちゅうごく','中國'],['アメリカ','','美國'],['イギリス','','英國'],['フランス','','法國'],['ドイツ','','德國'],['タイ','','泰國'],['ベトナム','','越南'],['カナダ','','加拿大']]],
+['〜人（國籍）',[['〜人','〜じん','〜國人'],['日本人','にほんじん','日本人'],['台湾人','たいわんじん','台灣人'],['韓国人','かんこくじん','韓國人'],['中国人','ちゅうごくじん','中國人'],['アメリカ人','アメリカじん','美國人'],['イギリス人','イギリスじん','英國人'],['フランス人','フランスじん','法國人'],['タイ人','タイじん','泰國人'],['外国人','がいこくじん','外國人']]],
+['〜語（語言）',[['〜語','〜ご','〜語'],['日本語','にほんご','日語'],['中国語','ちゅうごくご','中文'],['英語','えいご','英語'],['韓国語','かんこくご','韓語'],['台湾語','たいわんご','台語'],['フランス語','フランスご','法語'],['ドイツ語','ドイツご','德語'],['タイ語','タイご','泰語'],['外国語','がいこくご','外語']]],
+['〜歳（年齡）',[['〜歳','〜さい','〜歲'],['一歳','いっさい','1 歲'],['五歳','ごさい','5 歲'],['八歳','はっさい','8 歲'],['十歳','じゅっさい','10 歲'],['十八歳','じゅうはっさい','18 歲'],['二十歳','はたち','20 歲（特殊）'],['何歳','なんさい','幾歲'],['おいくつ','','幾歲（禮貌）']]]]},
+{t:'寒暄・回答',subs:[
+['寒暄',[['はじめまして','','初次見面'],['どうぞ よろしく','','請多指教'],['よろしく お願いします','よろしく おねがいします','請多指教（正式）'],['おはよう ございます','','早安'],['こんにちは','','你好'],['こんばんは','','晚安（晚上好）'],['さようなら','','再見'],['ありがとう ございます','','謝謝'],['すみません','','不好意思'],['お元気ですか','おげんきですか','你好嗎'],['おやすみなさい','','晚安（睡前）'],['いただきます','','我開動了'],['ごちそうさまでした','','謝謝招待'],['じゃあね','','掰掰（口語）'],['いってきます','','我出門了'],['いってらっしゃい','','路上小心'],['ただいま','','我回來了'],['おかえり','','歡迎回來'],['おつかれさま','','辛苦了'],['ひさしぶり','','好久不見'],['ごめんなさい','','對不起'],['どういたしまして','','不客氣'],['おめでとう','','恭喜'],['また あした','','明天見']]],
+['回答',[['はい','','是'],['ええ','','是（口語）'],['いいえ','','不是'],['違います','ちがいます','不對'],['そうです','','是的'],['そうですか','','是喔'],['大丈夫です','だいじょうぶです','沒事'],['うん','','嗯（口語）'],['ううん','','不（口語）'],['なるほど','','原來如此'],['本当ですか','ほんとうですか','真的嗎'],['わかりました','','我知道了'],['もちろん','','當然'],['まあまあ','','還好'],['ちょっと…','','有點…（婉拒）']]]]}
+];
+const VOC=[];VG.forEach((g,gi)=>g.subs.forEach(([sn,items])=>items.forEach(([w,r,zh],ii)=>VOC.push({id:`v${gi}-${sn}-${ii}`,w,r,zh,g:gi,sub:sn,kind:'v'}))));
+
+/* 假名練習：[羅馬拼音, 提示, 答案] */
+const KP=[
+{t:'平假名 15',note:'全部只用基本 46 個平假名。',items:[['sakura','櫻花','さくら'],['sushi','壽司','すし'],['neko','貓','ねこ'],['inu','狗','いぬ'],['hana','花','はな'],['yama','山','やま'],['umi','海','うみ'],['sora','天空','そら'],['kasa','傘','かさ'],['hon','書（ん）','ほん'],['kokoro','心','こころ'],['sakana','魚','さかな'],['tsukue','書桌','つくえ'],['hoshi','星星','ほし'],['watashi','我','わたし']]},
+{t:'片假名 20',note:'全部只用基本 46 個片假名。',items:[['wain','紅酒（ン）','ワイン'],['kamera','相機','カメラ'],['tenisu','網球','テニス'],['hoteru','飯店','ホテル'],['tomato','番茄','トマト'],['meron','哈密瓜','メロン'],['suika','西瓜','スイカ'],['hamu','火腿','ハム'],['naifu','刀子','ナイフ'],['taoru','毛巾','タオル'],['nekutai','領帶','ネクタイ'],['aisu','冰淇淋','アイス'],['masuku','口罩','マスク'],['tesuto','考試','テスト'],['miruku','牛奶','ミルク'],['kurasu','班級','クラス'],['tsuna','鮪魚（ツ）','ツナ'],['toire','廁所','トイレ'],['hawai','夏威夷','ハワイ'],['roshia','俄羅斯（シ）','ロシア']]},
+{t:'動漫平假名 15',note:'《鬼滅之刃》《進擊的巨人》。會用到濁音、拗音、長音；ō・ū＝長音。',items:[['oni','鬼（鬼滅）','おに'],['hashira','柱（鬼殺隊最強劍士）','はしら'],['kokyū','呼吸（拗音＋長音）','こきゅう'],['katana','刀','かたな'],['kaminari','雷（善逸的呼吸）','かみなり'],['nezuko','禰豆子','ねずこ'],['tanjirō','炭治郎','たんじろう'],['kyojin','巨人（進擊）','きょじん'],['kabe','牆壁','かべ'],['heishi','士兵','へいし'],['jiyū','自由（ゆ是大字）','じゆう'],['shinzō','心臟（獻出心臟！）','しんぞう'],['tatakae','戰鬥吧！','たたかえ'],['kuchiku','驅逐','くちく'],['chōsa heidan','調查兵團','ちょうさへいだん']]},
+{t:'動漫片假名 15',note:'角色名與用語。長音用「ー」；ヴァ、ウォ、ヲ 是特殊寫法。',items:[['eren','艾連','エレン'],['mikasa','米卡莎','ミカサ'],['arumin','阿爾敏','アルミン'],['rivai','里維（ヴァ＝va）','リヴァイ'],['hanji','韓吉','ハンジ'],['eruvin','艾爾文','エルヴィン'],['jīku','吉克（長音）','ジーク'],['rainā','萊納','ライナー'],['jan','尚','ジャン'],['sasha','莎夏','サシャ'],['māre','瑪萊','マーレ'],['wōru','牆','ウォール'],['burēdo','刀刃','ブレード'],['gasu','瓦斯','ガス'],['kanao','香奈乎（ヲ＝wo）','カナヲ']]},
+{t:'綜合 15',note:'濁音・拗音・促音・長音。1〜10 用平假名，11〜15 用片假名；ū・ō・ī 是長音。',items:[['gyūdon','牛丼（拗音＋長音）','ぎゅうどん'],['gyōza','煎餃','ぎょうざ'],['shashin','照片','しゃしん'],['ryokō','旅行','りょこう'],['byōin','醫院','びょういん'],['biyōin','美容院','びよういん'],['kitte','郵票（促音）','きって'],['zasshi','雜誌','ざっし'],['gakkō','學校','がっこう'],['obāsan','奶奶','おばあさん'],['jūsu','果汁','ジュース'],['kyabetsu','高麗菜','キャベツ'],['jiburi','吉卜力','ジブリ'],['gandamu','鋼彈','ガンダム'],['bīru','啤酒','ビール']]}
+];
+const KPI=[];KP.forEach((s,si)=>s.items.forEach(([ro,zh,a],i)=>KPI.push({id:`k${si}-${i}`,ro,zh,a,s:si,kind:'k'})));
+
+/* 名字：[漢字, 是誰, 讀音] */
+const NM=[
+{t:'本文人物',items:[['林小宇','主角','リン・シャオユー'],['竈門炭治郎','鬼滅','かまど たんじろう'],['我妻善逸','鬼滅','あがつま ぜんいつ'],['毛利蘭','柯南','もうり らん'],['鈴木園子','柯南','すずき そのこ'],['江戸川','柯南','えどがわ'],['鬼殺隊','鬼滅','きさつたい'],['帝丹小学校','柯南','ていたん しょうがっこう']]},
+{t:'日本名人',items:[['大谷翔平','棒球','おおたに しょうへい'],['米津玄師','歌手','よねづ けんし'],['宮崎駿','導演','みやざき はやお'],['新海誠','導演','しんかい まこと'],['鳥山明','漫畫家','とりやま あきら'],['尾田栄一郎','漫畫家','おだ えいいちろう'],['羽生結弦','滑冰','はにゅう ゆづる'],['久石譲','作曲家','ひさいし じょう'],['浜辺美波','演員','はまべ みなみ'],['橋本環奈','演員','はしもと かんな'],['星野源','歌手','ほしの げん'],['藤井風','歌手','ふじい かぜ']]},
+{t:'動漫角色',items:[['孫悟空','七龍珠','そん ごくう'],['竈門禰豆子','鬼滅','かまど ねずこ'],['工藤新一','柯南','くどう しんいち'],['五条悟','咒術','ごじょう さとる'],['桜木花道','灌籃','さくらぎ はなみち'],['野比のび太','哆啦','のび のびた'],['月島雫','心之谷','つきしま しずく'],['千尋','神隱','ちひろ']]}
+];
+const NMI=[];NM.forEach((g,gi)=>g.items.forEach(([w,who,r],i)=>NMI.push({id:`n${gi}-${i}`,w,who,r,g:gi,kind:'n'})));
+
+/* ===== 小節與進度 ===== */
+const STEPS=[['s0','先看地圖'],['s1','濁音・拗音'],['s2','促音・長音'],['s3','假名練習'],['s4','單字'],['s5','名字讀音'],['s6','文法①'],['s7','文法②'],['s8','文法③'],['s9','文法④'],['s10','文法⑤'],['s11','文法⑥'],['s12','本文'],['s13','JLPT 宿題'],['s14','總抽考']];
+const done=new Set(store.get('jp1-done',[]));let cur=0;
+STEPS.forEach(([id,t],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=`${i} ${t}`;b.onclick=()=>go(i);$('#chips').appendChild(b)});
+function refresh(){
+  const n=done.size;$('#prog').textContent=`${n} / ${STEPS.length}`;$('#barfill').style.width=(n/STEPS.length*100)+'%';$('.bar').setAttribute('aria-valuenow',n);
+  $$('.chip').forEach((c,i)=>{c.classList.toggle('dn',done.has(STEPS[i][0]));c.classList.toggle('cur',i===cur);c.setAttribute('aria-current',i===cur?'step':'false')});
+  const d=done.has(STEPS[cur][0]),db=$('#doneb');db.setAttribute('aria-pressed',d);db.textContent=d?'已完成 ✓':'這節讀完了';db.classList.toggle('pri',!d);
+  $('#prevb').disabled=cur===0;$('#nextb').disabled=cur===STEPS.length-1;
+}
+function go(i,scroll=true){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));
+  $$('.step').forEach(s=>s.classList.toggle('on',s.id===STEPS[cur][0]));refresh();
+  const c=$$('.chip')[cur];if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});
+  if(scroll)window.scrollTo({top:0});
+  try{history.replaceState(null,'','#'+STEPS[cur][0])}catch(e){}
+}
+$('#prevb').onclick=()=>go(cur-1);$('#nextb').onclick=()=>go(cur+1);
+$('#doneb').onclick=()=>{const id=STEPS[cur][0];done.has(id)?done.delete(id):done.add(id);store.set('jp1-done',[...done]);refresh()};
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+/* 讀音、中文開關 */
+function setRt(on){document.body.classList.toggle('nort',on);[$('#rtbtn'),$('#rtbtn2')].forEach(b=>{b.setAttribute('aria-pressed',on);b.textContent=on?'顯示讀音':'隱藏讀音'})}
+$('#rtbtn').onclick=$('#rtbtn2').onclick=()=>setRt(!document.body.classList.contains('nort'));
+$('#zhbtn').onclick=()=>{const on=!document.body.classList.contains('nozh');document.body.classList.toggle('nozh',on);$('#zhbtn').setAttribute('aria-pressed',on);$('#zhbtn').textContent=on?'顯示中文':'隱藏中文'};
+
+/* 共用：翻卡 */
+function bindCards(box){$$('.kc',box).forEach(c=>c.onclick=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)})}
+const setAll=(box,o)=>$$('.kc',box).forEach(c=>{c.classList.toggle('open',o);c.setAttribute('aria-expanded',o)});
+function tabs(el,labels,onPick,start=0){el.innerHTML=labels.map((l,i)=>`<button type="button" aria-pressed="${i===start}">${l}</button>`).join('');$$('button',el).forEach((b,i)=>b.onclick=()=>{$$('button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(i)})}
+
+/* ===== s1 濁音表、拗音表、對照 ===== */
+const DK=[['が行',['が','ガ','ga'],['ぎ','ギ','gi'],['ぐ','グ','gu'],['げ','ゲ','ge'],['ご','ゴ','go']],['ざ行',['ざ','ザ','za'],['じ','ジ','ji'],['ず','ズ','zu'],['ぜ','ゼ','ze'],['ぞ','ゾ','zo']],['だ行',['だ','ダ','da'],['ぢ','ヂ','ji'],['づ','ヅ','zu'],['で','デ','de'],['ど','ド','do']],['ば行',['ば','バ','ba'],['び','ビ','bi'],['ぶ','ブ','bu'],['べ','ベ','be'],['ぼ','ボ','bo']],['ぱ行',['ぱ','パ','pa'],['ぴ','ピ','pi'],['ぷ','プ','pu'],['ぺ','ペ','pe'],['ぽ','ポ','po']]];
+const cell=([h,k,r])=>`<td><span class="jp" style="font-size:19px">${h} ${k}</span><br><small style="color:var(--muted)">${r}</small></td>`;
+$('#dkt').innerHTML='<tr><th>行</th><th>a</th><th>i</th><th>u</th><th>e</th><th>o</th></tr>'+DK.map(([n,...c])=>`<tr><th>${n}</th>${c.map(cell).join('')}</tr>`).join('');
+const YO=[['き行',['きゃ','キャ','kya'],['きゅ','キュ','kyu'],['きょ','キョ','kyo']],['ぎ行',['ぎゃ','ギャ','gya'],['ぎゅ','ギュ','gyu'],['ぎょ','ギョ','gyo']],['し行',['しゃ','シャ','sha'],['しゅ','シュ','shu'],['しょ','ショ','sho']],['じ行',['じゃ','ジャ','ja'],['じゅ','ジュ','ju'],['じょ','ジョ','jo']],['ち行',['ちゃ','チャ','cha'],['ちゅ','チュ','chu'],['ちょ','チョ','cho']],['に行',['にゃ','ニャ','nya'],['にゅ','ニュ','nyu'],['にょ','ニョ','nyo']],['ひ行',['ひゃ','ヒャ','hya'],['ひゅ','ヒュ','hyu'],['ひょ','ヒョ','hyo']],['び行',['びゃ','ビャ','bya'],['びゅ','ビュ','byu'],['びょ','ビョ','byo']],['ぴ行',['ぴゃ','ピャ','pya'],['ぴゅ','ピュ','pyu'],['ぴょ','ピョ','pyo']],['み行',['みゃ','ミャ','mya'],['みゅ','ミュ','myu'],['みょ','ミョ','myo']],['り行',['りゃ','リャ','rya'],['りゅ','リュ','ryu'],['りょ','リョ','ryo']]];
+$('#yot').innerHTML='<tr><th>行</th><th>ゃ（ya）</th><th>ゅ（yu）</th><th>ょ（yo）</th></tr>'+YO.map(([n,...c])=>`<tr><th>${n}</th>${c.map(cell).join('')}</tr>`).join('');
+function pairCards(el,list){el.innerHTML=list.map(([a,az,b,bz])=>`<button type="button" class="kc" aria-expanded="false" style="min-height:0"><span class="pc" style="border:0;padding:0;background:none"><span><span class="jp">${a}</span><span class="kd"><small>${az}</small></span></span><i>／</i><span><span class="jp">${b}</span><span class="kd"><small>${bz}</small></span></span></span></button>`).join('');bindCards(el)}
+pairCards($('#dkp'),[['かき','柿子','かぎ','鑰匙'],['てんき','天氣','でんき','電燈'],['ふた','蓋子','ぶた','豬'],['さる','猴子','ざる','竹簍']]);
+pairCards($('#lp'),[['きて','來','きって','郵票'],['さか','坡','さっか','作家'],['おばさん','阿姨','おばあさん','奶奶'],['ビル','大樓','ビール','啤酒'],['ゆき','雪','ゆうき','勇氣']]);
+
+/* ===== 測驗引擎 ===== */
+const wrongSet=new Set(store.get('jp1-wrong',[]));
+const ALLITEMS={};[...VOC,...KPI,...NMI].forEach(x=>ALLITEMS[x.id]=x);
+const addWrong=it=>{wrongSet.add(it.id);store.set('jp1-wrong',[...wrongSet]);wrongCount()};
+const delWrong=it=>{wrongSet.delete(it.id);store.set('jp1-wrong',[...wrongSet]);wrongCount()};
+function wrongCount(){const b=$('#wrongbtn');if(b)b.textContent=`我錯過的（${wrongSet.size}）`}
+/* 取 3 個干擾選項：same(o) 為真的不能當選項（意思相同或同一個字），先從 near 裡挑 */
+function distract(it,ans,val,near,far,same){const s=[ans];for(const pool of [near,far])for(const o of shuffle(pool)){if(s.length>=4)break;const v=val(o);if(!v||s.includes(v)||o===it||same(o))continue;s.push(v)}return shuffle(s)}
+const sameV=it=>o=>o.w===it.w||o.zh===it.zh||(it.r&&o.r===it.r&&o.r!=='');
+const rdOf=it=>it.r||it.w;
+function Q(it,type){
+  if(it.kind==='k'){const near=KPI.filter(o=>o.s===it.s);return{hint:'寫成假名是哪個？',q:`<div class="qk sm">${it.ro}</div><p class="qsub">${it.zh}</p>`,ans:it.a,opts:distract(it,it.a,o=>o.a,near,KPI,o=>o.a===it.a),kn:1}}
+  if(it.kind==='n'){const near=NMI.filter(o=>o.g===it.g);return{hint:'這個名字怎麼唸？',q:`<div class="qk sm">${it.w}</div><p class="qsub">${it.who}</p>`,ans:it.r,opts:distract(it,it.r,o=>o.r,near,NMI,o=>o.r===it.r),kn:1}}
+  const near=VOC.filter(o=>o.g===it.g),sm=sameV(it);
+  if(type==='jp')return{hint:'日文怎麼說？',q:`<div class="qk sm">${it.zh}</div>`,ans:it.w,opts:distract(it,it.w,o=>o.w,near,VOC,sm),kn:1};
+  if(type==='rd'&&it.r&&HAN.test(it.w))return{hint:'這個字怎麼唸？',q:`<div class="qk">${it.w}</div>`,ans:it.r,opts:distract(it,it.r,o=>(o.r&&HAN.test(o.w))?o.r:'',near,VOC,sm),kn:1};
+  return{hint:'這是什麼意思？',q:`<div class="qk">${it.w}</div>${it.r?`<p class="qsub">${it.r}</p>`:''}`,ans:it.zh,opts:distract(it,it.zh,o=>o.zh,near,VOC,sm),kn:0};
+}
+function detail(it){
+  if(it.kind==='k')return `<p class="dt"><b>${it.a}</b>${it.ro}・${it.zh}</p>`;
+  if(it.kind==='n')return `<p class="dt"><b>${it.w}</b>${it.r}<br><span class="dw">${it.who}</span></p>`;
+  return `<p class="dt"><b>${it.w}</b>${it.r||''}<br><span class="dw">${it.zh}・${VG[it.g].t}／${it.sub}</span></p>`;
+}
+function runQuiz(root,cfg){
+  const list=shuffle(cfg.pool).slice(0,cfg.n);let i=0,score=0;const wrong=[];
+  root.innerHTML=`<div class="qz"><div class="qh"><span class="qn"></span><span class="qs"></span></div><div class="qq"></div><div class="qo"></div><div class="qf" aria-live="polite"></div><div class="qa"><button type="button" class="btn pri nx" hidden></button></div></div>`;
+  const qn=$('.qn',root),qs=$('.qs',root),qq=$('.qq',root),qo=$('.qo',root),qf=$('.qf',root),nx=$('.nx',root);
+  function show(){const it=list[i],b=Q(it,cfg.type);
+    qn.textContent=`第 ${i+1} / ${list.length} 題`;qs.textContent=`答對 ${score}`;qf.innerHTML='';nx.hidden=true;
+    qq.innerHTML=`<p class="hint">${b.hint}</p>${b.q}`;
+    qo.innerHTML=b.opts.map((o,j)=>`<button type="button" class="opt${b.kn?' kn':''}" data-i="${j}"></button>`).join('');
+    $$('.opt',qo).forEach((btn,j)=>{btn.textContent=b.opts[j];btn.onclick=()=>answer(j,it,b)})}
+  function answer(j,it,b){const btns=$$('.opt',qo),ok=b.opts[j]===b.ans;
+    btns.forEach((x,k)=>{x.disabled=true;if(b.opts[k]===b.ans)x.classList.add('ok')});
+    if(ok){score++;delWrong(it)}else{btns[j].classList.add('bad');wrong.push(it);addWrong(it)}
+    qs.textContent=`答對 ${score}`;
+    qf.innerHTML=`<p class="${ok?'good':'miss'}">${ok?'答對了':'正解是 '+b.ans}</p>`+detail(it);
+    nx.hidden=false;nx.textContent=i<list.length-1?'下一題':'看結果';nx.focus();
+    nx.onclick=()=>{i++;i<list.length?show():finish()}}
+  function finish(){
+    root.innerHTML=`<div class="qz"><p class="score">答對 ${score} / ${list.length}</p><p>${wrong.length?'這幾個再看一眼：':'全對。'}</p><div class="wl">${wrong.map(w=>`<span class="wc"><b>${w.kind==='k'?w.a:w.w}</b>${w.kind==='k'?w.zh:w.kind==='n'?w.r:w.zh}</span>`).join('')}</div><div class="qa"><button type="button" class="btn pri again">再來一輪</button>${wrong.length?'<button type="button" class="btn only">只練錯的</button>':''}${cfg.back?'<button type="button" class="btn back">回到選擇</button>':''}</div></div>`;
+    $('.again',root).onclick=()=>runQuiz(root,cfg);
+    const o=$('.only',root);if(o)o.onclick=()=>runQuiz(root,{...cfg,pool:wrong,n:wrong.length});
+    const bk=$('.back',root);if(bk)bk.onclick=cfg.back}
+  show();
+}
+function startBtns(el,opts){el.innerHTML=`<div class="tools" style="margin:0">${opts.map((o,i)=>`<button type="button" class="btn pri" data-i="${i}">${o.label}</button>`).join('')}</div>`;
+  $$('button',el).forEach((b,i)=>b.onclick=()=>{const o=opts[i];runQuiz(el,{...o,n:Math.min(o.n,o.pool.length),back:()=>startBtns(el,opts)})})}
+
+/* ===== s3 假名練習 ===== */
+let kp=0,kpShuf=false;
+function renderKP(){const s=KP[kp];$('#kpnote').textContent=s.note;let items=KPI.filter(x=>x.s===kp);if(kpShuf)items=shuffle(items);
+  $('#kpcards').innerHTML=items.map(x=>`<button type="button" class="kc" aria-expanded="false"><span class="kf" style="font:700 20px/1.4 var(--body)">${x.ro}</span><span class="kq">${x.zh}</span><span class="kd"><span class="ka">${x.a}</span></span></button>`).join('');bindCards($('#kpcards'));
+  startBtns($('#kpquiz'),[{label:`開始小測驗（${Math.min(10,items.length)} 題）`,pool:KPI.filter(x=>x.s===kp),n:10}])}
+tabs($('#kptabs'),KP.map(s=>s.t),i=>{kp=i;kpShuf=false;renderKP()});
+$$('[data-kp]').forEach(b=>b.onclick=()=>{const a=b.dataset.kp;if(a==='shuffle'){kpShuf=true;renderKP();return}setAll($('#kpcards'),a==='open')});
+renderKP();
+
+/* ===== s4 單字 ===== */
+let vg=0,vShuf=false;
+function vcard(x){const kana=x.r?`<span class="kr">${x.r}</span>`:'';return `<button type="button" class="kc" aria-expanded="false"><span class="kf">${x.w}</span><span class="kd">${kana}<span>${x.zh}</span></span></button>`}
+function renderV(){const g=VG[vg];let html='';
+  if(vShuf){html=`<div class="cards">${shuffle(VOC.filter(x=>x.g===vg)).map(vcard).join('')}</div>`}
+  else g.subs.forEach(([sn])=>{html+=`<p class="subh">${sn}</p><div class="cards">${VOC.filter(x=>x.g===vg&&x.sub===sn).map(vcard).join('')}</div>`});
+  $('#vcards').innerHTML=html;bindCards($('#vcards'));$('#ryo').hidden=vg!==1;
+  const pool=VOC.filter(x=>x.g===vg),rdp=pool.filter(x=>x.r&&HAN.test(x.w));
+  startBtns($('#vquiz'),[{label:'看日文選中文（10 題）',pool,n:10,type:'zh'},{label:'看中文選日文（10 題）',pool,n:10,type:'jp'},...(rdp.length>=4?[{label:'看漢字選讀音（10 題）',pool:rdp,n:10,type:'rd'}]:[])])}
+tabs($('#vtabs'),VG.map((g,i)=>`${i+1} ${g.t}（${VOC.filter(x=>x.g===i).length}）`),i=>{vg=i;vShuf=false;renderV()});
+$$('[data-vt]').forEach(b=>b.onclick=()=>{const a=b.dataset.vt;if(a==='shuffle'){vShuf=true;renderV();return}setAll($('#vcards'),a==='open')});
+renderV();
+
+/* ===== s5 名字 ===== */
+let ng=0;
+function renderN(){$('#ncards').innerHTML=NMI.filter(x=>x.g===ng).map(x=>`<button type="button" class="kc" aria-expanded="false"><span class="kf">${x.w}</span><span class="kq">${x.who}</span><span class="kd"><span class="kr">${x.r}</span></span></button>`).join('');bindCards($('#ncards'));
+  startBtns($('#nquiz'),[{label:'這組小測驗',pool:NMI.filter(x=>x.g===ng),n:12},{label:'三組混合（10 題）',pool:NMI,n:10}])}
+tabs($('#ntabs'),NM.map(g=>g.t),i=>{ng=i;renderN()});
+$$('[data-nt]').forEach(b=>b.onclick=()=>setAll($('#ncards'),b.dataset.nt==='open'));
+renderN();
+
+/* ===== s6–s11 文法 ===== */
+const GR=[
+{id:'s6',no:'①',title:'N は N です／じゃ ありません',min:6,
+ conn:'N1 ＋ は ＋ N2 ＋ です／じゃ ありません（では ありません）',
+ mean:'N1 是／不是 N2。は 是主題助詞，寫成「は」但唸 wa。です＝放句尾的「是」，讓句子變禮貌（唸 des，u 幾乎不發音）。',
+ fig:['{私|わたし}<b class="pt">は</b> {学生|がくせい} <b class="pt2">です。</b><small>是</small>','{私|わたし}<b class="pt">は</b> {学生|がくせい} <b class="pt2">じゃ ありません。</b><small>不是</small>'],
+ figNote:'は＝聚光燈：先照亮「話題」，後面再說明它。肯定變否定，只要換掉最後的開關，前面不動。',
+ ex:[['{私|わたし}は リンです。','我是 Lin。'],['{炭治郎|たんじろう}さんは {学生|がくせい}じゃ ありません。','炭治郎不是學生。'],['{蘭|らん}さんは {高校生|こうこうせい}です。','小蘭是高中生。']],
+ trap:{lab:'台灣人地雷',x:'{私|わたし}は リンさんです。',o:'{私|わたし}は リンです。',why:'「さん」只用於他人；は 要唸 wa，不唸 ha。'},
+ jlpt:'助詞填空；じゃ／では 兩種否定都要認得。',
+ ext:'正式度：じゃ ないです ＜ じゃ ありません ＜ では ありません',
+ A:[['{私|わたし}','{炭治郎|たんじろう}さん','{蘭|らん}さん','コナンくん','リンさん'],'は',['{学生|がくせい}','{高校生|こうこうせい}','{小学生|しょうがくせい}','{探偵|たんてい}','{台湾人|たいわんじん}','{日本人|にほんじん}'],['です。','じゃ ありません。']],
+ B:[['{蘭|らん}さん／{高校生|こうこうせい}（肯定）','{蘭|らん}さんは {高校生|こうこうせい}です。'],['{炭治郎|たんじろう}さん／{学生|がくせい}（否定）','{炭治郎|たんじろう}さんは {学生|がくせい}じゃ ありません。'],['{私|わたし}／{医者|いしゃ}（否定・正式）','{私|わたし}は {医者|いしゃ}では ありません。'],['自我介紹：名字＋國籍＋身分','{私|わたし}は リンです。{台湾人|たいわんじん}です。{学生|がくせい}です。']],
+ C:[['{私|わたし}（　　）リンです。','は'],['コナンくんは {探偵|たんてい}（　　）。（是）','です'],['{炭治郎|たんじろう}さんは {学生|がくせい}（　　）ありません。','じゃ'],['はじめまして。{私|わたし}は リン（　　）。','です']]},
+{id:'s7',no:'②',title:'〜か（疑問句）＋ だれ・なん・なんさい',min:6,
+ conn:'句子 ＋ か。答案的位置 → 換成疑問詞 ＋ か。',
+ mean:'句尾加 か＝「嗎？」，語調上揚。疑問詞放在「答案原本的位置」，和中文一樣。',
+ fig:['コナンくんは {探偵|たんてい} です。<small>↘ 陳述</small>','コナンくんは {探偵|たんてい} です<b class="pt">か</b>。<small>↗ 是偵探嗎？</small>','コナンくんは <b class="pt2">{何|なん}</b> です<b class="pt">か</b>。<small>↗ 是什麼？</small>'],
+ figNote:'人 → だれ（誰）；東西・身分 → なん（什麼）；年齡 → なんさい（幾歲）。',
+ ex:[['{炭治郎|たんじろう}さんは {学生|がくせい}ですか。<br>いいえ、{違|ちが}います。','炭治郎是學生嗎？不，不是。'],['{誰|だれ}ですか。<br>{江戸川|えどがわ}コナンです。','你是誰？我是江戶川柯南。']],
+ trap:{lab:'台灣人地雷',x:'{何歳|なんさい}ですか。<br>はい、{17歳|じゅうななさい}です。',o:'{何歳|なんさい}ですか。<br>{17歳|じゅうななさい}です。',why:'有疑問詞的問句，不能用 はい／いいえ 回答。'},
+ anchor:'か＝問號「？」。日文正式寫法用「。」，因為 か 已經是問號了。',
+ jlpt:'依回答選疑問詞：だれ／なん／なんさい。',
+ ext:'禮貌：だれ → どなた｜なんさい → おいくつ｜回應：そうですか↘（是喔；語調下降就不是問句）',
+ A:[['{炭治郎|たんじろう}さん','{蘭|らん}さん','コナンくん'],'は',['{学生|がくせい}','{高校生|こうこうせい}','{剣士|けんし}'],'ですか。'],
+ B:[['把句子改成疑問句：{蘭|らん}さんは {17歳|じゅうななさい}です。','{蘭|らん}さんは {17歳|じゅうななさい}ですか。'],['問年齡：コナンくん（答：{7歳|ななさい}）','コナンくんは {何歳|なんさい}ですか。'],['問人：（答：{毛利蘭|もうり らん}です）','{誰|だれ}ですか。'],['問身分：{炭治郎|たんじろう}さん（答：{剣士|けんし}）','{炭治郎|たんじろう}さんは {何|なん}ですか。']],
+ C:[['A「{誰|だれ}ですか。」B「（　　）{江戸川|えどがわ}コナンです。」（填 はい／いいえ／不填）','不填（直接回答）'],['A「{学生|がくせい}ですか。」B「いいえ、（　　）。」','{違|ちが}います'],['A「（　　）ですか。」B「{20歳|はたち}です。」','{何歳|なんさい}'],['{炭治郎|たんじろう}さんは {剣士|けんし}です（　　）。（問句）','か']]},
+{id:'s8',no:'③',title:'N の N',min:6,
+ conn:'N1 ＋ の ＋ N2（可以一直接下去）',
+ mean:'N1 的 N2：所屬、所有、種類。名詞接名詞時一定要加 の，重點在最後一個名詞。',
+ fig:['{台湾|たいわん} <b class="pt">の</b> {大学|だいがく} <b class="pt">の</b> <b class="pt2">{学生|がくせい}</b>'],
+ figNote:'の 像俄羅斯娃娃，一層包一層，最裡面是主角：台灣的 →（大學的 →（學生））。外層縮小範圍，最後落在「學生」。',
+ ex:[['{炭治郎|たんじろう}さんは {鬼殺隊|きさつたい}の {剣士|けんし}です。','炭治郎是鬼殺隊的劍士。'],['コナンくんは {帝丹小学校|ていたんしょうがっこう}の {一年生|いちねんせい}です。','柯南是帝丹小學的一年級生。'],['{日本語|にほんご}の {先生|せんせい}です。','是日文老師。（種類）']],
+ trap:{lab:'台灣人地雷',x:'{台湾|たいわん}の {人|ひと}です。',o:'{台湾人|たいわんじん}です。',why:'國名＋じん、國名＋ご 是一個詞，中間不加 の。中文的「的」可省，日文的 の 不能省。'},
+ ext:'わたしのです（省略名詞：是我的）',
+ A:[['{台湾|たいわん}','{日本|にほん}','{帝丹小学校|ていたんしょうがっこう}','{鬼殺隊|きさつたい}','{空手部|からてぶ}'],'の',['{学生|がくせい}','{一年生|いちねんせい}','{剣士|けんし}','{主将|しゅしょう}','{先生|せんせい}'],'です。'],
+ B:[['台灣的大學的學生','{台湾|たいわん}の {大学|だいがく}の {学生|がくせい}です。'],['日文老師','{日本語|にほんご}の {先生|せんせい}です。'],['{鬼殺隊|きさつたい}的劍士','{鬼殺隊|きさつたい}の {剣士|けんし}です。'],['我是台灣人（注意！）','{私|わたし}は {台湾人|たいわんじん}です。']],
+ C:[['コナンくんは {帝丹小学校|ていたんしょうがっこう}（　　）{一年生|いちねんせい}です。','の'],['{私|わたし}は {台湾|たいわん}（　　）です。（台灣人）','じん'],['{日本語|にほんご}（　　）{先生|せんせい}です。','の'],['{蘭|らん}さんは {空手部|からてぶ}（　　）{主将|しゅしょう}です。','の']],
+ extra:'<h3>小專欄：「我」的說法（初學先用 私）</h3><div class="tw"><table><tr><th>說法</th><th>誰用</th><th>場合</th></tr><tr><td class="k">{私|わたし}</td><td>男女都能用、最正式</td><td>自我介紹、面試、工作都用它</td></tr><tr><td class="k">{僕|ぼく}</td><td>男生用、溫和有禮</td><td>男學生、年輕男性（柯南就說 僕）</td></tr><tr><td class="k">{俺|おれ}</td><td>男生用、很隨便</td><td>只對朋友、家人（魯夫、炭治郎）</td></tr><tr><td class="k">あたし</td><td>女生口語、可愛</td><td>朋友之間，正式場合不用</td></tr></table></div>'},
+{id:'s9',no:'④',title:'N も N です（也）',min:5,
+ conn:'N1 ＋ も ＋ N2 です／じゃ ありません',
+ mean:'N1「也」是／也不是 N2。も 取代 は 的位置，不能寫成「はも」。',
+ fig:['{蘭|らん}さん <b class="pt2">は</b> {高校生|こうこうせい} です。','{園子|そのこ}さん <b class="pt">も</b> {高校生|こうこうせい} です。<small>← 說明相同</small>','コナンくん <b class="pt2">は</b> {小学生|しょうがくせい} です。<small>← 說明不同，回到 は</small>'],
+ figNote:'說明一樣時，把 は 換成 も。',
+ ex:[['{私|わたし}は {台湾人|たいわんじん}です。リンさんも {台湾人|たいわんじん}です。','我是台灣人。小林也是台灣人。'],['{炭治郎|たんじろう}さんも {学生|がくせい}じゃ ありません。','炭治郎也不是學生。']],
+ trap:{lab:'台灣人地雷',x:'{私|わたし}は も {学生|がくせい}です。',o:'{私|わたし}も {学生|がくせい}です。',why:'中文「我也是」的「也」在動詞前；日文的 も 直接貼在主題後面。'},
+ anchor:'も＝「Me too」的 too，黏在人後面：わたし＋も。',
+ jlpt:'前文出現同樣的說明 → 選 も；說明不同 → 選 は。',
+ ext:'わたしも！（我也是！口語省略）',
+ A:[['{私|わたし}','リンさん'],'は {学生|がくせい}です。',['{蘭|らん}さん','{園子|そのこ}さん','あなた'],'も {学生|がくせい}です。'],
+ B:[['{私|わたし}は {台湾人|たいわんじん}です。＋リンさん（也是）','リンさんも {台湾人|たいわんじん}です。'],['{炭治郎|たんじろう}さんは {学生|がくせい}じゃ ありません。＋{善逸|ぜんいつ}さん（也不是）','{善逸|ぜんいつ}さんも {学生|がくせい}じゃ ありません。'],['A「{私|わたし}は {二十歳|はたち}です。」B（我也是）','{私|わたし}も {二十歳|はたち}です。'],['問：{蘭|らん}さん 也是劍士嗎？','{蘭|らん}さんも {剣士|けんし}ですか。']],
+ C:[['{蘭|らん}さんは {高校生|こうこうせい}です。{園子|そのこ}さん（　　）{高校生|こうこうせい}です。','も'],['{私|わたし}は {台湾人|たいわんじん}です。コナンくん（　　）{日本人|にほんじん}です。','は'],['A「{日本人|にほんじん}ですか。」B「いいえ、{私|わたし}（　　）{台湾人|たいわんじん}です。」','は'],['{炭治郎|たんじろう}さん（　　）{善逸|ぜんいつ}さんも {剣士|けんし}です。','も']]},
+{id:'s10',no:'⑤',title:'N で、N です（把兩句連起來）',min:5,
+ conn:'N1 です。＋ N2 です。 → N1 で、N2 です。',
+ mean:'兩個名詞句連成一句：「是 N1，（而且）是 N2」。前面的 です 改成 で，最後一個 です 留著。',
+ fig:['{私|わたし}は リン <b class="pt2">です</b>。{台湾人|たいわんじん} <b class="pt2">です</b>。','{私|わたし}は リン <b class="pt">で</b>、{台湾人|たいわんじん} <b class="pt2">です</b>。<small>← 連成一句</small>'],
+ figNote:'です 只放在整句的最後；中間要接下去的地方都用 で。',
+ ex:[['{私|わたし}は リンで、{台湾人|たいわんじん}です。','我是小林，是台灣人。'],['{蘭|らん}さんは {高校生|こうこうせい}で、{空手部|からてぶ}の {主将|しゅしょう}です。','小蘭是高中生，也是空手道社的主將。']],
+ trap:{lab:'注意',x:'{私|わたし}は リンです、{台湾人|たいわんじん}です。',o:'{私|わたし}は リンで、{台湾人|たいわんじん}です。',why:'中文可以用逗號把兩個「是」接起來；日文兩個 です 不能直接接，前面的要改成 で。'},
+ anchor:'で＝です 的「暫停鍵」：話還沒講完，先按暫停，再接下一句。',
+ ext:'否定版：がくせいじゃ なくて、せんせいです（不是學生，是老師）',
+ A:[['{私|わたし}は リン','{蘭|らん}さんは {高校生|こうこうせい}','コナンくんは {小学生|しょうがくせい}'],'で、',['{台湾人|たいわんじん}','{空手部|からてぶ}の {主将|しゅしょう}','{探偵|たんてい}'],'です。'],
+ B:[['{炭治郎|たんじろう}さん｜{剣士|けんし} ＋ {鬼殺隊|きさつたい}の {隊士|たいし}','{炭治郎|たんじろう}さんは {剣士|けんし}で、{鬼殺隊|きさつたい}の {隊士|たいし}です。'],['{善逸|ぜんいつ}さん｜{剣士|けんし} ＋ {炭治郎|たんじろう}さんの {友|とも}だち','{善逸|ぜんいつ}さんは {剣士|けんし}で、{炭治郎|たんじろう}さんの {友|とも}だちです。'],['自我介紹：名字＋國籍，用 で 連起來','講義沒附答案，用自己的資料寫。句型參考：{私|わたし}は リンで、{台湾人|たいわんじん}です。']],
+ C:[['{私|わたし}は リン（　　）、{台湾人|たいわんじん}です。','で'],['コナンくんは {小学生|しょうがくせい}で、{探偵|たんてい}（　　）。','です'],['{園子|そのこ}さんは {高校生|こうこうせい}（　　）、{蘭|らん}さんの {友|とも}だちです。','で'],['{私|わたし}は {大学生|だいがくせい}（　　）、{日本語|にほんご}の {学生|がくせい}です。','で']]},
+{id:'s11',no:'⑥',title:'こちらは N です（介紹別人）',min:5,
+ conn:'こちらは ＋ 人 ＋ です。',
+ mean:'「這位是〜」。介紹別人時用 こちら（這邊、這位），比 これ 有禮貌；これ 只用在東西，不能指人。',
+ fig:['<b class="pt2">これ</b>は ペン です。<small>← 東西</small>','<b class="pt">こちら</b>は {炭治郎|たんじろう}さん です。<small>← 人（禮貌）</small>'],
+ figNote:'介紹時手掌朝上，指向要介紹的人，再說「こちらは〜です」。',
+ ex:[['こちらは {私|わたし}の {父|ちち}です。','這位是我爸爸。'],['こちらは {煉獄|れんごく}{先生|せんせい}です。','這位是煉獄老師。']],
+ trap:{lab:'注意',x:'これは {私|わたし}の {友|とも}だちです。',o:'こちらは {私|わたし}の {友|とも}だちです。',why:'用 これ 指人，聽起來像在介紹「東西」，很失禮。'},
+ anchor:'こちら＝「這一邊」：手掌朝上比向對方，是日本人介紹人的標準動作。',
+ jlpt:'介紹人的場面選 こちら，不是 これ。',
+ ext:'こちらこそ（我才是）：「こちらこそ、よろしく お{願|ねが}いします。」',
+ A:['こちらは',['{私|わたし}の {父|ちち}','{私|わたし}の {友|とも}だち','{炭治郎|たんじろう}さん','{煉獄|れんごく}{先生|せんせい}'],'です。'],
+ B:[['介紹你的朋友（名字＋身分）','講義沒附答案。句型參考：こちらは {私|わたし}の {友|とも}だちです。'],['介紹你的老師：〇〇{先生|せんせい}','講義沒附答案。句型參考：こちらは 〇〇{先生|せんせい}です。'],['對方說「よろしく お{願|ねが}いします」，你回答「我才是，請多指教」','こちらこそ、よろしく お{願|ねが}いします。']],
+ C:[['（　　）は {私|わたし}の {母|はは}です。（這位）','こちら'],['A「よろしく お{願|ねが}いします。」B「（　　）、よろしく お{願|ねが}いします。」（我才是）','こちらこそ'],['（　　）は {私|わたし}の ペンです。（東西）','これ'],['こちらは {蘭|らん}さん（　　）お{父|とう}さんです。','の']]}
+];
+function qaCards(list){return `<div class="qa2">${list.map(([q,a])=>`<div class="qc"><div class="q">${R(q)}</div><div class="a">${R(a)}</div><button type="button" class="btn">看答案</button></div>`).join('')}</div>`}
+GR.forEach(g=>{
+  const el=$('#'+g.id);
+  const cols=g.A.map(p=>Array.isArray(p)?`<span class="col">${p.map(x=>`<span>${R(x)}</span>`).join('')}</span>`:`<span class="fix">${R(p)}</span>`).join('');
+  el.innerHTML=`<h2>文法 ${g.no}　${g.title}<span class="min">預估 ${g.min} 分</span></h2>
+  <div class="conn"><p><b>接續</b>${g.conn}</p><p><b>意思</b>${g.mean}</p></div>
+  <div class="fig">${g.fig.map(l=>`<div class="ln">${R(l)}</div>`).join('')}<p>${g.figNote}</p></div>
+  <h3>例句</h3><div class="ex">${g.ex.map(([j,z])=>`<div><span class="jp">${R(j)}</span><span class="zh">${z}</span></div>`).join('')}</div>
+  <div class="co warn"><b>${g.trap.lab}</b>${g.trap.why}</div>
+  <div class="trap"><div class="x"><small>錯</small>${R(g.trap.x)}</div><div class="o"><small>對</small>${R(g.trap.o)}</div></div>
+  ${g.anchor?`<div class="co tip"><b>記憶錨</b>${g.anchor}</div>`:''}
+  ${g.jlpt?`<div class="co note"><b>JLPT 考點</b>${g.jlpt}</div>`:''}
+  <div class="co note"><b>進階延伸</b>${R(g.ext)}</div>
+  ${g.extra?R(g.extra):''}
+  <h3>宿題 A　替換練習</h3>
+  <div class="build"><div class="cols">${cols}</div><div class="bout" aria-live="polite"></div><button type="button" class="btn pri mk1">隨機組一句</button></div>
+  <h3>宿題 B　寫寫看</h3>${qaCards(g.B)}
+  <h3>宿題 C　填空</h3>${qaCards(g.C)}`;
+  $('.mk1',el).onclick=()=>{$('.bout',el).innerHTML=R(g.A.map(p=>Array.isArray(p)?p[Math.floor(Math.random()*p.length)]:p).join(' ').replace(/ (、|。)/g,'$1'))};
+  $$('.qc',el).forEach(c=>{const b=$('button',c);b.onclick=()=>{const o=c.classList.toggle('open');b.textContent=o?'蓋住':'看答案'}});
+});
+
+/* ===== s12 本文 ===== */
+const DL=[
+['シャオユー','{小宇|シャオユー}','……えっ？ どこ？ マジで？','……咦？這是哪裡？真的假的？'],
+['','{炭治郎|たんじろう}','{大丈夫|だいじょうぶ}ですか。','你還好嗎？'],
+['','{小宇|シャオユー}','はい。はじめまして。わたしは {林小宇|リン・シャオユー}です。','還好。初次見面，我是林小宇。'],
+['','{炭治郎|たんじろう}','{竈門炭治郎|かまど たんじろう}です。かれは {我妻善逸|あがつま ぜんいつ}です。','我是竈門炭治郎。他是我妻善逸。'],
+['','{善逸|ぜんいつ}','よろしく！ {僕|ぼく}は {鬼殺隊|きさつたい}の {剣士|けんし}です。','請多指教！我是鬼殺隊的劍士。'],
+['','{小宇|シャオユー}','{炭治郎|たんじろう}さんも {剣士|けんし}ですか。','炭治郎也是劍士嗎？'],
+['','{炭治郎|たんじろう}','はい、{僕|ぼく}も {剣士|けんし}です。{善逸|ぜんいつ}は {陰|いん}キャです。','對，我也是劍士。善逸是邊緣人。'],
+['','{善逸|ぜんいつ}','{違|ちが}います！ {僕|ぼく}は リア{充|じゅう}です！','才不是！我是現充！'],
+['','{蘭|らん}','はじめまして。{毛利蘭|もうりらん}で、{帝丹高校|ていたんこうこう}の {二年生|にねんせい}です。','初次見面，我是毛利蘭，是帝丹高中二年級。'],
+['','{園子|そのこ}','わたしは {鈴木園子|すずきそのこ}。{蘭|らん}の {友|とも}だちです。','我是鈴木園子，小蘭的朋友。'],
+['','{小宇|シャオユー}','{園子|そのこ}さんも {空手部|からてぶ}ですか。','園子也是空手道社的嗎？'],
+['','{園子|そのこ}','いいえ、わたしは {帰宅部|きたくぶ}です。','不，我是回家社的。'],
+['','{園子|そのこ}','わたしの お{父|とう}さんは {鈴木財閥|すずきざいばつ}の {会長|かいちょう}です。','我爸爸是鈴木財團的董事長。'],
+['','{蘭|らん}','わたしは {空手部|からてぶ}の {主将|しゅしょう}です。','我是空手道社的隊長。'],
+['','{小宇|シャオユー}','へえ、すごい！ ……だれですか。','哇，好厲害！……你是誰？'],
+['','コナン','{僕|ぼく}は {江戸川|えどがわ}コナンで、{探偵|たんてい}です。','我是江戶川柯南，是偵探。'],
+['','{小宇|シャオユー}','{探偵|たんてい}？ {小学生|しょうがくせい}じゃ ありませんか。','偵探？你不是小學生嗎？'],
+['','コナン','{小学生|しょうがくせい}で、{探偵|たんてい}です。','我是小學生，也是偵探。'],
+['','{善逸|ぜんいつ}','{小宇|シャオユー}さんは {何歳|なんさい}ですか。','小宇幾歲？'],
+['','{小宇|シャオユー}','{二十歳|はたち}で、{台湾|たいわん}の {大学生|だいがくせい}です。','20 歲，是台灣的大學生。'],
+['','{園子|そのこ}','{小宇|シャオユー}さんの {推|お}しは だれですか。','小宇最推誰？'],
+['','{小宇|シャオユー}','{炭治郎|たんじろう}さんです！ わたしは オタクです。','是炭治郎！我是宅。'],
+['','{善逸|ぜんいつ}','ええっ！？ {僕|ぼく}じゃ ありませんか！？','什麼！？不是我嗎！？'],
+['','{蘭|らん}','こちらは {私|わたし}の {父|ちち}です。','這位是我爸爸。'],
+['','{小五郎|こごろう}','{毛利小五郎|もうり こごろう}です。{名探偵|めいたんてい}です！','我是毛利小五郎，名偵探！'],
+['','{小宇|シャオユー}','{蘭|らん}さんの お{父|とう}さんも {探偵|たんてい}ですか！','小蘭的爸爸也是偵探！？'],
+['','コナン','（ちいさい こえで）……{名探偵|めいたんてい}じゃ ありません。','（小聲）……才不是名偵探。'],
+['','{善逸|ぜんいつ}','あっ、{宇髄|うずい}さん！ {煉獄|れんごく}さん！','啊，宇髓先生！煉獄先生！'],
+['','{宇髄|うずい}','{宇髄天元|うずい てんげん}です。{鬼殺隊|きさつたい}の {音柱|おとばしら}です。','我是宇髓天元，鬼殺隊的音柱。'],
+['','{善逸|ぜんいつ}','{宇髄|うずい}さんは {愛妻家|あいさいか}です。{奥|おく}さんは {三人|さんにん}です！','宇髓先生是愛妻家，老婆有三個！'],
+['','{小宇|シャオユー}','ええっ！？ {三人|さんにん}！？ えぐい！','什麼！？三個！？太狂了吧！'],
+['','{煉獄|れんごく}','{煉獄杏寿郎|れんごく きょうじゅろう}です！ {炎柱|えんばしら}です！','我是煉獄杏壽郎！炎柱！'],
+['','{小宇|シャオユー}','{煉獄|れんごく}さんは {炭治郎|たんじろう}さんの {先生|せんせい}ですか。','煉獄先生是炭治郎的老師嗎？'],
+['','{煉獄|れんごく}','うむ！ {炭治郎|たんじろう}は {自慢|じまん}の {後輩|こうはい}です！','嗯！炭治郎是我引以為傲的後輩！'],
+['','{小宇|シャオユー}','わたしは {煉獄|れんごく}さんの ファンです！ {推|お}しです！','我是煉獄先生的粉絲！他是我的推！']];
+$('#dlg').innerHTML=DL.map(([,sp,j,z],i)=>`<div class="dl"><span class="no">${i+1}</span><div><span class="sp">${R(sp)}</span><span class="jp">${R(j)}</span><span class="zh">${z}</span></div></div>`).join('');
+
+/* ===== s13 JLPT ===== */
+const JQ=[
+{hd:'問題 1　＿＿の 言葉は どう 読みますか。',q:'{私|わたし}は <u>学生</u>です。',o:['がくせ','がくせい','がっせい','かくせい'],a:1,e:'長音・促音・清濁都要看清楚。'},
+{hd:'問題 1　＿＿の 言葉は どう 読みますか。',q:'{田中|たなか}さんは <u>先生</u>です。',o:['せんせ','せいせん','せんせい','せんせえ'],a:2,e:'せんせい 的 い 是長音。'},
+{hd:'問題 2　＿＿の 言葉は どう 書きますか。',q:'{私|わたし}は <u>りん</u>です。',o:['リン','リソ','ソン','りン'],a:0,e:'ン／ソ 易混（ン 斜線由下往上）。'},
+{hd:'問題 3　（　）に 何が 入りますか。',q:'はじめまして。{私|わたし}（　）リンです。',o:['は','の','も','か'],a:0,e:'自我介紹用 は。'},
+{hd:'問題 3　（　）に 何が 入りますか。',q:'A「{蘭|らん}さんは {高校生|こうこうせい}ですか。」B「はい、（　）。」',o:['高校生です','高校生じゃ ありません','違います','何歳ですか'],a:0,e:'回答「はい」，後面接肯定。'},
+{hd:'問題 3　（　）に 何が 入りますか。',q:'コナンくんは {帝丹小学校|ていたんしょうがっこう}（　）{一年生|いちねんせい}です。',o:['は','の','も','か'],a:1,e:'名詞接名詞用 の。'},
+{hd:'問題 3　（　）に 何が 入りますか。',q:'{蘭|らん}さんは {17歳|じゅうななさい}です。{私|わたし}（　）{17歳|じゅうななさい}です。',o:['は','の','も','か'],a:2,e:'同樣 17 歲 → も。'},
+{hd:'問題 4　★に 入る ものは どれですか。',q:'コナンくんは ＿＿ ＿＿ ★ ＿＿。',o:['です','の','一年生','小学校'],a:2,e:'正確順序：小学校 の 一年生 です，★＝一年生。'},
+{hd:'問題 4　★に 入る ものは どれですか。',q:'＿＿ ＿＿ ★ ＿＿ か。',o:['誰','は','です','あなた'],a:0,e:'正確順序：あなた は 誰 です か，★＝誰。'},
+{hd:'問題 5　文章を 読んで、（　）に 入る ものを えらびなさい。',pass:'はじめまして。{私|わたし}は リンです。{台湾|たいわん}（ 10 ）{大学|だいがく}の {学生|がくせい}です。{日本人|にほんじん}（ 11 ）。どうぞ よろしく おねがいします。',q:'（ 10 ）',o:['は','の','も','か'],a:1,e:'台湾の 大学：名詞接名詞用 の。'},
+{hd:'問題 5（續）',q:'（ 11 ）',o:['です','ですか','じゃ ありません','も'],a:2,e:'リン 是台灣人，所以「不是日本人」。'},
+{hd:'問題 6　めいしを 見て、こたえて ください。',pass:'<span class="meishi">{帝丹高校|ていたんこうこう}　2{年|ねん} B{組|ぐみ}<br><b style="font-size:20px">{毛利|もうり} {蘭|らん}</b></span>',q:'{毛利|もうり}さんは（　）です。',o:['帝丹小学校の 一年生','帝丹高校の 学生','帝丹高校の 先生'],a:1,e:'名片上寫 帝丹高校 2 年 B 組，是學生。'}
+];
+const JO=[['{私|わたし}は リンさんです。','リンさん → リン（自己不加 さん）'],['{私|わたし}は {台湾|たいわん}の {人|ひと}です。','{台湾|たいわん}の {人|ひと} → {台湾人|たいわんじん}'],['A「コナンくんは {何歳|なんさい}ですか。」B「はい、{7歳|ななさい}です。」','はい、{7歳|ななさい}です → {7歳|ななさい}です（疑問詞問句不用 はい）']];
+function renderJ(){
+  $('#jlpt').innerHTML=JQ.map((x,i)=>`<div class="jq" data-i="${i}"><div class="hd">${i+1}. ${x.hd}</div>${x.pass?`<div class="passage">${R(x.pass)}</div>`:''}<div class="q">${R(x.q)}</div><div class="ops">${x.o.map((o,k)=>`<button type="button" class="opt kn" data-k="${k}">${['①','②','③','④'][k]} ${o}</button>`).join('')}</div><div class="exp" aria-live="polite"></div></div>`).join('')+
+  `<h3>問題 7（進階）誤用訂正：找出錯誤</h3>`+qaCards(JO.map(([q,a],i)=>[`${13+i}. ${q}`,a]));
+  $$('#jlpt .jq').forEach(card=>{const x=JQ[+card.dataset.i];$$('.opt',card).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===x.a;
+    $$('.opt',card).forEach((y,j)=>{y.disabled=true;if(j===x.a)y.classList.add('ok')});if(!ok)b.classList.add('bad');
+    $('.exp',card).innerHTML=`<span class="${ok?'good':'miss'}">${ok?'答對了':'正解是 '+['①','②','③','④'][x.a]}</span>　${x.e}`})});
+  $$('#jlpt .qc').forEach(c=>{const b=$('button',c);b.onclick=()=>{const o=c.classList.toggle('open');b.textContent=o?'蓋住':'看答案'}});
+}
+renderJ();$('#jreset').onclick=renderJ;
+
+/* ===== s14 總抽考 ===== */
+const SC=[['all','單字全部'],...VG.map((g,i)=>[String(i),g.t]),['kana','假名練習'],['name','名字讀音'],['wrong','我錯過的（0）']];
+$('#fscope').innerHTML=SC.map(([v,l],i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}"${v==='wrong'?' id="wrongbtn"':''}>${l}</button>`).join('');
+const F={scope:'all',type:'zh',n:'10'};
+function fpool(){const s=F.scope;let p=s==='all'?VOC:s==='kana'?KPI:s==='name'?NMI:s==='wrong'?[...wrongSet].map(k=>ALLITEMS[k]).filter(Boolean):VOC.filter(x=>x.g===+s);
+  if(F.type==='rd')p=p.filter(x=>x.kind!=='v'||(x.r&&HAN.test(x.w)));return p}
+function fnote(){const p=fpool(),s=F.scope;let m='';
+  if(s==='wrong'&&!p.length)m='目前沒有錯題。先做幾次小測驗，錯過的會出現在這裡。';
+  else if(s==='kana')m='假名練習固定是「看拼音選假名」。';
+  else if(s==='name')m='名字讀音固定是「看漢字選讀音」。';
+  else if(F.type==='rd')m='只出有漢字的單字，純假名的字會略過。';
+  $('#fnote').textContent=m;$('#fgo').disabled=!p.length}
+$$('#fsetup .seg').forEach(sg=>$$('button',sg).forEach(b=>b.onclick=()=>{F[sg.dataset.seg]=b.dataset.v;$$('button',sg).forEach(x=>x.setAttribute('aria-pressed',x===b));fnote()}));
+function fsetup(){$('#fsetup').hidden=false;$('#fbox').innerHTML='';wrongCount();fnote()}
+$('#fgo').onclick=()=>{const p=fpool();if(!p.length)return;$('#fsetup').hidden=true;runQuiz($('#fbox'),{pool:p,n:Math.min(+F.n,p.length),type:F.type,back:fsetup})};
+wrongCount();fnote();
+
+/* 啟動 */
+const h=location.hash.slice(1),hi=STEPS.findIndex(s=>s[0]===h);go(hi>=0?hi:0,false);
+addEventListener('hashchange',()=>{const j=STEPS.findIndex(s=>s[0]===location.hash.slice(1));if(j>=0&&j!==cur)go(j)});
+</script>
+</body>
+</html>
