@@ -434,7 +434,9 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ===== 日文發音（裝置內建語音） ===== */
 const SAY={mode:store.get('jp-say','on'),voice:null,ready:false};
-function pickVoice(){try{const vs=speechSynthesis.getVoices();SAY.ready=vs.length>0;SAY.voice=vs.find(v=>/^ja(-|_|$)/i.test(v.lang)&&/Kyoko|O-ren|Google|Nanami|Haruka/i.test(v.name))||vs.find(v=>/^ja(-|_|$)/i.test(v.lang))||null}catch(e){}}
+SAY.bad=new Set();
+function pickVoice(){try{const vs=speechSynthesis.getVoices();SAY.ready=vs.length>0;const ja=vs.filter(v=>/^ja(-|_|$)/i.test(v.lang)&&!SAY.bad.has(v.name));
+  SAY.voice=['Google','Kyoko','O-ren','Nanami','Haruka','Otoya'].map(n=>ja.find(v=>v.name.includes(n))).find(Boolean)||ja[0]||null}catch(e){}}
 if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
 /* 把 {漢字|かな} 換成講義的讀音；助詞 は 唸 wa */
 function sayText(s){return String(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'$2').replace(/<ruby>(.*?)<rt>(.*?)<\/rt><\/ruby>/g,'$2').replace(/<br\s*\/?>/g,'。').replace(/<[^>]+>/g,'').replace(/[〜~]/g,'').replace(/[AB]「/g,'').replace(/[「」]/g,'').replace(/(?<=[^\s　、。「！？])は(?=[\s　、。！？」]|$)/g,'わ').replace(/(^|[\s　])は(?=[\s　])/g,'$1わ').trim()}
@@ -445,6 +447,8 @@ function speak(text,force){
   const t=sayText(text);if(!t)return;
   try{pickVoice();if(SAY.ready&&!SAY.voice)toast('這台裝置找不到日文語音，可以在系統設定加裝日文語音');
     const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(SAY.voice)u.voice=SAY.voice;u.rate=SAY.mode==='slow'?0.45:0.95;
+    const t0=Date.now();let started=0;u.onstart=()=>{started=Date.now()};
+    u.onend=()=>{const dur=Date.now()-(started||t0);if(u.voice&&t.length>=3&&dur<t.length*45&&!u._retry){SAY.bad.add(u.voice.name);pickVoice();if(SAY.voice){const u2=new SpeechSynthesisUtterance(t);u2.lang='ja-JP';u2.voice=SAY.voice;u2.rate=u.rate;u2._retry=1;window.__sayU=u2;speechSynthesis.speak(u2)}}};
     u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('沒有播出聲音（'+e.error+'），請檢查電腦音量，或換 Chrome／Safari 開'+(window.top!==window?'，也可以改用 GitHub 網址開':''))};
     window.__sayU=u;const ss=speechSynthesis;const go=()=>{try{if(ss.paused)ss.resume();ss.speak(u)}catch(e){toast('語音播放失敗')}};
     if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){toast('語音播放失敗')}
