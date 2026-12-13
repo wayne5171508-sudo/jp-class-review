@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>日文課第零堂上複習</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="日文入門課「第零堂 上」的互動複習頁。把講義拆成 11 個小節，每節有平假名字卡、可翻開的記憶梗、5 題小測驗，另有易混淆對照、濁音拗音表、拍子練習、招呼語和總抽考。重點用紅黃藍標色，可打勾記錄進度，手機和電腦都能用。類似閃卡加測驗的單字學習 app。">
+<meta name="claude:search" content="日文入門課「第零堂 上」的互動複習頁。把講義拆成 12 個小節，每節有平假名字卡、可翻開的記憶梗、5 題小測驗，另有易混淆對照、濁音拗音表、拍子練習、招呼語和總抽考和單字閃卡。重點用紅黃藍標色，可打勾記錄進度，手機和電腦都能用。類似閃卡加測驗的單字學習 app。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{/* 版面：上方進度與小節列，中間一次一小節，下方固定翻頁。紅=易錯 黃=記憶梗 藍=重點 綠=答對 */--bg:#f5f3fb;--card:#fff;--ink:#241f3f;--muted:#6a6585;--line:#e2deef;--accent:#5a49d6;--on-accent:#fff;--sakura:#d63c72;--warn:#c52f3c;--warn-bg:#fdebed;--mark:#ffe36a;--tip-bg:#fff6cc;--note-bg:#ece9ff;--ok:#16794f;--ok-bg:#e0f4ea;--kana:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans TC',sans-serif;--body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color-scheme:light}
@@ -46,8 +46,8 @@ button{font:inherit;color:inherit}
 .chip:focus-visible,.btn:focus-visible,.kc:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
 </style>
 <div class="top-in">
-<div class="brand"><h1>日文課 第零堂 上</h1><span style="display:flex;gap:8px;align-items:center"><button id="saybtn" type="button"></button><span id="prog">已完成 0 / 11</span></span></div>
-<div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i id="barfill"></i></div>
+<div class="brand"><h1>日文課 第零堂 上</h1><span style="display:flex;gap:8px;align-items:center"><button id="saybtn" type="button"></button><span id="prog">已完成 0 / 12</span></span></div>
+<div class="bar" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i id="barfill"></i></div>
 <nav class="chips" id="chips" aria-label="小節"></nav>
 </div>
 </header>
@@ -87,7 +87,7 @@ details ol{margin:8px 0 4px;padding-left:20px;font-size:15px}
 
 <section class="step on" id="s0">
 <h2>先看地圖<span class="min">預估 3 分</span></h2>
-<p class="lead">這頁把講義拆成 11 小節，一次只看一小節。每節大聲唸、點開對答案、做小測驗，就好。</p>
+<p class="lead">這頁把講義拆成 12 小節，一次只看一小節。每節大聲唸、點開對答案、做小測驗，就好。</p>
 
 <div class="co warn"><b>先記住 4 個例外</b>し＝shi（不是 si）、ち＝chi（不是 ti）、つ＝tsu（不是 tu），再加 ふ＝fu。</div>
 
@@ -341,6 +341,71 @@ rt{font-size:10px}
 </div>
 <div id="fbox"></div>
 </section>
+
+<style>
+.fcstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.fcstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center}
+.fcstats b{display:block;font:700 24px/1.3 var(--kana);font-variant-numeric:tabular-nums}
+.fcstats span{font-size:13px;color:var(--muted)}
+.fcrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fcmuted{color:var(--muted);font-size:14px}
+#fcSetup[hidden],#fcPlay[hidden],#fcEnd[hidden],.fcgrade[hidden],.fcflip[hidden]{display:none}
+.fcp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:10px 0}
+.fcp .fcbar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.fcp .fcbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.fcc{position:relative;display:block;width:100%;min-height:280px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 18px 18px;text-align:center;cursor:pointer;box-shadow:0 6px 24px rgba(40,30,90,.07)}
+.fcc .tag{position:absolute;top:10px;left:14px;font-size:12px;color:var(--muted)}
+.fcc .lv{position:absolute;top:10px;right:14px;font-size:12px;color:var(--muted)}
+.fcc .front{font:700 44px/1.35 var(--kana);word-break:break-word;margin-top:30px}
+.fcc .front.zh{font:700 28px/1.4 var(--body)}
+.fcc .hintf{font-size:14px;color:var(--muted);margin-top:18px}
+.fcc .back{display:none;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.fcc.flip .back{display:block}.fcc.flip .hintf{display:none}
+.fcc .rd{font:700 24px/1.4 var(--kana);color:var(--sakura)}
+.fcc .w{font:700 32px/1.4 var(--kana)}
+.fcc .zh2{font:700 22px/1.5 var(--body)}
+.fcc .sub{font-size:14px;color:var(--muted);margin-top:4px}
+.fcc .sayrow{display:flex;justify-content:center;margin-top:10px}
+.fcgrade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.fcgrade button{border:2px solid;border-radius:16px;padding:12px 4px;font-weight:700;cursor:pointer;line-height:1.3}
+.fcgrade small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.fcgrade .g0{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.fcgrade .g1{border-color:#c08400;background:var(--tip-bg);color:#9a6a00}
+.fcgrade .g2{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.fcflip{width:100%;margin-top:14px;padding:14px!important;border-radius:16px!important;font-size:17px}
+</style>
+<section class="step" id="s11">
+<h2>單字閃卡<span class="min">每天 5 到 10 分</span></h2>
+<p class="lead">學完這課，用閃卡一張一張背。平假名 46 個、單字、招呼語都在這裡。</p>
+<div id="fcSetup">
+<div class="sl">牌組（可以多選）</div>
+<div class="seg" id="fcDecks"></div>
+<div class="sl">方向</div>
+<div class="seg" id="fcDir"><button type="button" data-v="jz" aria-pressed="true">看日文想中文</button><button type="button" data-v="zj" aria-pressed="false">看中文想日文</button></div>
+<div class="sl">每輪新卡</div>
+<div class="seg" id="fcNew"><button type="button" data-v="10" aria-pressed="false">10</button><button type="button" data-v="20" aria-pressed="true">20</button><button type="button" data-v="40" aria-pressed="false">40</button></div>
+<div class="fcstats"><div><b id="fcStNew">0</b><span>還沒學過</span></div><div><b id="fcStDue">0</b><span>今天要複習</span></div><div><b id="fcStOk">0</b><span>已經熟了</span></div></div>
+<div class="fcrow"><button class="btn pri" id="fcGo" type="button">開始今天的練習</button><button class="btn" id="fcAll" type="button">不管進度，全部隨機一輪</button></div>
+<p class="fcmuted">按「會」，下次複習會越隔越久（1、3、7、14、30 天）；按「不會」，這輪會再出現。進度只存在這台裝置的瀏覽器裡。</p>
+<details class="fcmuted"><summary>重設進度</summary><p>會清掉所選牌組的學習紀錄，從頭開始。</p><button class="btn" id="fcReset" type="button">清掉所選牌組的紀錄</button> <span id="fcResetMsg"></span></details>
+</div>
+<div id="fcPlay" hidden>
+<div class="fcp"><span id="fcPn"></span><div class="fcbar"><i id="fcFill"></i></div><button class="btn" id="fcQuit" type="button" style="padding:3px 12px;font-size:13px">結束</button></div>
+<div class="fcc" id="fcCard" role="button" tabindex="0" aria-label="閃卡，點一下翻面"></div>
+<button class="btn pri fcflip" id="fcFlip" type="button">翻面</button>
+<div class="fcgrade" id="fcGrade" hidden>
+<button type="button" class="g0" data-g="0">不會<small>這輪再來</small></button>
+<button type="button" class="g1" data-g="1">模糊<small>明天再看</small></button>
+<button type="button" class="g2" data-g="2">會<small id="fcNextd"></small></button>
+</div>
+<p class="fcmuted" style="text-align:center">電腦可用鍵盤：空白鍵翻面，1 不會、2 模糊、3 會</p>
+</div>
+<div id="fcEnd" hidden>
+<h3>這輪完成</h3>
+<div class="fcstats"><div><b id="fcE2">0</b><span>會</span></div><div><b id="fcE1">0</b><span>模糊</span></div><div><b id="fcE0">0</b><span>不會過</span></div></div>
+<div class="fcrow"><button class="btn pri" id="fcBack" type="button">再練一輪</button></div>
+</div>
+</section>
 </main>
 
 <nav class="pager" aria-label="翻頁">
@@ -389,7 +454,10 @@ function speak(text,force){
   if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音，換 Chrome 或 Safari 試試看');return}
   const t=sayText(text);if(!t)return;
   try{pickVoice();if(SAY.ready&&!SAY.voice)toast('這台裝置找不到日文語音，可以在系統設定加裝日文語音');
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(SAY.voice)u.voice=SAY.voice;u.rate=SAY.mode==='slow'?0.65:0.95;speechSynthesis.speak(u)}catch(e){toast('語音播放失敗')}
+    const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(SAY.voice)u.voice=SAY.voice;u.rate=SAY.mode==='slow'?0.45:0.95;
+    u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('沒有播出聲音（'+e.error+'），請檢查電腦音量，或換 Chrome／Safari 開'+(window.top!==window?'，也可以改用 GitHub 網址開':''))};
+    window.__sayU=u;const ss=speechSynthesis;const go=()=>{try{if(ss.paused)ss.resume();ss.speak(u)}catch(e){toast('語音播放失敗')}};
+    if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){toast('語音播放失敗')}
 }
 const SAYICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const sayBtn=(t,label)=>`<button type="button" class="say" data-say="${String(t).replace(/"/g,'&quot;')}" aria-label="${label||'唸出來'}">${SAYICON}</button>`;
@@ -424,7 +492,7 @@ const PAIRSET=Object.keys(PART).map(k=>ALL[k]);
 const PN={};PAIRS.forEach(([a,b,t])=>{PN[a]=(PN[a]?PN[a]+' ／ ':'')+t;PN[b]=(PN[b]?PN[b]+' ／ ':'')+t});
 
 /* 小節與進度 */
-const STEPS=[['s0','先看地圖'],['s1','あ・か行'],['s2','さ・た行'],['s3','な・は行'],['s4','ま・や行'],['s5','ら・わ・ん'],['s6','易混淆'],['s7','濁音・拗音'],['s8','拍子'],['s9','招呼語'],['s10','總抽考']];
+const STEPS=[['s0','先看地圖'],['s1','あ・か行'],['s2','さ・た行'],['s3','な・は行'],['s4','ま・や行'],['s5','ら・わ・ん'],['s6','易混淆'],['s7','濁音・拗音'],['s8','拍子'],['s9','招呼語'],['s10','總抽考'],['s11','閃卡']];
 const done=new Set(store.get('jp0-done',[]));let cur=0;
 const chipsEl=$('#chips');
 STEPS.forEach(([id,t],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=`${i} ${t}`;b.onclick=()=>go(i);chipsEl.appendChild(b)});
@@ -535,6 +603,56 @@ $$('.gojuon>div,.vow>div,.cell,.pr .two>div').forEach(d=>{const j=$('.jp',d);if(
 $$('.bw').forEach(d=>{const j=$('.jp',d);if(j)d.dataset.say=j.textContent});
 $('.sent').dataset.say='{私|わたし}は コーヒーが {好|す}きです。';
 $$('.ln .jp').forEach(j=>j.insertAdjacentHTML('beforeend',sayBtn(j.innerHTML)));
+
+/* ===== 單字閃卡（間隔複習） ===== */
+(function(){
+const FCD=[{id:'p0k',t:'平假名 46',cards:SEI.map(x=>({w:x.k,zh:x.r,sub:[x.m,x.w?x.w+' '+x.wm:''].filter(Boolean).join('・'),say:x.k==='を'?'お':x.k}))},{id:'p0a',t:'單字',items:[['あさ','','早上'],['しばいぬ','','柴犬'],['うさぎ','','兔子'],['えき','','車站'],['おに','','鬼'],['かさ','','雨傘'],['きもの','','和服'],['くつ','','鞋子'],['会計','かいけい','會計'],['こども','','小孩'],['さくら','','櫻花'],['しお','','鹽'],['すし','','壽司'],['せんせい','','老師'],['そら','','天空'],['たこ焼き','たこやき','章魚燒'],['ちず','','地圖'],['つき','','月亮'],['て','','手'],['焼き鳥','やきとり','燒鳥'],['にく','','肉'],['ぬいぐるみ','','布偶'],['こねこ','','子貓'],['のり','','海苔'],['はな','','花'],['ひと','','人'],['ふね','','船'],['へや','','房間'],['ほし','','星星'],['まど','','窗戶'],['みみ','','耳朵'],['むし','','蟲'],['め','','眼睛'],['もも','','桃子'],['やま','','山'],['ゆき','','雪'],['よる','','晚上'],['りんご','','蘋果'],['さる','','猴子'],['れいぞうこ','','冰箱'],['ろうそく','','蠟燭'],['わに','','鱷魚'],['ほんを よむ','','讀書'],['みかん','','橘子']]},{id:'p0g',t:'招呼',items:[['おはよう ございます','','早安'],['こんにちは','','你好・午安'],['こんばんは','','晚安（見面時）'],['さようなら','','再見'],['ありがとう ございます','','謝謝'],['すみません','','不好意思・對不起'],['はじめまして','','初次見面'],['よろしく お願いします','よろしく おねがいします','請多指教']]}];
+const CARDS={};FCD.forEach(d=>{(d.cards||d.items.map(([w,r,zh])=>({w,r,zh,say:r||w}))).forEach(c=>{const id=d.id+':'+c.w+':'+c.zh;if(CARDS[id])return;CARDS[id]=Object.assign({id,deck:d.t,d:d.id,r:'',sub:''},c)})});
+const IV=[0,1,3,7,14,30],DAY=86400000,SID='s11';
+const SRS=store.get('jpfc-v1',{});const save=()=>store.set('jpfc-v1',SRS);
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const cfg=Object.assign({decks:FCD.map(d=>d.id),dir:'jz',newn:20},store.get('jpfc-cfg-p0a',{}));
+cfg.decks=cfg.decks.filter(x=>FCD.some(d=>d.id===x));
+const saveCfg=()=>store.set('jpfc-cfg-p0a',cfg);
+const inDecks=()=>Object.values(CARDS).filter(c=>cfg.decks.includes(c.d));
+const isDue=c=>SRS[c.id]&&SRS[c.id].due<=Date.now();
+function stats(){const cs=inDecks();$('#fcStNew').textContent=cs.filter(c=>!SRS[c.id]).length;$('#fcStDue').textContent=cs.filter(isDue).length;$('#fcStOk').textContent=cs.filter(c=>SRS[c.id]&&SRS[c.id].b>=4).length;$('#fcGo').disabled=!cs.length;$('#fcAll').disabled=!cs.length}
+$('#fcDecks').innerHTML=FCD.map(d=>`<button type="button" data-v="${d.id}" aria-pressed="${cfg.decks.includes(d.id)}">${d.t} ${Object.values(CARDS).filter(c=>c.d===d.id).length}</button>`).join('');
+$$('#fcDecks button').forEach(b=>b.onclick=()=>{const v=b.dataset.v,i=cfg.decks.indexOf(v);i>=0?cfg.decks.splice(i,1):cfg.decks.push(v);b.setAttribute('aria-pressed',i<0);saveCfg();stats()});
+[['#fcDir','dir'],['#fcNew','newn']].forEach(([sel,k])=>$$(sel+' button').forEach(b=>{b.setAttribute('aria-pressed',String(cfg[k])===b.dataset.v);b.onclick=()=>{cfg[k]=k==='newn'?+b.dataset.v:b.dataset.v;$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg()}}));
+stats();
+let Qu=[],total=0,cur=null,flipped=false,res={0:0,1:0,2:0},failed=new Set(),free=false;
+function start(all){const cs=inDecks();free=all;
+  if(all)Qu=shuffle(cs);else{const due=shuffle(cs.filter(isDue)),nw=shuffle(cs.filter(c=>!SRS[c.id])).slice(0,cfg.newn);Qu=[...due,...nw]}
+  if(!Qu.length){const g=$('#fcGo');g.textContent='今天的都練完了，明天再來';setTimeout(()=>g.textContent='開始今天的練習',2600);return}
+  total=Qu.length;res={0:0,1:0,2:0};failed=new Set();$('#fcSetup').hidden=true;$('#fcEnd').hidden=true;$('#fcPlay').hidden=false;next()}
+function next(){
+  if(!Qu.length){$('#fcPlay').hidden=true;$('#fcEnd').hidden=false;$('#fcE0').textContent=failed.size;$('#fcE1').textContent=res[1];$('#fcE2').textContent=res[2];stats();return}
+  cur=Qu.shift();flipped=false;const s=SRS[cur.id];
+  $('#fcPn').textContent=`剩 ${Qu.length+1} 張`;$('#fcFill').style.width=((total-Qu.length-1)/total*100)+'%';
+  const c=$('#fcCard');c.className='fcc';
+  const jz=cfg.dir==='jz';
+  c.innerHTML=`<span class="tag">${cur.deck}</span><span class="lv">${s?'第 '+s.b+' 級':'新卡'}</span>${jz?`<div class="front">${cur.w}</div>`:`<div class="front zh">${cur.zh}</div>`}<div class="hintf">想一想，再點一下翻面</div><div class="back">${jz?'':`<div class="w">${cur.w}</div>`}${cur.r?`<div class="rd">${cur.r}</div>`:''}${jz?`<div class="zh2">${cur.zh}</div>`:''}${cur.sub?`<div class="sub">${cur.sub}</div>`:''}<div class="sayrow">${sayBtn(cur.say,'再唸一次')}</div></div>`;
+  $('#fcFlip').hidden=false;$('#fcGrade').hidden=true;
+  const b=(s||{b:0}).b;$('#fcNextd').textContent=`${IV[Math.min(b+1,5)]} 天後`;
+  if(jz)speak(cur.say);
+}
+function flip(){if(flipped||!cur)return;flipped=true;$('#fcCard').classList.add('flip');$('#fcFlip').hidden=true;$('#fcGrade').hidden=false;if(cfg.dir==='zj')speak(cur.say)}
+function grade(g){if(!flipped)return;const s=SRS[cur.id]||{b:0,due:0};
+  if(g===0){s.b=0;s.due=Date.now();failed.add(cur.id);Qu.splice(Math.min(4,Qu.length),0,cur)}
+  else if(g===1){s.b=Math.max(1,s.b);s.due=today0()+DAY}
+  else{s.b=Math.min(s.b+1,5);s.due=today0()+IV[s.b]*DAY}
+  SRS[cur.id]=s;save();res[g]++;next()}
+$('#fcCard').onclick=e=>{if(e.target.closest('.say'))return;flip()};
+$('#fcCard').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}};
+$('#fcFlip').onclick=flip;
+$$('#fcGrade button').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+document.addEventListener('keydown',e=>{if(!$('#'+SID).classList.contains('on')||$('#fcPlay').hidden)return;if(e.key===' '){e.preventDefault();flip()}else if(['1','2','3'].includes(e.key))grade(+e.key-1)});
+$('#fcGo').onclick=()=>start(false);$('#fcAll').onclick=()=>start(true);
+$('#fcQuit').onclick=()=>{$('#fcPlay').hidden=true;$('#fcSetup').hidden=false;stats()};
+$('#fcBack').onclick=()=>{$('#fcEnd').hidden=true;$('#fcSetup').hidden=false;stats()};
+$('#fcReset').onclick=()=>{let n=0;inDecks().forEach(c=>{if(SRS[c.id]){delete SRS[c.id];n++}});save();stats();$('#fcResetMsg').textContent=`已清掉 ${n} 張的紀錄`};
+})();
 /* 啟動 */
 const h=location.hash.slice(1),hi=STEPS.findIndex(s=>s[0]===h);
 go(hi>=0?hi:0,false);
